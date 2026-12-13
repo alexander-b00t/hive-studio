@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="meta.title">Hive Studio — websites and Telegram bots that take your leads for you</title>
+<meta name="description" content="Hive Studio builds websites and Telegram bots for small businesses. Live in 3–7 days, mockup before you pay, price known upfront. From $100.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="uk_UA">
+<meta property="og:title" content="Hive Studio — websites and Telegram bots that take your leads for you">
+<meta property="og:description" content="Hive Studio builds websites and Telegram bots for small businesses. Live in 3–7 days, mockup before you pay, price known upfront. From $100.">
+<meta name="theme-color" content="#0E1116">
+<!-- canonical-плейсхолдер: ЗАМІНИТИ https://hive-studio.example/ на реальний домен після публікації -->
+<link rel="canonical" href="https://hive-studio.example/">
+<!-- SEO i18n hreflang: ЗАМІНИТИ https://hive-studio.example/ на реальний домен (обидві мови — одна сторінка, перемикач на ній) -->
+<link rel="alternate" hreflang="en" href="https://hive-studio.example/">
+<link rel="alternate" hreflang="uk" href="https://hive-studio.example/">
+<link rel="alternate" hreflang="x-default" href="https://hive-studio.example/">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="style.css">
+<!-- i18n (контракт I18N-BRIEF.md): контент за замовчуванням = EN (crawlers/no-JS), <html lang="en">.
+     Словники: i18n/en.json + i18n/uk.json (однакові набори ключів). Хуки: data-i18n (textContent),
+     data-i18n-placeholder (input/textarea), data-i18n-aria (aria-label); де в елементі є svg-іконка —
+     ключ на внутрішньому <span>, щоб applyLang через textContent не знищив іконку.
+     Рушій (fetch JSON, applyLang, <title>/description при перемиканні, hive_lang, перемикач,
+     показ #langModal, рядки демо-бота/форми) — прога scripts у site.js. ВАЛЮТА: EN = $100, UA = 4 000 ₴ (Lex). -->
+<!-- site.js пише прога scripts (демо-бот, форма, фільтр кейсів, scroll-reveal, бургер). DOM-хуки id/class збережені як у макеті -->
+<script src="site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="nav.skip">Skip to content</a>
+
+<!-- 1. ШАПКА -->
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a class="logo" href="#top" aria-label="Hive Studio — back to top" data-i18n-aria="nav.logo_aria">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.5 20 7v10l-8 4.5L4 17V7l8-4.5Z" stroke="#22D3EE" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 7.5 16 10v4l-4 2.5L8 14v-4l4-2.5Z" fill="rgba(34,211,238,.18)" stroke="#22D3EE" stroke-width="1.4" stroke-linejoin="round"/></svg>
+      Hive&nbsp;Studio
+    </a>
+    <nav class="nav" aria-label="Main menu" data-i18n-aria="nav.menu_aria">
+      <a href="#services" data-i18n="nav.services">Services</a>
+      <a href="#cases" data-i18n="nav.cases">Cases</a>
+      <a href="#process" data-i18n="nav.process">Process</a>
+      <a href="#prices" data-i18n="nav.pricing">Pricing</a>
+      <a href="#faq" data-i18n="nav.faq">FAQ</a>
+      <a href="#contacts" data-i18n="nav.contacts">Contacts</a>
+    </nav>
+    <!-- Перемикач мови: активний = cyan (scripts тримає aria-pressed + hive_lang); клавіатура: нативні buttons -->
+    <div class="lang-pill" id="langSwitch" role="group" aria-label="Language / Мова">
+      <button class="lang-opt" type="button" data-lang="en" aria-pressed="true">EN</button>
+      <span class="lang-sep" aria-hidden="true">|</span>
+      <button class="lang-opt" type="button" data-lang="uk" aria-pressed="false">UA</button>
+    </div>
+    <!-- Плейсхолдер: t.me/hive_studio — ЗАМІНИТИ на реальний Telegram студії (усі входження) -->
+    <a class="btn btn-primary" href="https://t.me/hive_studio" rel="noopener"><span data-i18n="nav.cta">Message on Telegram</span></a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="mobileMenu" aria-label="Menu" data-i18n-aria="nav.burger_aria">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+  <nav class="m-menu" id="mobileMenu" aria-label="Mobile menu" data-i18n-aria="nav.mobile_menu_aria">
+    <a href="#services" data-i18n="nav.services">Services</a>
+    <a href="#cases" data-i18n="nav.cases">Cases</a>
+    <a href="#process" data-i18n="nav.process">Process</a>
+    <a href="#prices" data-i18n="nav.pricing">Pricing</a>
+    <a href="#faq" data-i18n="nav.faq">FAQ</a>
+    <a href="#contacts" data-i18n="nav.contacts">Contacts</a>
+    <a class="btn btn-primary" href="https://t.me/hive_studio" rel="noopener"><span data-i18n="nav.cta">Message on Telegram</span></a>
+  </nav>
+</header>
+
+<main id="main">
+<!-- 2. HERO -->
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="rv">
+      <span class="eyebrow" data-i18n="hero.eyebrow">Websites &amp; Telegram bots for small business</span>
+      <h1 data-i18n="hero.h1">A website and a bot that take your leads — so you don't have to</h1>
+      <p class="lead" data-i18n="hero.sub">While you're still replying in the DMs, the client has already gone to a competitor. We build sites and bots that work 24/7: they capture leads, book clients and sell — even when you're busy.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary pulse" href="https://t.me/hive_studio" rel="noopener">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4 3 11l5 2 2 6 3-4 5 4 3-15Z"/></svg>
+          <span data-i18n="hero.cta">Message on Telegram</span>
+        </a>
+        <a class="q-link" href="#cases"><span data-i18n="hero.cases">See the cases</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+      <div class="chips">
+        <span class="chip chip-offer"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 5 5 19"/><circle cx="7.5" cy="7.5" r="2"/><circle cx="16.5" cy="16.5" r="2"/></svg><span data-i18n="chip.offer">−15% on your first order</span></span>
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg><span data-i18n="chip.launch">Live in 3–7 days</span></span>
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 12 22l-9-9V4h9l8.6 8.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span data-i18n="chip.price">Price known upfront</span></span>
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H8l-4 4V4Z"/><path d="M9 10h6"/></svg><span data-i18n="chip.edits">14 days of free edits</span></span>
+      </div>
+    </div>
+    <div class="phone-zone rv">
+      <div>
+        <div class="phone" role="group" aria-label="Interactive demo of a barbershop Telegram booking bot" data-i18n-aria="demo.aria">
+          <div class="phone-notch"></div>
+          <div class="screen">
+            <div class="chat-head">
+              <span class="chat-avatar"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="5" y="7" width="14" height="12" rx="3"/><path d="M12 4v3M9.5 12h.01M14.5 12h.01M9.5 15.5h5"/></svg></span>
+              <span>
+                <span class="chat-name" data-i18n="demo.name">Booking bot · Barbershop</span><br>
+                <span class="chat-status" data-i18n="demo.status">online · @hive_demo_bot</span>
+              </span>
+            </div>
+            <div class="chat" id="demoChat" aria-live="polite">
+              <!-- підказка замість «дири» у початковому стані; ховається CSS(:has(.bub-you)), логіка site.js не чіпана -->
+              <p class="chat-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v13M6 13l6 6 6-6"/></svg><span data-i18n="demo.hint">pick a service — the demo continues</span></p>
+              <div class="qreplies" data-step="1" hidden>
+                <button class="qr" type="button" data-i18n="demo.svc1">Men's haircut</button>
+                <button class="qr" type="button" data-i18n="demo.svc2">Beard trim</button>
+                <button class="qr" type="button" data-i18n="demo.svc3">Haircut + beard</button>
+              </div>
+              <div class="qreplies" data-step="2" hidden>
+                <button class="qr" type="button" data-i18n="demo.slot1">Today 16:00</button>
+                <button class="qr" type="button" data-i18n="demo.slot2">Tomorrow 11:00</button>
+                <button class="qr" type="button" data-i18n="demo.slot3">Tomorrow 18:30</button>
+              </div>
+            </div>
+            <div class="composer" aria-hidden="true">
+              <span data-i18n="demo.composer">Message…</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4 3 11l5 2 2 6 3-4 5 4 3-15Z"/></svg>
+            </div>
+            <button class="chat-retry" id="demoRetry" type="button" data-i18n="demo.retry">Replay the demo</button>
+          </div>
+        </div>
+        <p class="phone-cap" data-i18n="demo.cap">This is how the bot books a client while you work.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. ПОЗИЦІОНУВАННЯ -->
+<section class="band" id="edge">
+  <div class="wrap">
+    <div class="center rv">
+      <h2 data-i18n="young.h2">A young studio — that's your advantage</h2>
+      <p class="sub" data-i18n="young.text">We're a small team that takes projects personally. No assembly line, no account managers in between: you talk directly to the people doing the work. That's why our prices sit below agencies — and your project gets more attention, not less.</p>
+    </div>
+    <div class="grid grid-3">
+      <div class="card rv">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h16M4 15h16M9 4l-3 16M18 4l-3 16"/></svg></span>
+        <h3 data-i18n="young.c1.title">Lower price</h3>
+        <p data-i18n="young.c1.body">No office, no bloated staff — you pay for results, not our overhead.</p>
+      </div>
+      <div class="card rv">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8L12 3Z"/></svg></span>
+        <h3 data-i18n="young.c2.title">−15% on your first order</h3>
+        <p data-i18n="young.c2.body">Try the quality risk-free. We're sure you'll come back.</p>
+      </div>
+      <div class="card rv">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 13h8"/></svg></span>
+        <h3 data-i18n="young.c3.title">Mockup before you pay</h3>
+        <p data-i18n="young.c3.body">We show you the design first. You pay once you've seen and approved it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. БОЛІ -->
+<section id="pains">
+  <div class="wrap">
+    <div class="center rv">
+      <h2 data-i18n="pain.h2">Sound familiar?</h2>
+      <p class="sub" data-i18n="pain.sub">The everyday situations where a small business quietly loses leads.</p>
+    </div>
+    <div class="grid grid-3">
+      <div class="card rv">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4L4 21l1.2-4.8A8.4 8.4 0 1 1 21 11.5Z"/></svg></span>
+        <h3 data-i18n="pain.c1.title">Leads stuck in the DMs</h3>
+        <p data-i18n="pain.c1.body">Clients write on Instagram or Telegram, you answer between tasks. Some slip through, some go to a competitor.</p>
+      </div>
+      <div class="card rv">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>
+        <h3 data-i18n="pain.c2.title">No website — or one that does nothing</h3>
+        <p data-i18n="pain.c2.body">A page exists, but brings no leads. Clients can't tell what you offer or what it costs.</p>
+      </div>
+      <div class="card rv">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span>
+        <h3 data-i18n="pain.c3.title">Everything rides on you</h3>
+        <p data-i18n="pain.c3.body">Bookings, replies, reminders — all manual. No system working without you.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. ПОСЛУГИ -->
+<section class="band" id="services">
+  <div class="wrap">
+    <div class="center rv">
+      <h2 data-i18n="services.h2">Four formats — for four different jobs</h2>
+      <p class="sub" data-i18n="services.sub">Prices start at $100. The final number comes after a brief — no hidden extras.</p>
+    </div>
+    <div class="grid grid-4">
+      <div class="card rv">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M7 8h7M7 11.5h10"/></svg></span>
+        <h3 data-i18n="services.s1.title">Business site</h3>
+        <p data-i18n="services.s1.body">Who you are, what you offer, prices, contacts and a lead form. Fast and to the point.</p>
+        <p class="price" data-i18n="services.price">from $100</p>
+      </div>
+      <div class="card rv">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3 5 14h5l-1 7 8-11h-5l1-7Z"/></svg></span>
+        <h3 data-i18n="services.s2.title">Landing page</h3>
+        <p data-i18n="services.s2.body">A selling page for one service or promo: offer, benefits, cases, FAQ, lead form.</p>
+        <p class="price" data-i18n="services.price">from $100</p>
+      </div>
+      <div class="card rv">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="7" width="14" height="12" rx="3"/><path d="M12 4v3M9.5 12h.01M14.5 12h.01M9.5 15.5h5"/></svg></span>
+        <h3 data-i18n="services.s3.title">Booking bot</h3>
+        <p data-i18n="services.s3.body">Clients pick a service, choose a time and confirm — right in Telegram. Reminders for you and for them.</p>
+        <p class="price" data-i18n="services.price">from $100</p>
+      </div>
+      <div class="card rv">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16l-1.4 11a2 2 0 0 1-2 1.8H7.4a2 2 0 0 1-2-1.8L4 8Z"/><path d="M8.5 11V7a3.5 3.5 0 0 1 7 0v4"/></svg></span>
+        <h3 data-i18n="services.s4.title">Shop bot</h3>
+        <p data-i18n="services.s4.body">Catalog, cart, orders and payment inside Telegram. Sell without a website.</p>
+        <p class="price" data-i18n="services.price">from $100</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. КЕЙСИ (демо) -->
+<section id="cases">
+  <div class="wrap">
+    <div class="center rv">
+      <h2 data-i18n="cases.h2">Cases by industry</h2>
+      <p class="sub" data-i18n="cases.note">These are demo concepts — we show how each format works for your niche. Real cases will appear after our first projects.</p>
+    </div>
+    <div class="filters rv" role="group" aria-label="Filter cases by industry" data-i18n-aria="cases.filter_aria">
+      <button class="fbtn on" data-filter="all" type="button" data-i18n="cases.filter_all">All</button>
+      <button class="fbtn" data-filter="beauty" type="button" data-i18n="cases.filter_beauty">Beauty</button>
+      <button class="fbtn" data-filter="horeca" type="button" data-i18n="cases.filter_horeca">Food &amp; hospitality</button>
+      <button class="fbtn" data-filter="med" type="button" data-i18n="cases.filter_medical">Medical</button>
+      <button class="fbtn" data-filter="auto" type="button" data-i18n="cases.filter_auto">Auto</button>
+      <button class="fbtn" data-filter="fit" type="button" data-i18n="cases.filter_fitness">Fitness</button>
+      <button class="fbtn" data-filter="masters" type="button" data-i18n="cases.filter_masters">Solo pros</button>
+    </div>
+    <div class="grid grid-3" id="caseGrid">
+      <article class="card case rv" data-cat="beauty">
+        <div class="case-top"><span class="case-niche" data-i18n="cases.filter_beauty">Beauty</span><span class="badge badge-demo" data-i18n="cases.badge">demo concept</span></div>
+        <div class="case-mock"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="6.5" r="2.5"/><path d="M8.5 8.5 20 20M15.5 8.5 4 20"/></svg></div>
+        <h3 data-i18n="cases.c1.title">Barbershop — booking bot</h3>
+        <p data-i18n="cases.c1.body">A client books in Telegram in 30 seconds, the barber sees the schedule.</p>
+        <p class="case-res"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17 10 11l4 4 6-6M20 9v5h-5"/></svg><span data-i18n="cases.c1.res">Demo: −70% manual bookings.</span></p>
+      </article>
+      <article class="card case rv" data-cat="horeca">
+        <div class="case-top"><span class="case-niche" data-i18n="cases.filter_horeca">Food &amp; hospitality</span><span class="badge badge-demo" data-i18n="cases.badge">demo concept</span></div>
+        <div class="case-mock"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3v8a3 3 0 0 0 6 0V3M8 11v10"/><path d="M17 3c-1.7 1.5-2.5 3.5-2.5 6 0 1.7 1 2.7 2.5 2.7V21"/></svg></div>
+        <h3 data-i18n="cases.c2.title">Café — landing + menu</h3>
+        <p data-i18n="cases.c2.body">Menu, promos, table reservations.</p>
+        <p class="case-res"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17 10 11l4 4 6-6M20 9v5h-5"/></svg><span data-i18n="cases.c2.res">Demo: booking requests 24/7.</span></p>
+      </article>
+      <article class="card case rv" data-cat="med">
+        <div class="case-top"><span class="case-niche" data-i18n="cases.filter_medical">Medical</span><span class="badge badge-demo" data-i18n="cases.badge">demo concept</span></div>
+        <div class="case-mock"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.6-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.4-9 9-9 9Z"/><path d="M8.5 12h2l1-2.5 1.5 5 1-2.5h2"/></svg></div>
+        <h3 data-i18n="cases.c3.title">Dental clinic — site + booking</h3>
+        <p data-i18n="cases.c3.body">Services, prices, appointment booking.</p>
+        <p class="case-res"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17 10 11l4 4 6-6M20 9v5h-5"/></svg><span data-i18n="cases.c3.res">Demo: fewer calls, more bookings.</span></p>
+      </article>
+      <article class="card case rv" data-cat="auto">
+        <div class="case-top"><span class="case-niche" data-i18n="cases.filter_auto">Auto</span><span class="badge badge-demo" data-i18n="cases.badge">demo concept</span></div>
+        <div class="case-mock"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15 5.7 9.6A2 2 0 0 1 7.6 8h8.8a2 2 0 0 1 1.9 1.6L20 15v4h-3M7 19H4v-4h16"/><circle cx="7.5" cy="19" r="1.6"/><circle cx="16.5" cy="19" r="1.6"/></svg></div>
+        <h3 data-i18n="cases.c4.title">Auto repair — business site + form</h3>
+        <p data-i18n="cases.c4.body">Services, prices, a repair request form.</p>
+        <p class="case-res"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17 10 11l4 4 6-6M20 9v5h-5"/></svg><span data-i18n="cases.c4.res">Demo: leads coming in overnight.</span></p>
+      </article>
+      <article class="card case rv" data-cat="fit">
+        <div class="case-top"><span class="case-niche" data-i18n="cases.filter_fitness">Fitness</span><span class="badge badge-demo" data-i18n="cases.badge">demo concept</span></div>
+        <div class="case-mock"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h2M19 12h2M6 8v8M18 8v8M9 12h6"/><rect x="5" y="7" width="2" height="10" rx="1"/><rect x="17" y="7" width="2" height="10" rx="1"/></svg></div>
+        <h3 data-i18n="cases.c5.title">Fitness club — membership landing</h3>
+        <p data-i18n="cases.c5.body">Club cards, schedule, trial-visit sign-up.</p>
+        <p class="case-res"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17 10 11l4 4 6-6M20 9v5h-5"/></svg><span data-i18n="cases.c5.res">Demo: memberships sold online.</span></p>
+      </article>
+      <article class="card case rv" data-cat="masters">
+        <div class="case-top"><span class="case-niche" data-i18n="cases.filter_masters">Solo pros</span><span class="badge badge-demo" data-i18n="cases.badge">demo concept</span></div>
+        <div class="case-mock"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4.5a4 4 0 0 0-5 5L4 15v5h5l5.5-5.5a4 4 0 0 0 5-5L17 7.5l-2.5-3Z"/></svg></div>
+        <h3 data-i18n="cases.c6.title">Solo master — bot card</h3>
+        <p data-i18n="cases.c6.body">Services, prices, booking.</p>
+        <p class="case-res"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17 10 11l4 4 6-6M20 9v5h-5"/></svg><span data-i18n="cases.c6.res">Demo: clients book without calling.</span></p>
+      </article>
+    </div>
+  </div>
+</section>
+<!-- 7. ПРОЦЕС -->
+<section class="band" id="process">
+  <div class="wrap">
+    <div class="center rv">
+      <h2 data-i18n="process.h2">From brief to launch — in the open</h2>
+      <p class="sub" data-i18n="process.sub">Six steps — at every one you see what's happening and what it costs.</p>
+    </div>
+    <div class="steps">
+      <div class="step rv"><span class="step-no">1</span><h3 data-i18n="process.s1.title">Brief</h3><p data-i18n="process.s1.body">15 minutes on Telegram: the task, your niche, examples you like.</p></div>
+      <div class="step rv"><span class="step-no">2</span><h3 data-i18n="process.s2.title">Mockup</h3><p data-i18n="process.s2.body">We show structure and design before any development payment.</p></div>
+      <div class="step rv"><span class="step-no">3</span><h3 data-i18n="process.s3.title">Approval</h3><p data-i18n="process.s3.body">You review and request edits. The price is set at this stage.</p></div>
+      <div class="step rv"><span class="step-no">4</span><h3 data-i18n="process.s4.title">Build</h3><p data-i18n="process.s4.body">We code it, wire up the bot or form, and test on phone and desktop.</p></div>
+      <div class="step rv"><span class="step-no">5</span><h3 data-i18n="process.s5.title">Launch</h3><p data-i18n="process.s5.body">We publish, connect the domain and Telegram, and verify leads come through.</p></div>
+      <div class="step rv"><span class="step-no">6</span><h3 data-i18n="process.s6.title">Support</h3><p data-i18n="process.s6.body">14 days of free edits. After that — by agreement. We don't disappear.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. ROI-ПЕРЕВАГИ -->
+<section id="value">
+  <div class="wrap">
+    <div class="center rv">
+      <h2 data-i18n="roi.h2">What your business gets</h2>
+      <p class="sub" data-i18n="roi.sub">No tech for tech's sake — just what an owner actually gains.</p>
+    </div>
+    <div class="grid grid-3">
+      <div class="card rv">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span>
+        <h3 data-i18n="roi.c1.title">Leads 24/7</h3>
+        <p data-i18n="roi.c1.body">The site and bot take clients at night, on weekends, whenever you're busy.</p>
+      </div>
+      <div class="card rv">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5a3.5 3.5 0 0 1 4 4L8 20l-4.5.5L4 16 14.5 5.5Z"/></svg></span>
+        <h3 data-i18n="roi.c2.title">Less manual work</h3>
+        <p data-i18n="roi.c2.body">Bookings, reminders and replies run automatically. You get back to the craft.</p>
+      </div>
+      <div class="card rv">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7 10 17l-5-5"/></svg></span>
+        <h3 data-i18n="roi.c3.title">No client gets lost</h3>
+        <p data-i18n="roi.c3.body">Every lead is captured and reaches you. Nothing "gets lost in the DMs".</p>
+      </div>
+      <div class="card rv">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17 10 11l4 4 6-6M20 9v5h-5"/></svg></span>
+        <h3 data-i18n="roi.c4.title">Pays for itself fast</h3>
+        <p data-i18n="roi.c4.body">One or two new clients a month and the site has already covered its cost.</p>
+      </div>
+      <div class="card rv">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v5c0 4.4-3.2 7.6-8 9-4.8-1.4-8-4.6-8-9V7l8-4Z"/><path d="M9 12l2 2 4-4"/></svg></span>
+        <h3 data-i18n="roi.c5.title">You look established</h3>
+        <p data-i18n="roi.c5.body">A modern site and bot build trust before the first call.</p>
+      </div>
+      <div class="card rv">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 5.5h2"/></svg></span>
+        <h3 data-i18n="roi.c6.title">Perfect on mobile</h3>
+        <p data-i18n="roi.c6.body">Most clients arrive from phones — the site and bot are flawless at 390px.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. СТЕК -->
+<section class="band" id="stack">
+  <div class="wrap center">
+    <div class="rv">
+      <h2 data-i18n="stack.h2">What your project runs on</h2>
+      <p class="sub" data-i18n="stack.sub">Short and clear — the details stay with us.</p>
+      <div class="stack">
+        <span class="tech"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6 3 12l5 6M16 6l5 6-5 6"/></svg><span data-i18n="stack.b1">HTML/CSS/JS</span></span>
+        <span class="tech"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4 3 11l5 2 2 6 3-4 5 4 3-15Z"/></svg><span data-i18n="stack.b2">Telegram Bot API</span></span>
+        <span class="tech"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span data-i18n="stack.b3">Mobile-first 390–1280</span></span>
+        <span class="tech"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3 5 14h5l-1 7 8-11h-5l1-7Z"/></svg><span data-i18n="stack.b4">Fast loading</span></span>
+        <span class="tech"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v5c0 4.4-3.2 7.6-8 9-4.8-1.4-8-4.6-8-9V7l8-4Z"/></svg><span data-i18n="stack.b5">No needless dependencies</span></span>
+        <span class="tech"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14 0 18M12 3c-3 3.5-3 14 0 18"/></svg><span data-i18n="stack.b6">Hosting &amp; domain</span></span>
+        <span class="tech"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg><span data-i18n="stack.b7">Lead analytics</span></span>
+      </div>
+      <p class="note" data-i18n="stack.note">We pick the tech for the job — you don't need to dig into it.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 10. ВІДГУКИ (демо) + АКЦІЯ -->
+<section id="reviews">
+  <div class="wrap">
+    <div class="center rv">
+      <h2 data-i18n="reviews.h2">Reviews &amp; how we work</h2>
+      <p class="sub" data-i18n="reviews.note">Real reviews will appear after our first projects. For now — the way we work.</p>
+    </div>
+    <div class="promo rv">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8L12 3Z"/></svg></span>
+      <div>
+        <h3 data-i18n="reviews.offer.title">−15% on your first order</h3>
+        <p data-i18n="reviews.offer.body">Try us in action — we're sure you'll come back. After that, most clients keep working with us on an ongoing basis.</p>
+      </div>
+    </div>
+    <div class="grid grid-3">
+      <figure class="card quote rv">
+        <svg class="quote-mark" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 8c-3 1-5 3.5-5 7v1h5v-5H7.5C8 9.8 9 8.9 10 8.5V8Zm9 0c-3 1-5 3.5-5 7v1h5v-5h-2.5c.5-1.2 1.5-2.1 2.5-2.5V8Z"/></svg>
+        <blockquote><p data-i18n="reviews.q1">"Fast turnaround, and we saw the mockup before paying. Leads came in during the first week."</p></blockquote>
+        <figcaption class="quote-who">
+          <span class="quote-ava"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span>
+          <span data-i18n="reviews.q1_by">barbershop</span> <span class="badge badge-demo" data-i18n="reviews.badge">demo example</span>
+        </figcaption>
+      </figure>
+      <figure class="card quote rv">
+        <svg class="quote-mark" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 8c-3 1-5 3.5-5 7v1h5v-5H7.5C8 9.8 9 8.9 10 8.5V8Zm9 0c-3 1-5 3.5-5 7v1h5v-5h-2.5c.5-1.2 1.5-2.1 2.5-2.5V8Z"/></svg>
+        <blockquote><p data-i18n="reviews.q2">"The booking bot took a pile of manual work off my hands. Clients book on their own."</p></blockquote>
+        <figcaption class="quote-who">
+          <span class="quote-ava"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span>
+          <span data-i18n="reviews.q2_by">solo master</span> <span class="badge badge-demo" data-i18n="reviews.badge">demo example</span>
+        </figcaption>
+      </figure>
+      <figure class="card quote rv">
+        <svg class="quote-mark" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 8c-3 1-5 3.5-5 7v1h5v-5H7.5C8 9.8 9 8.9 10 8.5V8Zm9 0c-3 1-5 3.5-5 7v1h5v-5h-2.5c.5-1.2 1.5-2.1 2.5-2.5V8Z"/></svg>
+        <blockquote><p data-i18n="reviews.q3">"What I liked: the price was clear from the start. No surprises."</p></blockquote>
+        <figcaption class="quote-who">
+          <span class="quote-ava"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span>
+          <span data-i18n="reviews.q3_by">café</span> <span class="badge badge-demo" data-i18n="reviews.badge">demo example</span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 11. ПРО СТУДІЮ -->
+<section class="band" id="studio">
+  <div class="wrap">
+    <div class="rv" style="max-width:760px">
+      <h2 data-i18n="about.h2">Hive Studio — a small team with a grown-up process</h2>
+      <p class="lead" data-i18n="about.text">We build websites and Telegram bots for small businesses. A small team means direct communication, fast decisions and attention to every project. No assembly line: the people doing your project are the people running it.</p>
+      <div class="team">
+        <span class="role"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5a3.5 3.5 0 0 1 4 4L8 20l-4.5.5L4 16 14.5 5.5Z"/></svg><span data-i18n="about.r1">Design</span></span>
+        <span class="role"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6 3 12l5 6M16 6l5 6-5 6"/></svg><span data-i18n="about.r2">Development</span></span>
+        <span class="role"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span data-i18n="about.r3">QA / testing</span></span>
+        <span class="role"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13a7 7 0 0 1 14 0v4a2 2 0 0 1-2 2h-2v-5h4M5 13v4a2 2 0 0 0 2 2h2v-5H5"/></svg><span data-i18n="about.r4">Support</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 12. ГАРАНТІЇ / RISK-REVERSAL -->
+<section id="guarantees">
+  <div class="wrap">
+    <div class="center rv">
+      <h2 data-i18n="risk.h2">What we guarantee — and how we stay after launch</h2>
+      <p class="sub" data-i18n="risk.sub">Minimal risk for you at every stage.</p>
+    </div>
+    <div class="grid grid-3">
+      <div class="guar rv">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 13h8"/></svg></span>
+        <div><h3 data-i18n="risk.i1.title">Mockup before you pay</h3><p data-i18n="risk.i1.body">You see the result before paying for development.</p></div>
+      </div>
+      <div class="guar rv">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M7 7.5C7 6 8.8 5 11 5c2.5 0 4 1.2 4 3 0 4-8.5 2.5-8.5 6.5 0 1.8 1.8 3 4.5 3 2.2 0 4-1 4-2.5"/></svg></span>
+        <div><h3 data-i18n="risk.i2.title">Payment in stages</h3><p data-i18n="risk.i2.body">Never all upfront: mockup approved → development → launch.</p></div>
+      </div>
+      <div class="guar rv">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5a3.5 3.5 0 0 1 4 4L8 20l-4.5.5L4 16 14.5 5.5Z"/></svg></span>
+        <div><h3 data-i18n="risk.i3.title">14 days of free edits</h3><p data-i18n="risk.i3.body">After launch we fix and polish at no extra cost.</p></div>
+      </div>
+      <div class="guar rv">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h16M4 15h16M9 4l-3 16M18 4l-3 16"/></svg></span>
+        <div><h3 data-i18n="risk.i4.title">Price known upfront</h3><p data-i18n="risk.i4.body">Final cost after the brief, no hidden extras.</p></div>
+      </div>
+      <div class="guar rv">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span>
+        <div><h3 data-i18n="risk.i5.title">Support after launch</h3><p data-i18n="risk.i5.body">Reply within 4 hours. We don't vanish after go-live.</p></div>
+      </div>
+      <div class="guar rv" style="background:linear-gradient(150deg,#182631,#1C232D);border-color:rgba(34,211,238,.35)">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4 3 11l5 2 2 6 3-4 5 4 3-15Z"/></svg></span>
+        <div><h3 data-i18n="risk.i6.title">Simple to start</h3><p data-i18n="risk.i6.body">One step: message us on Telegram. We reply with a plan and a price.</p>
+        <p style="margin-top:10px"><a class="q-link" href="https://t.me/hive_studio" rel="noopener"><span data-i18n="risk.cta">Message on Telegram →</span></a></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 13. ЦІНИ -->
+<section class="band" id="prices">
+  <div class="wrap">
+    <div class="center rv">
+      <h2 data-i18n="prices.h2">Pricing — clear, final after the brief</h2>
+      <p class="sub" data-i18n="prices.sub">Starting at $100. Final cost depends on scope and is known before we start. No hidden extras.</p>
+    </div>
+    <div class="grid grid-4">
+      <div class="card plan rv">
+        <h3 data-i18n="prices.p1.title">Business site</h3>
+        <p data-i18n="prices.p1.body">Who you are, services, prices, contacts, lead form.</p>
+        <p class="plan-price" data-i18n="prices.from">from $100</p>
+      </div>
+      <div class="card plan rv" style="border-color:rgba(34,211,238,.5);box-shadow:0 0 0 1px rgba(34,211,238,.15),0 12px 30px rgba(34,211,238,.08)">
+        <span class="badge badge-pop" data-i18n="prices.p2.badge">Popular</span>
+        <h3 data-i18n="prices.p2.title">Landing page</h3>
+        <p data-i18n="prices.p2.body">A selling page: offer, benefits, cases, FAQ, lead form.</p>
+        <p class="plan-price" data-i18n="prices.from">from $100</p>
+      </div>
+      <div class="card plan rv">
+        <h3 data-i18n="prices.p3.title">Booking bot</h3>
+        <p data-i18n="prices.p3.body">Client booking in Telegram, reminders, schedule.</p>
+        <p class="plan-price" data-i18n="prices.from">from $100</p>
+      </div>
+      <div class="card plan rv">
+        <h3 data-i18n="prices.p4.title">Shop bot</h3>
+        <p data-i18n="prices.p4.body">Catalog, cart, orders and payment in Telegram.</p>
+        <p class="plan-price" data-i18n="prices.from">from $100</p>
+      </div>
+    </div>
+    <p class="note center rv" style="margin-top:22px" data-i18n="prices.note">Prices are indicative — the final quote comes after the brief. Payment in stages.</p>
+  </div>
+</section>
+
+<!-- 14. FAQ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="center rv">
+      <h2 data-i18n="nav.faq">FAQ</h2>
+      <p class="sub" data-i18n="faq.sub">Short answers to what clients ask most.</p>
+    </div>
+    <div class="faq rv">
+      <details open>
+        <summary data-i18n="faq.q1">How long does a launch take?</summary>
+        <p class="a" data-i18n="faq.a1">Usually 3–7 days for a business site or landing, 4–7 for a booking bot, up to 10 for a shop bot. We keep this pace because the mockup is approved before development starts.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq.q2">How much does it cost?</summary>
+        <p class="a" data-i18n="faq.a2">From $100. The final number comes after a brief and is known before we start — no hidden extras.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq.q3">Can I see the design before paying?</summary>
+        <p class="a" data-i18n="faq.a3">Yes. The mockup comes before any development payment — you pay once you've seen and approved it.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq.q4">What do you need from me?</summary>
+        <p class="a" data-i18n="faq.a4">15 minutes for the brief: the task, your niche, examples, contacts. We handle the rest.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq.q5">Does it work on a phone?</summary>
+        <p class="a" data-i18n="faq.a5">Yes — the site and bot are flawless on mobile (390px), tablet and desktop (1280px).</p>
+      </details>
+      <details>
+        <summary data-i18n="faq.q6">Will my site be unique?</summary>
+        <p class="a" data-i18n="faq.a6">Yes. Every project is built for your niche and goal — not copy-pasted from a template.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq.q7">What happens after launch?</summary>
+        <p class="a" data-i18n="faq.a7">14 days of free edits, then support by agreement. We reply within 4 hours.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq.q8">How do I pay?</summary>
+        <p class="a" data-i18n="faq.a8">In stages: mockup approved → development → launch. Details on Telegram.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- 15. CTA-ФОРМА + TELEGRAM -->
+<section class="band" id="contacts">
+  <div class="wrap cta-grid">
+    <div class="cta-copy rv">
+      <span class="eyebrow" data-i18n="nav.contacts">Contacts</span>
+      <h2 data-i18n="contacts.h2">Tell us the task — we'll reply with a plan and a price</h2>
+      <p class="sub" data-i18n="contacts.sub">Message us on Telegram or leave a request below. We reply within a day, propose a plan and name the price before we start.</p>
+      <a class="btn btn-primary pulse" href="https://t.me/hive_studio" rel="noopener">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4 3 11l5 2 2 6 3-4 5 4 3-15Z"/></svg>
+        <span data-i18n="hero.cta">Message on Telegram</span>
+      </a>
+      <p class="note" style="margin-top:14px"><span data-i18n="contacts.label_studio">Studio:</span> <a href="https://t.me/hive_studio" rel="noopener" style="color:var(--cyan-hi)">@hive_studio</a> · <span data-i18n="contacts.label_demobot">Booking demo bot:</span> <a href="https://t.me/hive_demo_bot" rel="noopener" style="color:var(--cyan-hi)">@hive_demo_bot</a></p>
+    </div>
+    <form class="form rv" id="leadForm" novalidate>
+      <div class="field">
+        <label for="fName" data-i18n="form.name.label">Name</label>
+        <input id="fName" name="name" type="text" autocomplete="name" placeholder="What should we call you?" data-i18n-placeholder="form.name.placeholder" required>
+      </div>
+      <div class="field">
+        <label for="fTg" data-i18n="form.telegram.label">Telegram</label>
+        <input id="fTg" name="telegram" type="text" autocomplete="off" placeholder="@username or phone" data-i18n-placeholder="form.telegram.placeholder" required>
+      </div>
+      <div class="field">
+        <label for="fTask" data-i18n="form.task.label">About the task</label>
+        <textarea id="fTask" name="task" placeholder="e.g. business site for a barbershop + booking bot" data-i18n-placeholder="form.task.placeholder"></textarea>
+      </div>
+      <button class="btn btn-quiet" type="submit" data-i18n="form.submit">Send request</button>
+      <p class="form-alt" data-i18n="form.alt">or</p>
+      <p class="form-ok" id="formOk" role="status" data-i18n="form.success">Thanks! Your request is in — we'll reply on Telegram within a day.</p>
+      <!-- Хук бекенду: у MVP site.js лише показує demo-success (#formOk). Продакшн: у обробнику submit надіслати JSON {name, telegram, task} через fetch("<endpoint>") -->
+    </form>
+  </div>
+</section>
+</main>
+<!-- 16. ФУТЕР -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="logo" href="#top" aria-label="Hive Studio — back to top" data-i18n-aria="nav.logo_aria">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.5 20 7v10l-8 4.5L4 17V7l8-4.5Z" stroke="#22D3EE" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 7.5 16 10v4l-4 2.5L8 14v-4l4-2.5Z" fill="rgba(34,211,238,.18)" stroke="#22D3EE" stroke-width="1.4" stroke-linejoin="round"/></svg>
+          Hive&nbsp;Studio
+        </a>
+        <p data-i18n="footer.slogan">Hive Studio — websites and bots that take your leads for you.</p>
+      </div>
+      <nav class="foot-col" aria-label="Services" data-i18n-aria="footer.services">
+        <h4 data-i18n="footer.services">Services</h4>
+        <a href="#services" data-i18n="footer.p1">Business site</a>
+        <a href="#services" data-i18n="footer.p2">Landing page</a>
+        <a href="#services" data-i18n="footer.p3">Booking bot</a>
+        <a href="#services" data-i18n="footer.p4">Shop bot</a>
+      </nav>
+      <nav class="foot-col" aria-label="Navigation" data-i18n-aria="footer.nav">
+        <h4 data-i18n="footer.nav">Navigation</h4>
+        <a href="#cases" data-i18n="footer.n1">Cases</a>
+        <a href="#process" data-i18n="footer.n2">Process</a>
+        <a href="#prices" data-i18n="footer.n3">Pricing</a>
+        <a href="#faq" data-i18n="footer.n4">FAQ</a>
+      </nav>
+      <div class="foot-col">
+        <h4 data-i18n="footer.contacts">Contacts</h4>
+        <a href="https://t.me/hive_studio" rel="noopener" data-i18n="footer.tg">Telegram @hive_studio</a>
+        <a href="https://t.me/hive_demo_bot" rel="noopener" data-i18n="footer.bot">demo bot @hive_demo_bot</a>
+      </div>
+    </div>
+    <div class="foot-bot">
+      <span data-i18n="footer.copy">© 2026 Hive Studio. Built with care for small businesses.</span>
+      <span data-i18n="footer.demo_note">Cases and reviews on this page are demo concepts. Real ones will appear after our first projects.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- 17. МОДАЛКА ПЕРШОГО ВІЗИТУ: за замовчуванням ПРИХОВАНА (hidden).
+     scripts: показ лише якщо localStorage hive_lang відсутній (langModal.removeAttribute('hidden'));
+     ESC → закрити = EN; вибір → hive_lang + applyLang + приховати.
+     focus-trap-ready: контейнер діалогу з aria-modal; перший focus scripts ставить на #langChooseEn,
+     tab-порядок усередині — 2 кнопки. -->
+<div class="lang-modal" id="langModal" hidden>
+  <div class="lang-modal-card" role="dialog" aria-modal="true" aria-labelledby="langModalTitle">
+    <span class="lang-modal-eyebrow" aria-hidden="true">Hive&nbsp;Studio</span>
+    <h2 id="langModalTitle">Choose your language<span class="lang-modal-alt"> / Оберіть мову</span></h2>
+    <p class="lang-modal-sub">You can switch anytime in the header <span aria-hidden="true">·</span> Мову можна змінити у шапці</p>
+    <div class="lang-modal-btns">
+      <button class="btn btn-primary lang-choice" type="button" id="langChooseEn">English</button>
+      <button class="btn btn-quiet lang-choice" type="button" id="langChooseUk">Українська</button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

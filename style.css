@@ -1,0 +1,371 @@
+/* ============ Hive Studio v4 — premium graphite + restrained electric-cyan ============ */
+:root{
+  --bg:#0E1116;          /* глибокий графіт */
+  --band:#11151B;        /* тиха смуга-секція */
+  --surface:#161B22;
+  --card:#1C232D;
+  --card-hi:#212A36;
+  --ink:#E8ECF1;
+  --muted:#B4BECB;        /* v6: піднятий контраст дрібного сірого тексту */
+  --line:#2A323D;
+  --cyan:#22D3EE;        /* electric cyan — точково */
+  --cyan-hi:#67E8F9;
+  --cyan-dim:rgba(34,211,238,.14);
+  --on-cyan:#04252B;     /* текст на cyan (AA) */
+  --ok:#43B97F;          /* приглушений зелений: демо/успіх */
+  --ok-bg:rgba(67,185,127,.12);
+  --r:16px;
+  --glow:0 0 24px rgba(34,211,238,.28);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  background:var(--bg);color:var(--ink);
+  font-size:16px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+section{padding:72px 0;scroll-margin-top:84px}
+.band{background:var(--band)}
+
+/* --- типографіка --- */
+h1{font-size:clamp(32px,5.2vw,54px);line-height:1.12;font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(24px,3.4vw,38px);line-height:1.2;font-weight:800;letter-spacing:-.015em;margin-bottom:14px}
+h3{font-size:19px;font-weight:700;line-height:1.35}
+.lead{color:var(--muted);font-size:clamp(16px,1.6vw,18.5px);max-width:640px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--cyan)}
+.eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:var(--glow)}
+.sub{color:var(--muted);max-width:660px;margin-bottom:28px}
+.note{color:var(--muted);font-size:14px}
+.center{text-align:center}
+.center .eyebrow,.center .sub{margin-left:auto;margin-right:auto}
+.center .sub{margin-bottom:36px}
+
+/* --- skip link / focus --- */
+.skip{position:absolute;left:-9999px;top:0;background:var(--cyan);color:var(--on-cyan);
+  padding:10px 16px;border-radius:0 0 10px 0;font-weight:700;z-index:200}
+.skip:focus{left:0}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:2px;border-radius:6px}
+
+/* --- кнопки --- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  min-height:48px;padding:12px 22px;border-radius:12px;border:1px solid transparent;
+  font-size:16px;font-weight:700;cursor:pointer;
+  transition:transform .18s ease,box-shadow .25s ease,background .2s ease,border-color .2s ease,color .2s ease}
+.btn-primary{background:var(--cyan);color:var(--on-cyan);box-shadow:0 0 0 1px rgba(34,211,238,.35),0 10px 28px rgba(34,211,238,.18)}
+.btn-primary:hover{background:var(--cyan-hi);transform:translateY(-2px);box-shadow:0 0 0 1px rgba(103,232,249,.5),0 14px 34px rgba(34,211,238,.28)}
+.btn-quiet{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn-quiet:hover{border-color:var(--cyan);color:var(--cyan-hi);transform:translateY(-2px)}
+.q-link{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-weight:600;
+  min-height:44px;padding:8px 4px;border-bottom:1px solid transparent;
+  transition:color .2s ease,border-color .2s ease}
+.q-link:hover{color:var(--cyan-hi);border-color:var(--cyan)}
+/* м'який glow-pulse головного CTA (едва помітний, не блима) */
+@keyframes ctaPulse{
+  0%,100%{box-shadow:0 0 0 1px rgba(34,211,238,.30),0 10px 26px rgba(34,211,238,.14)}
+  50%{box-shadow:0 0 0 1px rgba(34,211,238,.55),0 12px 38px rgba(34,211,238,.30)}
+}
+.pulse{animation:ctaPulse 3.2s ease-in-out infinite}
+
+/* --- чіпи / бейджі --- */
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--muted);
+  background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 12px;min-height:36px}
+.chip svg{width:16px;height:16px;stroke:var(--cyan)}
+/* акційний чіп-оффер у hero (v6) */
+.chip-offer{color:var(--cyan-hi);font-weight:700;background:rgba(34,211,238,.10);
+  border-color:rgba(34,211,238,.45);box-shadow:0 0 18px rgba(34,211,238,.12)}
+.chip-offer svg{stroke:var(--cyan-hi)}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:.04em;
+  border-radius:999px;padding:4px 10px}
+.badge-demo{background:var(--ok-bg);color:var(--ok);border:1px solid rgba(67,185,127,.35)}
+.badge-pop{background:var(--cyan-dim);color:var(--cyan-hi);border:1px solid rgba(34,211,238,.35)}
+
+/* --- сітки карток --- */
+.grid{display:grid;gap:18px;grid-template-columns:1fr}
+.grid>*{min-width:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px;
+  transition:transform .22s ease,border-color .22s ease,box-shadow .28s ease,background .22s ease}
+.card:hover{transform:translateY(-4px);border-color:rgba(34,211,238,.45);box-shadow:0 14px 34px rgba(0,0,0,.4),0 0 0 1px rgba(34,211,238,.12)}
+.card h3{margin:14px 0 8px}
+.card p{color:var(--muted);font-size:15px}
+.price{color:var(--cyan-hi)!important;font-weight:800;font-size:17px;margin-top:12px}
+.ico{width:44px;height:44px;border-radius:12px;background:var(--cyan-dim);border:1px solid rgba(34,211,238,.28);
+  display:flex;align-items:center;justify-content:center}
+.ico svg{width:22px;height:22px;stroke:var(--cyan)}
+
+/* ---------- 1. шапка ---------- */
+.hdr{position:sticky;top:0;z-index:100;background:rgba(14,17,22,.88);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hdr-in{display:flex;align-items:center;gap:22px;min-height:72px}
+.logo{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.01em}
+.logo svg{width:26px;height:26px}
+.nav{display:flex;gap:4px;margin-left:auto}
+.nav a{padding:10px 12px;border-radius:10px;color:var(--muted);font-weight:600;font-size:15px;
+  transition:color .18s ease,background .18s ease}
+.nav a:hover{color:var(--ink);background:var(--surface)}
+.hdr .btn{min-height:44px;padding:10px 16px;font-size:14.5px}
+.burger{display:none;margin-left:auto;width:46px;height:46px;border-radius:12px;background:var(--surface);
+  border:1px solid var(--line);cursor:pointer;align-items:center;justify-content:center}
+.burger svg{width:22px;height:22px;stroke:var(--ink)}
+.m-menu{display:none;border-top:1px solid var(--line);background:var(--band);padding:12px 20px 20px}
+.m-menu.open{display:block}
+.m-menu a{display:flex;align-items:center;justify-content:space-between;min-height:48px;
+  color:var(--ink);font-weight:600;border-bottom:1px solid var(--line)}
+.m-menu a:last-child{border-bottom:none}
+.m-menu .btn{width:100%;margin-top:14px}
+
+/* ---------- 2. hero ---------- */
+.hero{padding:80px 0 72px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;top:-180px;right:-120px;width:560px;height:560px;border-radius:50%;
+  background:radial-gradient(circle,rgba(34,211,238,.09) 0%,rgba(34,211,238,0) 62%);pointer-events:none}
+.hero-grid{display:grid;gap:48px;grid-template-columns:1fr;align-items:center}
+.hero h1{margin:18px 0 16px}
+.hero .lead{margin-bottom:26px}
+.hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-bottom:26px}
+/* телефон із демо-ботом — wow-момент, м'яке cyan-сяйво */
+.phone-zone{display:flex;justify-content:center}
+.phone{width:min(320px,88vw);background:#0B0E12;border:1px solid var(--line);border-radius:34px;padding:14px;
+  box-shadow:0 0 0 1px rgba(34,211,238,.10),0 24px 70px rgba(0,0,0,.55),0 0 70px rgba(34,211,238,.12);
+  transition:transform .3s ease,box-shadow .3s ease}
+.phone:hover{transform:translateY(-4px);box-shadow:0 0 0 1px rgba(34,211,238,.18),0 28px 80px rgba(0,0,0,.6),0 0 90px rgba(34,211,238,.18)}
+.phone-notch{width:110px;height:22px;border-radius:11px;background:#151A21;margin:0 auto 10px}
+.screen{background:var(--surface);border-radius:22px;overflow:hidden;border:1px solid var(--line)}
+.chat-head{display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--card);border-bottom:1px solid var(--line)}
+.chat-avatar{width:34px;height:34px;border-radius:50%;background:var(--cyan-dim);border:1px solid rgba(34,211,238,.35);
+  display:flex;align-items:center;justify-content:center;flex:none}
+.chat-avatar svg{width:18px;height:18px;stroke:var(--cyan)}
+.chat-name{font-weight:700;font-size:14px}
+.chat-status{font-size:12px;color:var(--cyan-hi)}
+.chat{min-height:250px;max-height:250px;padding:14px;display:flex;flex-direction:column;gap:8px;overflow:hidden}
+.composer{display:flex;align-items:center;gap:8px;padding:9px 12px;border-top:1px solid var(--line);background:var(--card)}
+.composer span{flex:1;font-size:13px;color:#8A96A8}
+.composer svg{width:18px;height:18px;stroke:var(--cyan)}
+.bub{max-width:86%;padding:9px 12px;border-radius:14px;font-size:14.5px;line-height:1.5;color:var(--ink);font-weight:500;
+  opacity:0;transform:translateY(8px);transition:opacity .3s ease,transform .3s ease}
+.bub.show{opacity:1;transform:none}
+.bub-bot{align-self:flex-start;background:var(--card-hi);border:1px solid var(--line);border-bottom-left-radius:4px}
+.bub-you{align-self:flex-end;background:var(--cyan-dim);border:1px solid rgba(34,211,238,.35);
+  border-bottom-right-radius:4px}
+.bub-you b{color:var(--cyan-hi);font-weight:700}
+.qreplies{display:flex;flex-wrap:wrap;gap:6px;align-self:flex-start;opacity:0;transform:translateY(8px);
+  transition:opacity .3s ease,transform .3s ease}
+.qreplies[hidden]{display:none!important}
+.qreplies.show{opacity:1;transform:none}
+/* підказка замість пустої «дири» у чаті; привітання (єдина .bub без діалогу) — не в рахунок,
+   ховається лише коли почався діалог (.bub-you). site.js не змінений. */
+.chat-hint{margin:auto;order:9;display:flex;align-items:center;justify-content:center;gap:8px;
+  text-align:center;font-size:13px;font-weight:600;color:var(--muted);letter-spacing:.01em}
+.chat-hint svg{width:15px;height:15px;stroke:var(--cyan);flex:none}
+.chat:has(.bub-you) .chat-hint{display:none}
+.qr{font:inherit;font-size:13px;font-weight:600;color:var(--cyan-hi);background:rgba(34,211,238,.08);cursor:pointer;
+  border:1px solid rgba(34,211,238,.45);border-radius:999px;padding:7px 12px;min-height:34px;
+  transition:background .18s ease,transform .18s ease}
+.qr:hover{background:var(--cyan-dim);transform:translateY(-1px)}
+.chat-retry{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 14px 14px;
+  font:inherit;font-size:13px;font-weight:700;color:var(--cyan-hi);letter-spacing:.01em;
+  background:rgba(34,211,238,.07);border:1px solid rgba(34,211,238,.45);border-radius:999px;
+  cursor:pointer;min-height:38px;padding:8px 16px;
+  transition:background .18s ease,box-shadow .25s ease,transform .18s ease}
+.chat-retry:hover{background:var(--cyan-dim);box-shadow:0 0 18px rgba(34,211,238,.20);transform:translateY(-1px)}
+.phone-cap{text-align:center;color:var(--muted);font-size:14px;margin-top:14px;max-width:320px}
+
+/* ---------- кейси ---------- */
+.filters{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:26px}
+.fbtn{font:inherit;font-size:14px;font-weight:600;color:var(--muted);background:var(--surface);
+  border:1px solid var(--line);border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer;
+  transition:color .2s ease,border-color .2s ease,background .2s ease}
+.fbtn:hover{color:var(--ink);border-color:rgba(34,211,238,.4)}
+.fbtn.on{color:var(--on-cyan);background:var(--cyan);border-color:var(--cyan);box-shadow:0 6px 18px rgba(34,211,238,.22)}
+.case{display:flex;flex-direction:column;gap:12px}
+.case-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.case-niche{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--cyan)}
+.case h3{margin:0}
+.case-mock{height:120px;border-radius:12px;background:linear-gradient(160deg,#151B24,#10151C);
+  border:1px solid var(--line);display:flex;align-items:center;justify-content:center;overflow:hidden;
+  transition:border-color .25s ease}
+.case:hover .case-mock{border-color:rgba(34,211,238,.4)}
+.case-mock svg{width:64px;height:64px;stroke:var(--cyan);opacity:.85}
+.case-res{display:flex;align-items:center;gap:8px;color:var(--ok)!important;font-size:14px;font-weight:600}
+.case-res svg{width:16px;height:16px;stroke:var(--ok);flex:none}
+.card-hidden{display:none}
+
+/* ---------- процес ---------- */
+.steps{display:grid;gap:16px;grid-template-columns:1fr;counter-reset:step}
+.step{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;
+  transition:transform .22s ease,border-color .22s ease}
+.step:hover{transform:translateY(-3px);border-color:rgba(34,211,238,.4)}
+.step-no{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:12px;
+  background:var(--cyan-dim);border:1px solid rgba(34,211,238,.35);color:var(--cyan-hi);font-weight:800;font-size:16px;margin-bottom:12px}
+.step h3{margin:0 0 6px}
+.step p{color:var(--muted);font-size:15px}
+
+/* ---------- стек ---------- */
+.stack{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-bottom:18px}
+.tech{display:inline-flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);
+  border-radius:12px;padding:10px 16px;font-size:14.5px;font-weight:600;color:var(--ink);
+  transition:border-color .2s ease,transform .2s ease}
+.tech:hover{border-color:rgba(34,211,238,.45);transform:translateY(-2px)}
+.tech svg{width:16px;height:16px;stroke:var(--cyan)}
+
+/* ---------- відгуки ---------- */
+.promo{background:linear-gradient(150deg,#1C232D,#182631);border:1px solid rgba(34,211,238,.35);
+  border-radius:var(--r);padding:26px;display:flex;gap:18px;align-items:flex-start;margin-bottom:22px;
+  box-shadow:inset 0 1px 0 rgba(34,211,238,.10),0 0 40px rgba(34,211,238,.06)}
+.promo .ico{flex:none}
+.promo h3{margin:0 0 6px}
+.quote{display:flex;flex-direction:column;gap:14px}
+.quote p{color:var(--ink)!important;font-size:15.5px;font-style:normal}
+.quote-who{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:14px}
+.quote-ava{width:36px;height:36px;border-radius:50%;background:var(--surface);border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;flex:none}
+.quote-ava svg{width:17px;height:17px;stroke:var(--muted)}
+.quote-mark{width:26px;height:26px;stroke:var(--cyan);opacity:.8}
+
+/* ---------- про студію ---------- */
+.team{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.role{display:inline-flex;align-items:center;gap:9px;background:var(--surface);border:1px solid var(--line);
+  border-radius:999px;padding:10px 18px;font-weight:600;font-size:15px;transition:border-color .2s ease}
+.role:hover{border-color:rgba(34,211,238,.4)}
+.role svg{width:17px;height:17px;stroke:var(--cyan)}
+
+/* ---------- гарантії ---------- */
+.guar{display:flex;gap:16px;align-items:flex-start;background:var(--card);border:1px solid var(--line);
+  border-radius:var(--r);padding:22px;transition:transform .22s ease,border-color .22s ease}
+.guar:hover{transform:translateY(-3px);border-color:rgba(34,211,238,.4)}
+.guar .ico{flex:none}
+.guar h3{margin:0 0 6px;font-size:17px}
+.guar p{color:var(--muted);font-size:15px}
+
+/* ---------- ціни ---------- */
+.plan{position:relative;display:flex;flex-direction:column;gap:10px}
+.plan .badge-pop{position:absolute;top:16px;right:16px}
+.plan-price{font-size:24px;font-weight:800;color:var(--cyan-hi);margin-top:auto;padding-top:8px}
+.plan ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+.plan li{display:flex;gap:9px;align-items:flex-start;color:var(--muted);font-size:14.5px}
+.plan li svg{width:16px;height:16px;stroke:var(--cyan);flex:none;margin-top:4px}
+
+/* ---------- FAQ ---------- */
+.faq{max-width:860px;margin:0 auto}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:12px;
+  overflow:hidden;transition:border-color .2s ease}
+.faq details[open]{border-color:rgba(34,211,238,.4)}
+.faq summary{display:flex;align-items:center;justify-content:space-between;gap:14px;cursor:pointer;
+  padding:18px 20px;font-weight:700;font-size:16px;min-height:44px;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";width:12px;height:12px;flex:none;border-right:2px solid var(--cyan);
+  border-bottom:2px solid var(--cyan);transform:rotate(45deg);transition:transform .25s ease}
+.faq details[open] summary::after{transform:rotate(-135deg)}
+.faq .a{padding:0 20px 18px;color:var(--muted);font-size:15px}
+
+/* ---------- CTA-форма ---------- */
+.cta-grid{display:grid;gap:26px;grid-template-columns:1fr}
+.cta-copy h2{margin-bottom:12px}
+.cta-copy .sub{margin-bottom:22px}
+.form{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:14px;font-weight:700;margin-bottom:6px}
+.field input,.field textarea{width:100%;background:var(--surface);border:1px solid var(--line);border-radius:12px;
+  padding:12px 14px;font:inherit;color:var(--ink);min-height:48px;transition:border-color .2s ease}
+.field textarea{min-height:110px;resize:vertical}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px rgba(34,211,238,.18)}
+.field input::placeholder,.field textarea::placeholder{color:#8A96A8}
+.form .btn{width:100%}
+.form-alt{display:flex;align-items:center;gap:12px;margin-top:16px;color:var(--muted);font-size:14px}
+.form-alt::before,.form-alt::after{content:"";flex:1;height:1px;background:var(--line)}
+.form-ok{display:none;background:var(--ok-bg);border:1px solid rgba(67,185,127,.4);color:var(--ok);
+  border-radius:12px;padding:14px 16px;font-weight:600;font-size:15px;margin-top:14px}
+.form-ok.show{display:block}
+
+/* ---------- футер ---------- */
+footer{background:#0B0E12;border-top:1px solid var(--line);padding:56px 0 28px}
+.foot-grid{display:grid;gap:30px;grid-template-columns:1fr}
+.foot-brand .logo{margin-bottom:12px}
+.foot-brand p{color:var(--muted);font-size:15px;max-width:340px}
+.foot-col h4{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--cyan);margin-bottom:14px}
+.foot-col a,.foot-col span{display:block;color:var(--muted);font-size:15px;padding:6px 0;
+  transition:color .18s ease}
+.foot-col a:hover{color:var(--cyan-hi)}
+.foot-bot{margin-top:36px;padding-top:22px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;
+  gap:10px;justify-content:space-between;color:var(--muted);font-size:13.5px}
+
+/* ---------- i18n: перемикач мови (пілюля EN|UA) ---------- */
+.lang-pill{display:inline-flex;align-items:center;gap:2px;background:var(--surface);
+  border:1px solid var(--line);border-radius:999px;padding:3px;flex:none}
+.lang-opt{font:inherit;font-size:12.5px;font-weight:800;letter-spacing:.06em;color:var(--muted);
+  background:transparent;border:0;border-radius:999px;padding:7px 12px;min-height:36px;cursor:pointer;
+  transition:color .18s ease,background .18s ease}
+.lang-opt:hover{color:var(--ink);background:var(--card-hi)}
+.lang-opt[aria-pressed="true"]{color:var(--cyan-hi);background:var(--cyan-dim);
+  box-shadow:inset 0 0 0 1px rgba(34,211,238,.45)}
+.lang-sep{color:var(--line);font-size:13px;user-select:none}
+/* ---------- i18n: модалка першого візиту (scripts знімає [hidden]) ---------- */
+.lang-modal{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;
+  padding:20px;background:rgba(8,10,14,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.lang-modal[hidden]{display:none!important}
+.lang-modal-card{width:min(430px,100%);background:linear-gradient(150deg,#182631,#1C232D);
+  border:1px solid rgba(34,211,238,.35);border-radius:20px;padding:34px 30px;text-align:center;
+  box-shadow:0 0 0 1px rgba(34,211,238,.12),0 24px 70px rgba(0,0,0,.6),0 0 70px rgba(34,211,238,.10)}
+.lang-modal-eyebrow{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--cyan);margin-bottom:10px}
+.lang-modal-card h2{font-size:clamp(21px,4.4vw,26px);margin-bottom:8px}
+.lang-modal-alt{display:block;font-size:15px;font-weight:700;color:var(--muted);letter-spacing:0;margin-top:4px}
+.lang-modal-sub{color:var(--muted);font-size:14px;margin-bottom:24px}
+.lang-modal-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.lang-modal-btns .btn{flex:1 1 150px;max-width:190px}
+@media (max-width:767.5px){
+  .lang-pill{margin-left:auto}
+  .burger{margin-left:8px}
+  .lang-modal-card{padding:28px 20px}
+}
+@media (min-width:768px){
+  .hdr-in{gap:16px}
+}
+/* 768–1023: EN CTA довший за шапку — компактніша раскладка, щоб не було горизонтального overflow */
+@media (min-width:768px) and (max-width:1023.98px){
+  .hdr-in{gap:8px}
+  .nav a{padding:9px 5px;font-size:13px}
+  .lang-opt{padding:6px 9px}
+  .hdr .btn{padding:9px 10px;font-size:12.5px;white-space:nowrap;flex-shrink:1;min-width:0}
+  .hdr .btn>span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+}
+
+/* ---------- reveal ---------- */
+.rv{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rv{opacity:1!important;transform:none!important;transition:none}
+  .bub,.qreplies{opacity:1;transform:none;transition:none}
+  .pulse{animation:none}
+  .card:hover,.phone:hover,.btn:hover,.step:hover,.guar:hover,.tech:hover,.role:hover,.fbtn.on:hover{transform:none}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
+/* ---------- адаптив ---------- */
+@media (max-width:767.5px){
+  section{padding:56px 0}
+  .nav,.hdr .btn{display:none}
+  .burger{display:flex}
+  .hero{padding-top:44px}
+  .hero-cta{flex-direction:column;align-items:stretch}
+  .hero-cta .q-link{justify-content:center}
+  .promo{flex-direction:column}
+}
+@media (min-width:768px){
+  .grid-2{grid-template-columns:repeat(2,1fr)}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .cta-grid{grid-template-columns:1.1fr .9fr}
+  .foot-grid{grid-template-columns:1.4fr 1fr 1fr 1fr}
+  .hero-grid{grid-template-columns:1.08fr .92fr}
+}
+@media (min-width:1024px){
+  .grid-3{grid-template-columns:repeat(3,1fr)}
+  .grid-4{grid-template-columns:repeat(4,1fr)}
+  .steps{grid-template-columns:repeat(3,1fr)}
+}
