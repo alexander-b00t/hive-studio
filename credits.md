@@ -11,6 +11,8 @@ All photos: **Pexels**, free license (https://pexels.com/license/) — free for 
 | auto.jpg | Auto repair | https://www.pexels.com/photo/car-in-an-auto-repair-garage-15489246/ | https://images.pexels.com/photos/15489246/pexels-photo-15489246.jpeg?auto=compress&cs=tinysrgb&w=900 |
 | fitness.jpg | Fitness club | https://www.pexels.com/photo/interior-of-modern-fitness-club-with-various-machines-and-equipment-7031705/ | https://images.pexels.com/photos/7031705/pexels-photo-7031705.jpeg?auto=compress&cs=tinysrgb&w=900 |
 | master.jpg | Solo master (craftsman) | https://www.pexels.com/photo/carpentry-in-workshop-5894266/ | https://images.pexels.com/photos/5894266/pexels-photo-5894266.jpeg?auto=compress&cs=tinysrgb&w=900 |
+| web.jpg | Web/landing service card | https://www.pexels.com/photo/gray-laptop-computer-109371/ | https://images.pexels.com/photos/109371/pexels-photo-109371.jpeg?auto=compress&cs=tinysrgb&w=900 |
+| bot.jpg | Booking-bot service card | https://www.pexels.com/photo/16247540/ | https://images.pexels.com/photos/16247540/pexels-photo-16247540.jpeg?auto=compress&cs=tinysrgb&w=900 |
 
 Backup candidates (not downloaded): barbershop 4625628 / 10024232, gym 17227606 / 29149073, craftsman 33837461, dental 6812556.
 

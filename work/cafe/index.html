@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember &amp; Oat — Neighborhood Coffee House</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,900;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4ECE1;--ink:#3B2A20;--accent:#C8643C;--soft:#E4D3BC;--card:#FBF6EE;--muted:#6B5548}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,sans-serif;line-height:1.65;overflow-x:hidden}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:900;line-height:1.05}
+section{scroll-margin-top:88px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 32px}
+a{color:inherit}
+header{position:sticky;top:0;z-index:10;background:rgba(244,236,225,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--soft)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.logo{font-family:'Fraunces',serif;font-weight:900;font-size:23px;text-decoration:none}
+.logo i{color:var(--accent);font-style:normal}
+.links{display:flex;gap:30px;font-size:14px;font-weight:500}
+.links a{text-decoration:none}
+.links a:hover{color:var(--accent)}
+.btn{display:inline-block;background:var(--accent);color:#FDF9F2;text-decoration:none;font-weight:600;font-size:14px;padding:13px 26px;border-radius:999px;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;padding:92px 0 84px}
+.kicker{font-size:12px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:clamp(46px,6.4vw,78px);margin:20px 0 22px}
+h1 em{font-style:italic;font-weight:500;color:var(--accent)}
+.lead{font-size:18px;color:var(--muted);max-width:44ch;margin-bottom:32px}
+.heroart{position:relative;display:flex;align-items:center;justify-content:center}
+.blob{position:absolute;width:78%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 32% 28%,#EFDCC4,#DFC3A0 70%)}
+.bean{position:absolute;border-radius:50% 50% 50% 0;background:var(--accent);opacity:.55}
+.b1{width:26px;height:26px;top:6%;right:12%;transform:rotate(40deg)}
+.b2{width:16px;height:16px;bottom:10%;left:8%;transform:rotate(-25deg);opacity:.4}
+.cup{position:relative;width:74%;max-width:320px}
+.quote-strip{background:var(--ink);color:#F0E6D8;padding:56px 0}
+.quote-strip blockquote{font-family:'Fraunces',serif;font-style:italic;font-size:clamp(22px,3vw,32px);line-height:1.35;max-width:22ch;margin:0 auto;text-align:center}
+.quote-strip cite{display:block;font-family:'Inter',sans-serif;font-style:normal;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-top:18px;text-align:center}
+h2{font-size:clamp(30px,4vw,44px);margin-bottom:14px}
+.sub{color:var(--muted);max-width:52ch;margin-bottom:48px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;padding-bottom:90px}
+.card{background:var(--card);border:1px solid var(--soft);border-radius:24px;padding:34px 28px;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-5px);box-shadow:0 18px 34px rgba(59,42,32,.12)}
+.ico{width:54px;height:54px;border-radius:50%;background:#F0E2CD;display:flex;align-items:center;justify-content:center;margin-bottom:20px}
+.ico svg{width:28px;height:28px}
+.card h3{font-size:21px;margin-bottom:8px}
+.card p{font-size:14.5px;color:var(--muted)}
+.price{display:flex;align-items:baseline;justify-content:center;gap:14px;flex-wrap:wrap;text-align:center;padding:0 32px 90px}
+.price .from{font-family:'Fraunces',serif;font-size:clamp(38px,5vw,58px);color:var(--accent)}
+.price .note{color:var(--muted);font-size:15px;max-width:34ch}
+.final{text-align:center;padding:0 32px 96px}
+.final .btn{font-size:16px;padding:16px 38px}
+footer{border-top:1px solid var(--soft);padding:34px 0 40px;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.demo{font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+@media(max-width:600px){
+.wrap{padding:0 22px}
+.hero{grid-template-columns:1fr;padding:56px 0 60px;gap:40px}
+.links{display:none}
+.cards{grid-template-columns:1fr}
+.price{flex-direction:column;gap:6px}
+footer{flex-direction:column}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="logo" href="#top">Ember <i>&amp;</i> Oat</a>
+<nav class="links"><a href="#menu">Menu</a><a href="#hours">Hours</a><a href="#visit">Visit</a></nav>
+<a class="btn" href="https://t.me/hive_studio_bot" target="_blank" rel="noopener">Reserve a table</a>
+</div></header>
+
+<main id="top">
+<section class="wrap hero">
+<div>
+<div class="kicker">Neighborhood coffee house</div>
+<h1>Slow mornings, <em>roasted daily.</em></h1>
+<p class="lead">Small batches, oat milk on the house, and a corner seat that always seems to be free. Coffee the way a street corner should taste.</p>
+<a class="btn" href="https://t.me/hive_studio_bot" target="_blank" rel="noopener">Reserve a table</a>
+</div>
+<div class="heroart">
+<div class="blob"></div><div class="bean b1"></div><div class="bean b2"></div>
+<svg class="cup" viewBox="0 0 220 210" aria-hidden="true">
+<ellipse cx="104" cy="190" rx="66" ry="9" fill="#3B2A20" opacity=".14"/>
+<path d="M118 62c-8-10 8-14 0-26M140 66c-8-10 8-14 0-26" stroke="#C8643C" stroke-width="6" stroke-linecap="round" fill="none" opacity=".8"/>
+<path d="M52 84h92v38a46 46 0 0 1-92 0z" fill="#3B2A20"/>
+<path d="M144 92h12a17 17 0 0 1 0 34h-14" fill="none" stroke="#3B2A20" stroke-width="10"/>
+<ellipse cx="98" cy="84" rx="46" ry="10" fill="#C8643C"/>
+<ellipse cx="98" cy="84" rx="30" ry="6" fill="#F4ECE1" opacity=".35"/>
+</svg>
+</div>
+</section>
+
+<section class="quote-strip"><div class="wrap">
+<blockquote>“The flat white that made me cancel my other café habit.”</blockquote>
+<cite>Mara K. · regular · demo quote</cite>
+</div></section>
+
+<section class="wrap" id="menu" style="padding-top:90px">
+<h2>What we’re known for</h2>
+<p class="sub">Three things, done properly, every single morning.</p>
+<div class="cards">
+<div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#C8643C" stroke-width="1.8"><ellipse cx="12" cy="12" rx="7" ry="9"/><path d="M12 4c-3 3-3 13 0 16"/></svg></div><h3>Single-origin pour over</h3><p>Rotating micro-lot, brewed by the cup while you wait.</p></div>
+<div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#C8643C" stroke-width="1.8"><path d="M3 17c4-9 14-9 18 0-4 2-14 2-18 0z"/><path d="M12 8V5M9 6l-.5-2M15 6l.5-2"/></svg></div><h3>Wood-fired pastries</h3><p>Croissants and morning buns, out of the oven at 7:30.</p></div>
+<div class="card" id="hours"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#C8643C" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></div><h3>A quiet corner seat</h3><p>Open 7–15, no laptops on weekends, unhurried by design.</p></div>
+</div>
+</section>
+
+<section class="price" id="visit">
+<div class="from">from $3.50</div>
+<div class="note">Espresso, filter and seasonal specials — big menu, honest prices, no rush.</div>
+</section>
+
+<section class="final">
+<h2 style="margin-bottom:12px">Save your seat for tomorrow morning</h2>
+<p class="sub" style="margin:0 auto 30px;text-align:center">Message us on Telegram and we’ll put the kettle on.</p>
+<a class="btn" href="https://t.me/hive_studio_bot" target="_blank" rel="noopener">Reserve a table</a>
+</section>
+</main>
+
+<footer><div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;width:100%">
+<span>© 2026 Ember &amp; Oat Coffee</span>
+<span class="demo">Concept demo · Hive Studio</span>
+</div></footer>
+</body>
+</html>
