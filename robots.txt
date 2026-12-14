@@ -1,2 +1,3 @@
 User-agent: *
-Disallow: /
+Allow: /
+Sitemap: https://alexander-b00t.github.io/hive-studio/sitemap.xml
