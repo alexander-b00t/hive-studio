@@ -1,3 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /uk/checkout/
+Disallow: /ru/checkout/
+Disallow: /en/checkout/
+Disallow: /credits.html
 Sitemap: https://alexander-b00t.github.io/hive-studio/sitemap.xml
