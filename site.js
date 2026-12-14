@@ -23,8 +23,9 @@ const I18N = {
     cat_search:'Пошук…',
     cats:{all:'Усі',dress:'Сукні',tops:'Топи',shirts:'Сорочки',pants:'Штани',skirts:'Спідниці',outer:'Верхній одяг',sets:'Комплекти'},
     sort_def:'За замовчуванням', sort_cheap:'Ціна: дешевше', sort_exp:'Ціна: дорожче', sort_new:'Спочатку нові',
-    empty:'Нічого не знайшлося. Змініть фільтр.',
+    empty:'Нічого не знайшлося. Спробуйте іншу категорію або слово — або скиньте фільтр до «Усі».',
     add:'До кошика', added:'Додано', view3d:'дивитись у 3D', hit:'hit',
+    card3d:'3D-огляд', card4:'4 кути · реальне фото', card_save:'−10% з кодом KISS10',
     t_shirt:'сорочка', one:'універсальний',
     tile1_n:'Крій', tile1_p:'Модельні шви й лекала: силует тримає форму без натяжки.',
     tile2_n:'Тканини', tile2_p:'Бавовна, віскоза, трикотаж, лен — склад кожної речі вказаний на бірці.',
@@ -66,7 +67,7 @@ const I18N = {
     foot_note:'Демо-магазин: ціни, відгуки та контакти — приклад',
     d_promo_ph:'Промокод (KISS10)', d_promo_btn:'Застосувати',
     d_sum:'Сума', d_disc:'Знижка KISS10', d_total:'Разом', d_go:'Оформити (демо)',
-    d_empty:'Кошик порожній. Загляньте в каталог.', d_browse:'До каталогу', remove:'прибрати',
+    d_empty:'Кошик порожній. Оберіть річ у каталозі — знижку KISS10 застосуєте просто тут.', d_browse:'До каталогу', remove:'прибрати',
     ok_msg:'Демо: замовлення «оформлено», нічого не списано.', empty_cart:'Кошик порожній.',
     ship:'Нова Пошта, 1–2 дні. Безкоштовно від 3000 ₴.',
     info_over:'Доставка та повернення', info_h:'Замовлення, доставка, повернення', info_side:'Умови нижче — демонстраційні для цього демо-магазину.',
@@ -106,8 +107,9 @@ const I18N = {
     cat_search:'Search…',
     cats:{all:'All',dress:'Dresses',tops:'Tops',shirts:'Shirts',pants:'Trousers',skirts:'Skirts',outer:'Outerwear',sets:'Sets'},
     sort_def:'Default', sort_cheap:'Price: low', sort_exp:'Price: high', sort_new:'New first',
-    empty:'Nothing found. Change the filter.',
+    empty:'Nothing found. Try another category or word — or reset the filter to All.',
     add:'Add to cart', added:'Added', view3d:'view in 3D', hit:'hit',
+    card3d:'View in 3D', card4:'4 angles · real photo', card_save:'−10% with code KISS10',
     t_shirt:'shirt', one:'one size',
     tile1_n:'Cut', tile1_p:'Patterned seams and blocks: the silhouette holds its shape without strain.',
     tile2_n:'Fabrics', tile2_p:'Cotton, viscose, knit, linen — every garment lists its composition on the label.',
@@ -149,7 +151,7 @@ const I18N = {
     foot_note:'Demo store: prices, reviews and contacts are illustrative',
     d_promo_ph:'Promo code (KISS10)', d_promo_btn:'Apply',
     d_sum:'Subtotal', d_disc:'KISS10 discount', d_total:'Total', d_go:'Checkout (demo)',
-    d_empty:'Your cart is empty. Visit the catalog.', d_browse:'Open catalog', remove:'remove',
+    d_empty:'Your cart is empty. Pick a piece in the catalog — apply KISS10 for −10% right here.', d_browse:'Open catalog', remove:'remove',
     ok_msg:'Demo: order "placed", nothing was charged.', empty_cart:'Cart is empty.',
     ship:'Nova Poshta, 1–2 days. Free over UAH 3000.',
     info_over:'Delivery & returns', info_h:'Ordering, delivery, returns', info_side:'The terms below are demonstrative for this demo store.',
@@ -296,17 +298,20 @@ function renderChips(){
 }
 function cardHTML(p){
   const badge = p.badge==='hit' ? '<span class="badge">'+t('hit')+'</span>' : (p.badge==='new' ? '<span class="badge new">New</span>' : '');
-  const media = p.img
-    ? '<div class="swatch photo" onclick="openV3(\''+p.id+'\')" role="button" aria-label="'+esc(pname(p))+' 3D">'+
-      badge+'<span class="badge d3">3D ▸</span><img src="'+p.img+'" alt="'+esc(pname(p))+' — '+(lang==='uk'?'реальне фото, чотири ракурси':'real photo, four views')+'" loading="lazy"></div>'
-    : '<div class="swatch sheen '+p.sw+'" onclick="openV3(\''+p.id+'\')" role="button" aria-label="'+esc(pname(p))+' 3D">'+
-      badge+'<span class="badge d3">3D ▸</span><span class="mono" aria-hidden="true">'+esc(p.id[0].toUpperCase()+p.id[1])+'</span></div>';
+  const fabRaw = String((p.mat && (p.mat[lang]||p.mat.uk)) || '').replace(/\s*\((?:демо|demo)\)/i,'');
+  const media = '<div class="plate tone-'+p.id+(p.img?' photo':'')+'" onclick="openV3(\''+p.id+'\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();openV3(\''+p.id+'\');}" role="button" tabindex="0" aria-label="'+esc(pname(p))+' — '+t('card3d')+'">'+
+    (p.img?'<img src="'+p.img+'" alt="'+esc(pname(p))+' — '+(lang==='uk'?'реальне фото, чотири ракурси':'real photo, four views')+'" loading="lazy">':'')+
+    '<span class="plate-fx" aria-hidden="true"></span>'+
+    badge+
+    '<span class="pill3d" aria-hidden="true"><i>\u27F3</i>'+t('card3d')+'</span>'+
+    '<span class="pov"><span class="cat">'+t('cats')[p.cat]+'</span><h3>'+esc(pname(p))+'</h3>'+
+    (fabRaw?'<span class="fab">'+t('mat_l')+': '+esc(fabRaw)+'</span>':'')+
+    '<span class="price">'+money(p.price)+'</span></span>'+
+  '</div>';
   return '<article class="card rv">'+ media +
-    '<div class="body"><span class="cat">'+t('cats')[p.cat]+'</span>'+
-    '<h3 onclick="openV3(\''+p.id+'\')">'+esc(pname(p))+'</h3>'+
-    '<p class="desc">'+esc(pdesc(p))+'</p>'+
+    '<div class="body"><p class="desc">'+esc(pdesc(p))+'</p>'+
     '<div class="sizes">'+p.sizes.map(s=>'<b>'+esc(s)+'</b>').join('')+'</div>'+
-    '<div class="foot"><span class="price">'+money(p.price)+'</span>'+
+    '<div class="foot"><span class="hint4">'+(p.img?t('card4'):t('card_save'))+'</span>'+
     '<button class="add" onclick="quickAdd(\''+p.id+'\',this)">'+t('add')+'</button></div></div></article>';
 }
 function renderBento(){
@@ -353,7 +358,7 @@ function renderCart(){
   else {
     box.innerHTML = cart.map(i=>{
       const p=PRODUCTS.find(x=>x.id===i.id); if(!p) return '';
-      return '<div class="ditem"><div class="mini'+(p.img?'':' sheen '+p.sw)+'">'+(p.img?'<img src="'+p.img+'" alt="">':'')+'</div>'+
+      return '<div class="ditem"><div class="mini tone-'+p.id+'">'+(p.img?'<img src="'+p.img+'" alt="">':'')+'</div>'+
         '<div><h4>'+esc(pname(p))+'</h4><div class="meta">'+esc(i.sz)+' · '+money(p.price)+'</div>'+
         '<div class="qty"><button onclick="setQty(\''+i.key+'\',-1)" aria-label="minus">−</button><span>'+i.qty+'</span><button onclick="setQty(\''+i.key+'\',1)" aria-label="plus">+</button></div>'+
         '<br><span class="rm" onclick="removeIt(\''+i.key+'\')">'+t('remove')+'</span></div>'+
@@ -366,8 +371,8 @@ function renderCart(){
   $('#dDisc').textContent = '−'+money(disc);
   $('#dTotal').textContent = money(total);
 }
-function openCart(){ $('#drawer').classList.add('open'); $('#bd').classList.add('open'); }
-function closeCart(){ $('#drawer').classList.remove('open'); $('#bd').classList.remove('open'); }
+function openCart(){ $('#drawer').classList.add('open'); $('#bd').classList.add('open'); const c=$('#drawer .dclose'); if(c) setTimeout(()=>c.focus(),80); }
+function closeCart(){ const was=$('#drawer').contains(document.activeElement); $('#drawer').classList.remove('open'); $('#bd').classList.remove('open'); if(was){ const b=$('.cartbtn'); if(b) b.focus(); } }
 function applyCartPromo(){
   const v = $('#cartPromo').value.trim().toUpperCase();
   const note = $('#cartPromoNote');
@@ -377,7 +382,7 @@ function applyCartPromo(){
 }
 function checkout(){
   if(!cart.length){ toast(t('empty_cart')); return; }
-  cart=[]; cartPromoOn=false; saveCart(); updateBadge(); renderCart(); closeCart();
+  cart=[]; cartPromoOn=false; saveCart(); const cp=$('#cartPromo'); if(cp) cp.value=''; const cn=$('#cartPromoNote'); if(cn){ cn.textContent=''; cn.classList.remove('ok'); } updateBadge(); renderCart(); closeCart();
   toast(t('ok_msg'));
 }
 function promoGo(e){

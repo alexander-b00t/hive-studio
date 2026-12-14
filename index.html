@@ -21,6 +21,7 @@
 <meta name="twitter:title" content="KISS ROOM — Розкіш щодня">
 <meta name="twitter:description" content="Інтернет-магазин жіночого одягу: крій, посадка, 3D-огляд із реального фото.">
 <meta name="twitter:image" content="https://alexander-b00t.github.io/hive-studio/assets/product-dress-black.jpg">
+<link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://alexander-b00t.github.io/hive-studio/#organization","name":"KISS ROOM","url":"https://alexander-b00t.github.io/hive-studio/","logo":"https://alexander-b00t.github.io/hive-studio/assets/logo-source.jpg"},{"@type":"WebSite","@id":"https://alexander-b00t.github.io/hive-studio/#website","name":"KISS ROOM","url":"https://alexander-b00t.github.io/hive-studio/","inLanguage":["uk","en"]},{"@type":"ClothingStore","@id":"https://alexander-b00t.github.io/hive-studio/#store","name":"KISS ROOM","url":"https://alexander-b00t.github.io/hive-studio/","image":"https://alexander-b00t.github.io/hive-studio/assets/product-dress-black.jpg"},{"@type":"FAQPage","@id":"https://alexander-b00t.github.io/hive-studio/#faq","mainEntity":[{"@type":"Question","name":"Як зробити замовлення?","acceptedAnswer":{"@type":"Answer","text":"Оберіть річ у каталозі, додайте розмір і натисніть «До кошика». У кошику застосуйте промокод KISS10 (−10%) і перейдіть до оформлення — це демо-сценарій, гроші не списуються."}},{"@type":"Question","name":"Як швидко ви доставляєте?","acceptedAnswer":{"@type":"Answer","text":"Нова Пошта по Україні — 1–2 дні з моменту відправки. Безкоштовно від 3000 ₴ (демо-умова)."}},{"@type":"Question","name":"Чи можна повернути річ?","acceptedAnswer":{"@type":"Answer","text":"Так — протягом 14 днів з отримання, якщо збережено бірку і немає слідів носіння. Кошти повертаємо тим самим способом оплати."}},{"@type":"Question","name":"Як підібрати розмір?","acceptedAnswer":{"@type":"Answer","text":"Скористайтесь розмірною сіткою на цій сторінці та відгуками покупців. Якщо між двома розмірами — обирайте більший."}},{"@type":"Question","name":"Як оплатити замовлення?","acceptedAnswer":{"@type":"Answer","text":"Картка онлайн або накладений платіж при отриманні. У цьому демо-магазині обидва способи — імітація."}}]}]}</script>
 <link rel="preload" as="image" href="assets/product-dress-black.jpg">
@@ -79,7 +80,7 @@
       <span class="overline rv" data-i18n="hero_over">Жіночий одяг · крій і посадка</span>
       <h1 class="rv" data-i18n="hero_h">Розкіш щодня. <em>Обери своє.</em></h1>
       <p class="lede rv" data-i18n="hero_lede">Сукні, сорочки, штани, спідниці, верхній одяг і комплекти. Все починається з крою й закінчується посадкою — річ має сісти на тебе, а не навпаки.</p>
-      <div class="acts rv">
+      <div class="acts">
         <button class="btn btn-hero" onclick="goSec('catalog')" data-i18n="hero_cta">До каталогу</button>
         <button class="btn btn-ghost" onclick="goSec('size')" data-i18n="hero_cta2">Розмірна сітка</button>
       </div>
@@ -363,7 +364,7 @@
 
 <!-- ============ CART DRAWER ============ -->
 <div class="backdrop" id="bd" onclick="closeCart()"></div>
-<aside class="drawer" id="drawer" aria-label="cart">
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="shopping cart">
   <div class="dhead">
     <h3 data-i18n="cart">Кошик</h3>
     <button class="dclose" onclick="closeCart()" aria-label="close">✕</button>
@@ -382,7 +383,7 @@
   </div>
 </aside>
 
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 </body>
 </html>
