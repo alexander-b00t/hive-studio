@@ -1,0 +1,20 @@
+---
+// Статичный переключатель языка (SEO-лінки / · /uk/ · /ru/ замість React-island — менше
+// main-thread роботи на лягу: раніше LangSwitch.jsx client:load тягнув весь React-рантайм
+// у критичний шлях). Контракт #langSwitch + .lang-pill/.lang-opt/.lang-sep збережено;
+// localStorage.hive_lang пише инлайн-хендлер у Base.astro.
+import { type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const B = import.meta.env.BASE_URL;
+const locales = [
+  { code: 'en', label: 'EN', href: B },
+  { code: 'uk', label: 'UA', href: B + 'uk/' },
+  { code: 'ru', label: 'RU', href: B + 'ru/' },
+];
+---
+<div class="lang-pill" id="langSwitch" role="group" aria-label="Language / Мова">
+  {locales.map((l, i) => (
+    <>{i > 0 ? <span class="lang-sep" aria-hidden="true">|</span> : null}<a class="lang-opt" href={l.href} data-lang={l.code} aria-current={l.code === lang ? 'page' : undefined}>{l.label}</a></>
+  ))}
+</div>

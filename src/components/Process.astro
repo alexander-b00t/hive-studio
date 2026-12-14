@@ -1,0 +1,28 @@
+---
+// Секция Process #process — вертикальний таймлайн .tl (мова макета page-process):
+// nomor-зони, when-підпис, title/body з process.* ключів.
+import { t, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const steps = [1, 2, 3, 4, 5, 6];
+---
+<section class="alt" id="process">
+  <div class="wrap">
+    <div class="center rv">
+      <span class="eyebrow">{t('process.eyebrow', lang)}</span>
+      <h2>{t('process.h2', lang)}</h2>
+      <p class="lead" style="margin:0 auto">{t('process.sub', lang)}</p>
+    </div>
+    <div class="tl">
+      {steps.map((n) => (
+        <div class="step rv">
+          <span class="step-no" aria-hidden="true">{n < 10 ? `0${n}` : n}</span>
+          <h3>{t(`process.s${n}.title`, lang)}</h3>
+          <p class="when">{t(`process.s${n}.when`, lang)}</p>
+          <p>{t(`process.s${n}.body`, lang)}</p>
+          <span class="artifact tl-art">{t(`process.s${n}.out`, lang)}</span>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

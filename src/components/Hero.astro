@@ -1,0 +1,61 @@
+---
+// Секция 1: hero (порт премиум-макета design-site index.html #top, POLISH-ELEVATE 2026-12):
+// hex-параллакс сот + hb-фон + ambient-слои (mesh/scanline/drift), enter-стаггер с --ed
+// (гейт body.motion из Base.astro; без JS всё видно), kinetic-градиент на em, mini-price
+// строка (COPY-FINAL §1 verbatim), бот-мокап = DemoBot island (контракт #demoBotRoot сохранён)
+// с breathe-анимацией, trust-ряд, смуга офферу HIVE15 знизу.
+import DemoBot from './DemoBot.jsx';
+import { t, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<section class="hero hb" id="top">
+  <div class="hexlay" aria-hidden="true"></div>
+  <div class="wrap hero-grid">
+    <div class="mesh" aria-hidden="true"><i class="m1"></i><i class="m2"></i></div>
+    <div class="scanline" aria-hidden="true"></div>
+    <div class="drift" style="left:12%;top:18%" aria-hidden="true">
+      <svg viewBox="0 0 24 26" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 1l10 6v12l-10 6L2 19V7z" stroke="#22D3EE" stroke-opacity=".5" stroke-width="1.2"/></svg>
+    </div>
+    <div class="drift" style="right:18%;bottom:14%;animation-delay:-5s" aria-hidden="true">
+      <svg viewBox="0 0 24 26" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 1l10 6v12l-10 6L2 19V7z" stroke="#67E8F9" stroke-opacity=".4" stroke-width="1.2"/></svg>
+    </div>
+    <div class="hero-copy">
+      <span class="eyebrow enter">{t('hero.eyebrow', lang)}</span>
+      <h1 class="enter" style="--ed:80ms">{t('hero.l1', lang)} <em>{t('hero.l2', lang)}</em> {t('hero.l3', lang)}</h1>
+      <p class="sub enter" style="--ed:180ms">{t('hero.sub', lang)}</p>
+      <div class="cta-pair hero-cta enter" style="--ed:280ms">
+        <a class="btn btn-primary pulse" href="https://t.me/hive_studio_bot" rel="noopener">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4 3 11l5 2 2 6 3-4 5 4 3-15Z"/></svg>
+          <span>{t('hero.cta', lang)}</span>
+        </a>
+        <a class="btn btn-quiet" href="#demo"><span>{t('hero.cta2', lang)}</span></a>
+      </div>
+      <p class="cta-note enter" style="--ed:310ms">{t('hero.mechanic', lang)}</p>
+      <div class="miniprice-hero enter" style="--ed:330ms">{t('hero.miniprice', lang)}</div>
+      <div class="trust enter" style="--ed:380ms">
+        <span><i></i>{t('hero.trust1', lang)}</span>
+        <span><i></i>{t('hero.trust2', lang)}</span>
+        <span><i></i>{t('hero.trust3', lang)}</span>
+      </div>
+    </div>
+    <div class="phone-zone enter breath" style="--ed:340ms" id="demo">
+      <div class="demo-col">
+        <div class="floaty-wrap" id="demoBotRoot">
+          <DemoBot client:visible lang={lang} />
+          <div class="floaty">💤 <b>{t('hero.lift', lang)}</b></div>
+        </div>
+        <div class="demo-dual">
+          <span>{t('dual.note', lang)}</span>
+          <a class="btn btn-quiet btn-sm" href="#contacts"><span>{t('dual.btn_site', lang)}</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="offer">
+  <div class="wrap">
+    <span class="dtag">{t('offer.tag', lang)}</span>
+    <span><b>{t('offer.a', lang)}</b> — {t('offer.b', lang)} <b>HIVE15</b> {t('offer.c', lang)}</span>
+  </div>
+</div>

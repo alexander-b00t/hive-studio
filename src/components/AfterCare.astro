@@ -1,0 +1,43 @@
+---
+// Секция AfterCare #aftercare — «Ми не пропадаємо» + TG-картка. Інваріант: ≤4h у робочі години
+// 10:00–20:00, явне «not 24/7» (24/7 лише про бота). Ключі stay.* + aftercare.*.
+import { t, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const base = import.meta.env.BASE_URL + (lang === 'en' ? '' : lang + '/');
+const items: Array<[string, string]> = [
+  ['stay.c1', '<path d="M14.5 5.5a3.5 3.5 0 0 1 4 4L8 20l-4.5.5L4 16 14.5 5.5Z"/>'],
+  ['stay.c2', '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>'],
+  ['stay.c3', '<path d="M12 3l8 4v5c0 4.4-3.2 7.6-8 9-4.8-1.4-8-4.6-8-9V7l8-4Z"/><path d="M9 12l2 2 4-4"/>'],
+];
+---
+<section id="aftercare">
+  <div class="wrap">
+    <div class="center rv">
+      <span class="eyebrow">{t('aftercare.eyebrow', lang)}</span>
+      <h2>{t('stay.h2', lang)}</h2>
+      <p class="sub">{t('stay.sub', lang)}</p>
+    </div>
+    <div class="after-grid">
+      <div class="after-list">
+        {items.map(([key, icon]) => (
+          <div class="guar rv">
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icon} /></span>
+            <div><h3>{t(`${key}.title`, lang)}</h3><p>{t(`${key}.body`, lang)}</p></div>
+          </div>
+        ))}
+      </div>
+      <div class="after-tg rv">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4 3 11l5 2 2 6 3-4 5 4 3-15Z"/></svg></span>
+        <h3>{t('aftercare.tg_h2', lang)}</h3>
+        <p>{t('aftercare.tg_sub', lang)}</p>
+        <p class="note">{t('aftercare.hours', lang)}</p>
+        <a class="btn btn-primary" href="https://t.me/hive_studio_bot" rel="noopener">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4 3 11l5 2 2 6 3-4 5 4 3-15Z"/></svg>
+          <span>{t('nav.cta', lang)}</span>
+        </a>
+        <a class="q-link" href={`${base}#contacts`}><span>{t('dual.btn_site', lang)}</span></a>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,44 @@
+---
+// Секция Prices #prices — 3 пакети $100/$180/$300 БЕЗ стелі (мова макета block 10),
+// pop-тег на «Booking», −15% HIVE15 у ліді, лінки на detail-пакети + bot CTA.
+import { t, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const base = import.meta.env.BASE_URL + (lang === 'en' ? '' : lang + '/');
+// [ключ, slug, amount, popular?]
+const tiers: Array<[string, string, string, boolean]> = [
+  ['p1', 'start', '100', false],
+  ['p2', 'zapis', '180', true],
+  ['p3', 'rost', '300', false],
+];
+const amounts: Record<string, string> = { p1: lang === 'uk' ? '4 000 ₴' : '$100', p2: lang === 'uk' ? '7 000 ₴' : '$180', p3: lang === 'uk' ? '12 000 ₴' : '$300' };
+---
+<section class="alt" id="prices">
+  <div class="wrap">
+    <div class="center rv">
+      <span class="eyebrow">{t('prices.eyebrow', lang)}</span>
+      <h2>{t('prices.h2', lang)}</h2>
+      <p class="lead" style="margin:8px auto 0">{t('prices.lead', lang)}</p>
+    </div>
+    <div class="grid grid-3" style="margin-top:34px">
+      {tiers.map(([key, slug, , pop]) => (
+        <div class:list={['panel', 'plan', 'rv', { 'popular-frame': pop }]}>
+          {pop && <span class="pop-tag">{t('prices.pop', lang)}</span>}
+          <h3>{t(`${key === 'p1' ? 'pkgs.p1.title' : key === 'p2' ? 'pkgs.p2.title' : 'pkgs.p3.title'}`, lang)}</h3>
+          <p class="desc">{t(`prices.${key}.desc`, lang)}</p>
+          <div class="plan-price">{amounts[key]} <small>{t('prices.from', lang)}</small></div>
+          <ul>
+            {[1, 2, 3, 4].map((i) => (
+              <li>{t(`prices.${key}.i${i}`, lang)}</li>
+            ))}
+          </ul>
+          <div class="cta-pair" style="margin-bottom:6px">
+            <a class:list={['btn', pop ? 'btn-primary' : 'btn-quiet', 'btn-sm']} href="https://t.me/hive_studio_bot" rel="noopener"><span>{t(`prices.${key}.btn`, lang)}</span></a>
+            <a class="q-link" href={`${base}packages/${slug}/`}><span>{t('detail.more', lang)}</span></a>
+          </div>
+        </div>
+      ))}
+    </div>
+    <p class="no-cap">{t('prices.nocap', lang)}</p>
+  </div>
+</section>

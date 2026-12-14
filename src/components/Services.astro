@@ -1,0 +1,41 @@
+---
+// Секція Services #services — дві фото-картки (мова макета «Two machines for your leads»),
+// лінки на detail-сторінки послуг (PAGES-SPEC §6) збережено.
+import { t, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const B = import.meta.env.BASE_URL;
+const base = B + (lang === 'en' ? '' : lang + '/');
+const cards: Array<[string, string, string, string, number]> = [
+  ['web', 'web.jpg', '50% 30%', 'services/landing-page/', 3],
+  ['bot', 'bot.jpg', '50% 40%', 'services/booking-bot/', 4],
+];
+---
+<section class="alt" id="services">
+  <div class="wrap">
+    <div class="rv">
+      <span class="eyebrow">{t('services.eyebrow', lang)}</span>
+      <h2>{t('services.h2', lang)}</h2>
+      <p class="lead">{t('services.sub', lang)}</p>
+    </div>
+    <div class="grid grid-2" style="margin-top:30px">
+      {cards.map(([n, img, pos, slug, nChips]) => (
+        <a class="pcard card-link rv" style="min-height:250px;display:flex;align-items:flex-end" href={`${base}${slug}`}>
+          <img class="ph" src={`${B}photos/${img}`} alt={t(`svc.${n}.alt`, lang)} loading="lazy" style={{ objectPosition: pos }} />
+          <span class="ov" aria-hidden="true"></span>
+          <div class="body">
+            <h3>{t(`svc.${n}.title`, lang)}</h3>
+            <p class="mut" style="margin:8px 0 4px;font-size:14.5px">{t(`svc.${n}.body`, lang)}</p>
+            <div class="svc-strip">
+              {Array.from({ length: nChips }, (_, i) => i + 1).map((i) => (
+                <span>{t(`svc.${n}.chip${i}`, lang)}</span>
+              ))}
+            </div>
+            <p class="deliver"><span class="deliver-label">{t('svc.deliver', lang)}</span><span class="artifact">{t(`svc.${n}.deliver`, lang)}</span></p>
+            <p style="margin-top:14px"><span class="q-link" style="padding:0;min-height:0"><span>{t('svc.more', lang)}</span></span></p>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.astro/
+.bak-*/
+design-review-shots/
+qa-shots/
+overnight-state.json
+*.log
+.env
+.env.*

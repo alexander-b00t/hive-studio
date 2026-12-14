@@ -1,0 +1,22 @@
+---
+// Секция Cases #cases — заголовок + фото-муровка кейсів у React island CaseFilter.jsx
+// (client:visible, #caseFilterRoot). Фільтр ніш + SSR-повна сітка (SEO/no-JS) збережені.
+import CaseFilter from './CaseFilter.jsx';
+import WorkDemos from './WorkDemos.astro';
+import { t, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<section id="cases">
+  <div class="wrap">
+    <div class="rv">
+      <span class="eyebrow">{t('cases.eyebrow', lang)}</span>
+      <h2>{t('cases.h2', lang)}</h2>
+      <p class="lead">{t('cases.note', lang)}</p>
+    </div>
+    <div id="caseFilterRoot" style="margin-top:28px">
+      <CaseFilter client:visible lang={lang} />
+    </div>
+    <WorkDemos lang={lang} />
+  </div>
+</section>

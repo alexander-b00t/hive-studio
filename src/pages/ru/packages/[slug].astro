@@ -1,0 +1,10 @@
+---
+// Деталь-сторінки пакетів RU: /ru/packages/... (той самий шаблон, lang='ru').
+import DetailPage from '../../../components/DetailPage.astro';
+import { slugsFor, type Slug } from '../../../data/detail';
+export function getStaticPaths() {
+  return slugsFor('package').map((d) => ({ params: { slug: d.slug } }));
+}
+const { slug } = Astro.params as { slug: Slug };
+---
+<DetailPage lang="ru" slug={slug} />

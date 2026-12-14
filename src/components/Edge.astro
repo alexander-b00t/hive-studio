@@ -1,0 +1,30 @@
+---
+// Секция Edge #edge — метрики «Why the Hive» (g4 .panel.metric, мова макета block 7).
+import { t, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const metrics: Array<[string, string]> = [
+  ['1', ''],
+  ['2', ''],
+  ['3', ''],
+  ['4', ''],
+];
+---
+<section id="edge">
+  <div class="wrap">
+    <div class="rv">
+      <span class="eyebrow">{t('edge.eyebrow', lang)}</span>
+      <h2>{t('edge.h2', lang)}</h2>
+      <p class="lead">{t('edge.sub', lang)}</p>
+    </div>
+    <div class="grid grid-4" style="margin-top:28px">
+      {metrics.map(([n]) => (
+        <div class="panel metric rv">
+          <div class="v">{t(`edge.m${n}.v`, lang)}{t(`edge.m${n}.sup`, lang) && <sup>{t(`edge.m${n}.sup`, lang)}</sup>}</div>
+          <small>{t(`edge.m${n}.l`, lang)}</small>
+        </div>
+      ))}
+    </div>
+    <p class="no-cap">{t('edge.note', lang)}</p>
+  </div>
+</section>

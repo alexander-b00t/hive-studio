@@ -1,0 +1,33 @@
+---
+// Секция Stack #stack — дві колонки (мова макета block 9): can-список + 4 glass-панелі.
+import { t, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const cans = [1, 2, 3, 4];
+const panels: Array<[string, string]> = [
+  ['k1', '🧱'],
+  ['k2', '✈️'],
+  ['k3', '🔍'],
+  ['k4', '🛡️'],
+];
+---
+<section id="stack">
+  <div class="wrap stack2">
+    <div class="rv">
+      <span class="eyebrow">{t('stack.eyebrow', lang)}</span>
+      <h2>{t('stack.h2', lang)}</h2>
+      <ul class="can" style="margin-top:16px">
+        {cans.map((n) => <li>{t(`stack.can${n}`, lang)}</li>)}
+      </ul>
+      <p class="note" style="margin-top:14px">{t('stack.note', lang)}</p>
+    </div>
+    <div class="grid grid-2">
+      {panels.map(([n, glyph]) => (
+        <div class="panel rv">
+          <h3>{glyph} {t(`stack.${n}.title`, lang)}</h3>
+          <p>{t(`stack.${n}.body`, lang)}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

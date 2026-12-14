@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://alexander-b00t.github.io/hive-studio/sitemap-index.xml

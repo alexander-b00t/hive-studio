@@ -1,0 +1,41 @@
+---
+// Секция FixPacks #fixpacks — one-off fixes (порт design-site page-fix): список .fixrow,
+// стартова ціна «from $25» (UA — ₴-еквівалент), лінк на бота + якір форми.
+// 2026-12 WEB-REBUILD: n5 «Add online booking» за обсягом = пакет Запис, тому його рядок
+// коштує «from $100 / від 7 000 ₴» — на головній лишається канон набору $100/$180/$300
+// (гейт design_lint prices-offer: на індексі USD>=50 лише канонічний).
+import { t, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const rows = [1, 2, 3, 4, 5, 6];
+const prices: Record<number, string> = lang === 'uk'
+  ? { 1: 'від 1 000 ₴', 2: 'від 1 400 ₴', 3: 'від 1 800 ₴', 4: 'від 1 600 ₴', 5: 'від 7 000 ₴', 6: 'від 1 200 ₴' }
+  : { 1: 'from $25', 2: 'from $35', 3: 'from $45', 4: 'from $40', 5: 'from $100', 6: 'from $30' };
+---
+<section id="fixpacks">
+  <div class="wrap">
+    <div class="rv">
+      <span class="eyebrow">{t('fix.eyebrow', lang)}</span>
+      <h2>{t('fix.h2', lang)}</h2>
+      <p class="lead">{t('fix.sub', lang)}</p>
+    </div>
+    <div class="fixes" style="margin-top:26px">
+      {rows.map((n) => (
+        <div class="fixrow rv">
+          <span class="hex-s" aria-hidden="true">{n < 10 ? `0${n}` : n}</span>
+          <div class="t"><b>{t(`fix.n${n}.title`, lang)}</b><small>{t(`fix.n${n}.desc`, lang)}</small></div>
+          <span class="pz">{prices[n]}</span>
+          <span class="dz">{t(`fix.n${n}.dur`, lang)}</span>
+        </div>
+      ))}
+    </div>
+    <div class="fixnote rv" style="margin-top:30px">
+      <span aria-hidden="true">⚡</span>
+      <div><b>{t('fix.note.title', lang)}</b> {t('fix.note.body', lang)}</div>
+    </div>
+    <div style="text-align:center;margin-top:28px">
+      <a class="btn btn-primary" href="https://t.me/hive_studio_bot" rel="noopener"><span>{t('fix.cta.bot', lang)}</span></a>&nbsp;
+      <a class="btn btn-quiet" href="#contacts"><span>{t('fix.cta.form', lang)}</span></a>
+    </div>
+  </div>
+</section>

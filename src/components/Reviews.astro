@@ -1,0 +1,40 @@
+---
+// Секция Reviews #reviews — «стіна» 6 персон 2+3+1 (усі видимі, без fade-обрізання),
+// cyan-beam по сітці (.wall::after), honest-ряд. Персони: barbershop/dental/cafe/auto/fitness/solo.
+import { t, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+// [ключ, hex-літера, stars, big?] — порядок = сетка 3+3 / 2+2+2 / 6
+const revs: Array<[string, string, string, boolean]> = [
+  ['1', 'B', '★★★★★', true],
+  ['2', 'D', '★★★★★', true],
+  ['3', 'C', '★★★★★', false],
+  ['4', 'A', '★★★★☆', false],
+  ['5', 'F', '★★★★★', false],
+  ['6', 'M', '★★★★★', false],
+];
+---
+<section class="alt" id="reviews">
+  <div class="wrap">
+    <div class="center rv">
+      <span class="eyebrow">{t('reviews.eyebrow', lang)}</span>
+      <h2>{t('reviews.h2', lang)}</h2>
+    </div>
+    <div class="wall" style="margin-top:34px">
+      {revs.map(([n, hex, stars, big]) => (
+        <div class:list={['rev', 'rv', { big }]}>
+          <span class="stars" aria-hidden="true">{stars}</span>
+          <div class="who">
+            <span class="hex" aria-hidden="true">{hex}</span>
+            <div><b>{t(`rev.${n}.name`, lang)}</b><small>{t('reviews.badge', lang)}</small></div>
+          </div>
+          <q>{t(`rev.${n}.q`, lang)}</q>
+          {n === '6' && (
+            <div class="tagrow"><span class="niche-t">{t('rev.6.tag', lang)}</span></div>
+          )}
+        </div>
+      ))}
+    </div>
+    <p class="honest">{t('reviews.honest', lang)}</p>
+  </div>
+</section>

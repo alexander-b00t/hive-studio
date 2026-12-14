@@ -1,0 +1,19 @@
+---
+// Секція DemoCTA — «push the bot yourself» (порт design-site block 12: .band hb).
+import { t, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<section>
+  <div class="wrap">
+    <div class="band hb rv">
+      <span class="eyebrow" style="justify-content:center;display:inline-flex">{t('democta.eyebrow', lang)}</span>
+      <h2>{t('democta.h2', lang)}</h2>
+      <p class="lead" style="margin:0 auto">{t('democta.sub', lang)}</p>
+      <div class="cta-pair">
+        <a class="btn btn-primary" href="#demo"><span>{t('democta.demo', lang)}</span></a>
+        <a class="btn btn-quiet" href="https://t.me/hive_studio_bot" rel="noopener"><span>{t('democta.bot', lang)}</span> <span class="badge badge-demo">{t('bot.badge', lang)}</span></a>
+      </div>
+    </div>
+  </div>
+</section>

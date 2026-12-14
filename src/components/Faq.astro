@@ -1,0 +1,25 @@
+---
+// Секция Faq #faq — 14 питань (faq.q1–q14/a1–a14) у .faq accordion (мова макета block 13).
+import { t, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const qs = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15];
+---
+<section id="faq">
+  <div class="wrap">
+    <div class="center rv">
+      <span class="eyebrow">{t('faq.eyebrow', lang)}</span>
+      <h2>{t('faq.h2', lang)}</h2>
+      <p class="sub">{t('faq.sub', lang)}</p>
+    </div>
+    <div class="faq rv">
+      {qs.map((n) => (
+        <details open={n === 1}>
+          <summary>{t(`faq.q${n}`, lang)}</summary>
+          <div class="a">{t(`faq.a${n}`, lang)}</div>
+        </details>
+      ))}
+    </div>
+    <p class="center" style="margin-top:18px"><a class="btn btn-quiet" href="https://t.me/hive_studio_bot" rel="noopener"><span>{t('faq.cta', lang)}</span></a></p>
+  </div>
+</section>

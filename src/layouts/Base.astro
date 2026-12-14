@@ -1,0 +1,131 @@
+---
+// Базовый шаблон страницы: <head> с SEO/hreflang под язык. source-of-truth: site/index.html head.
+// Props: path? — шлях детал-сторінки відносно origin ('services/landing-page/'); без нього — home
+// (канонічні URL: self=path, en=path без /uk/, uk=uk/+path, x-default=EN). title/description/ogType —
+// опційні оверрайд-и для detail-сторінок (інакше meta.* головної).
+import '../styles/global.css';
+import { t, type Lang } from '../i18n';
+
+interface Props { lang: Lang; path?: string; title?: string; description?: string; ogType?: string; jsonld?: Record<string, unknown>[] }
+const { lang, path, title: titleOverride, description: descOverride, ogType = 'website', jsonld = [] } = Astro.props;
+const origin = Astro.site ?? new URL('https://alexander-b00t.github.io/hive-studio/');
+const B = import.meta.env.BASE_URL;
+const prefix = lang === 'en' ? '' : lang + '/';
+const self = new URL(path ? prefix + path : prefix, origin).href;
+const enUrl = new URL(path ?? '', origin).href;
+const ukUrl = new URL(path ? 'uk/' + path : 'uk/', origin).href;
+const ruUrl = new URL(path ? 'ru/' + path : 'ru/', origin).href;
+const OG = { en: 'en_US', uk: 'uk_UA', ru: 'ru_RU' };
+const ogLocale = OG[lang];
+const title = titleOverride ?? t('meta.title', lang);
+const description = descOverride ?? t('meta.description', lang);
+---
+<!DOCTYPE html>
+<html lang={lang}>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{title}</title>
+  <meta name="description" content={description}>
+  <meta property="og:type" content={ogType}>
+  <meta property="og:locale" content={ogLocale}>
+  <meta property="og:locale:alternate" content={lang === 'en' ? 'uk_UA' : 'en_US'}>
+  <meta property="og:locale:alternate" content={lang === 'ru' ? 'uk_UA' : 'ru_RU'}>
+  <meta property="og:title" content={title}>
+  <meta property="og:description" content={description}>
+  <meta property="og:url" content={self}>
+  <meta property="og:image" content={new URL(B.replace(/\/$/, '') + '/og.png', origin).href}>
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content={title}>
+  <meta name="twitter:description" content={description}>
+  <meta name="twitter:image" content={new URL(B.replace(/\/$/, '') + '/og.png', origin).href}>
+  <meta name="theme-color" content="#0E1116">
+  <link rel="canonical" href={self}>
+  <link rel="alternate" hreflang="en" href={enUrl}>
+  <link rel="alternate" hreflang="uk" href={ukUrl}>
+  <link rel="alternate" hreflang="ru" href={ruUrl}>
+  <link rel="alternate" hreflang="x-default" href={enUrl}>
+  <link rel="icon" type="image/svg+xml" href={B + 'favicon.svg'}>
+  {jsonld.length > 0 && (
+    <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': jsonld })} />
+  )}
+</head>
+<body>
+  <slot />
+  <script is:inline>
+    // scroll-reveal — порт site/site.js §2 (IntersectionObserver + резерв 1400ms для
+    // headless/фонових вкладок). Без нього .rv лишалися opacity:0, включно з островами.
+    (function () {
+      var RM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      // PREMIUM-SYNC: гейт анимаций как в макете (body.motion только при движении)
+      if (!RM) document.body.classList.add('motion');
+      var rvs = document.querySelectorAll('.rv');
+      function finalize(el) { el.style.transition = 'none'; el.classList.add('in'); }
+      if (RM || !('IntersectionObserver' in window)) {
+        rvs.forEach(function (el) { el.classList.add('in'); });
+      } else {
+        var io = new IntersectionObserver(function (es) {
+          es.forEach(function (en) {
+            if (en.isIntersecting) {
+              // порт stagger из design-site site.js: (idx%6)*80ms между соседями .rv
+              var parent = en.target.parentElement;
+              if (parent) {
+                var sibs = [].slice.call(parent.children).filter(function (c) { return c.classList.contains('rv'); });
+                en.target.style.transitionDelay = ((sibs.indexOf(en.target) % 6) * 80) + 'ms';
+              }
+              en.target.classList.add('in'); io.unobserve(en.target);
+            }
+          });
+        }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+        rvs.forEach(function (el) { io.observe(el); });
+      }
+      setTimeout(function () {
+        document.querySelectorAll('.rv:not(.in)').forEach(function (el) {
+          el.classList.add('in');
+          if (document.hidden) finalize(el);
+        });
+      }, 1400);
+      // PREMIUM-SYNC: Ken Burns stagger для фото-карточек (порт site.js --kbd)
+      if (!RM) document.querySelectorAll('.case .ph').forEach(function (p, i) {
+        p.style.setProperty('--kbd', (i * -2.3) + 's');
+      });
+    })();
+    // burger (моб-меню) — порт site/site.js §1: toggle .open + aria-expanded, закриття по
+    // кліку на посилання та Escape. Без JS меню лишається статичним — прогресивне покращення.
+    (function () {
+      // мова: пишемо hive_lang у момент кліку (портове заміна LangSwitch.jsx client:load)
+      document.querySelectorAll('#langSwitch a[data-lang]').forEach(function (a) {
+        a.addEventListener('click', function () {
+          try { localStorage.setItem('hive_lang', a.getAttribute('data-lang')); } catch (e) { /* приватний режим */ }
+        });
+      });
+      var burger = document.getElementById('burger');
+      var mm = document.getElementById('mobileMenu');
+      if (!burger || !mm) return;
+      function close() { mm.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); }
+      burger.addEventListener('click', function () {
+        var open = mm.classList.toggle('open');
+        burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      mm.addEventListener('click', function (e) { if (e.target.closest('a')) close(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+    })();
+    // hex-паралакс шару hero — порт design-site/site.js parallax(): passive scroll + rAF,
+    // вимкнений при prefers-reduced-motion.
+    (function () {
+      var l = document.querySelector('.hexlay');
+      if (!l) return;
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var t = 0;
+      addEventListener('scroll', function () {
+        if (!t) t = requestAnimationFrame(function () {
+          l.style.transform = 'translate3d(0,' + (scrollY * 0.18) + 'px,0)';
+          t = 0;
+        });
+      }, { passive: true });
+    })();
+  </script>
+</body>
+</html>

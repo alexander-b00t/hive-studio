@@ -1,0 +1,30 @@
+---
+// Секция: контакти + лід-форма (мова макета block 14: h2 «reply in ≤ 4h», форма в glass-панелі).
+// React island: LeadForm.jsx (client:idle — QA-фікс: з client:visible непрокручена форма не
+// гідратувалась) монтується на #leadFormRoot — валідація name/telegram + demo-success #formOk
+// (fetch-хук POST JSON {name, telegram, task} на /api/request → Telegram-нотифікація).
+import LeadForm from './LeadForm.jsx';
+import { t, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<section class="alt" id="contacts">
+  <div class="wrap cta-grid">
+    <div class="cta-copy rv">
+      <span class="eyebrow">{t('nav.contacts', lang)}</span>
+      <h2>{t('contacts.h2', lang)}</h2>
+      <p class="sub">{t('contacts.sub', lang)}</p>
+      <div class="cta-pair">
+        <a class="btn btn-primary pulse" href="https://t.me/hive_studio_bot" rel="noopener">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4 3 11l5 2 2 6 3-4 5 4 3-15Z"/></svg>
+          <span>{t('contacts.botBtn', lang)}</span>
+        </a>
+      </div>
+      <p class="note" style="margin-top:6px">{t('dual.micro_bot', lang)}</p>
+      <p class="note" style="margin-top:14px"><span>{t('contacts.label_studio', lang)}</span> <a href="https://t.me/hive_studio_bot" rel="noopener" style="color:var(--cy2)">@hive_studio_bot</a> · <span>{t('contacts.label_demobot', lang)}</span> <a href="https://t.me/hive_studio_bot" rel="noopener" style="color:var(--cy2)">@hive_studio_bot</a></p>
+    </div>
+    <div id="leadFormRoot">
+      <LeadForm client:idle lang={lang} />
+    </div>
+  </div>
+</section>

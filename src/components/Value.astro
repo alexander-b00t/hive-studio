@@ -1,0 +1,32 @@
+---
+// Секция Value #value — «What your business gets»: 6 скляних карток (roi.* ключі).
+import { t, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const cards: Array<[string, string]> = [
+  ['c1', '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>'],
+  ['c2', '<path d="M14.5 5.5a3.5 3.5 0 0 1 4 4L8 20l-4.5.5L4 16 14.5 5.5Z"/>'],
+  ['c3', '<path d="M20 7 10 17l-5-5"/>'],
+  ['c4', '<path d="M4 17 10 11l4 4 6-6M20 9v5h-5"/>'],
+  ['c5', '<path d="M12 3l8 4v5c0 4.4-3.2 7.6-8 9-4.8-1.4-8-4.6-8-9V7l8-4Z"/><path d="M9 12l2 2 4-4"/>'],
+  ['c6', '<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 5.5h2"/>'],
+];
+---
+<section id="value">
+  <div class="wrap">
+    <div class="rv">
+      <span class="eyebrow">{t('roi.eyebrow', lang)}</span>
+      <h2>{t('roi.h2', lang)}</h2>
+      <p class="lead">{t('roi.sub', lang)}</p>
+    </div>
+    <div class="grid grid-3" style="margin-top:28px">
+      {cards.map(([n, icon]) => (
+        <div class="card rv">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icon} /></span>
+          <h3>{t(`roi.${n}.title`, lang)}</h3>
+          <p>{t(`roi.${n}.body`, lang)}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

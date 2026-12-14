@@ -1,0 +1,10 @@
+---
+// Деталь-сторінки послуг EN: /services/{landing-page,booking-bot,shop-bot}/ (PAGES-SPEC §5).
+import DetailPage from '../../components/DetailPage.astro';
+import { slugsFor, type Slug } from '../../data/detail';
+export function getStaticPaths() {
+  return slugsFor('service').map((d) => ({ params: { slug: d.slug } }));
+}
+const { slug } = Astro.params as { slug: Slug };
+---
+<DetailPage lang="en" slug={slug} />

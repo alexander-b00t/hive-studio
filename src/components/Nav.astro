@@ -1,0 +1,41 @@
+---
+// Секция 1: шапка — порт chrome() з design-site: sticky blur, знак-соты C (Logo.astro),
+// «THE HIVE STUDIO», якорі головної, LangSwitch island (SEO-лінки / та /uk/), CTA в бота.
+import LangSwitch from './LangSwitch.astro';
+import Logo from './Logo.astro';
+import { t, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const home = import.meta.env.BASE_URL + (lang === 'en' ? '' : lang + '/');
+const items = [
+  ['services', t('nav.services', lang)],
+  ['cases', t('nav.cases', lang)],
+  ['process', t('nav.process', lang)],
+  ['prices', t('nav.pricing', lang)],
+  ['faq', t('nav.faq', lang)],
+  ['contacts', t('nav.contacts', lang)],
+] as const;
+---
+<a class="skip" href="#main">{t('nav.skip', lang)}</a>
+
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a class="logo" href={home} aria-label={t('nav.logo_aria', lang)}>
+      <Logo ns="nav" />
+      <span>HIVE&nbsp;<b>STUDIO</b></span>
+    </a>
+    <nav class="nav" aria-label={t('nav.menu_aria', lang)}>
+      {items.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}
+    </nav>
+    <!-- Перемикач мови: статичні SEO-посилання / · /uk/ · /ru/ (без JS-острова) + hive_lang у Base.astro. -->
+    <LangSwitch lang={lang} />
+    <a class="btn btn-quiet btn-sm" href="https://t.me/hive_studio_bot" rel="noopener"><span>{t('nav.cta', lang)}</span></a>
+    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label={t('nav.burger_aria', lang)}>
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+  <nav class="m-menu" id="mobileMenu" aria-label={t('nav.mobile_menu_aria', lang)}>
+    {items.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}
+    <a class="btn btn-primary" href="https://t.me/hive_studio_bot" rel="noopener"><span>{t('nav.cta', lang)}</span></a>
+  </nav>
+</header>

@@ -1,0 +1,11 @@
+---
+// Липкая моб-CTA (порт .mobcta из премиум-макета, COPY-FINAL «STICKY MOBILE CTA»):
+// только на главной, видна <=680px (CSS), один CTA -> Telegram бот студии.
+import { t, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<div class="mobcta">
+  <div><b>{t('mob.a', lang)}</b><br><small>{t('mob.b', lang)}</small></div>
+  <a class="btn btn-primary btn-sm" href="https://t.me/hive_studio_bot" rel="noopener">{t('mob.cta', lang)}</a>
+</div>

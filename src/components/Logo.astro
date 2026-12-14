@@ -1,0 +1,26 @@
+---
+// Знак-соты «стиль C» — порт LOGO из design-site/assets/site.js (inline SVG, градиенты).
+// ns — уникальный суффикс id градиентов на инстанс (дубли id в DOM недопустимы).
+interface Props { ns: string }
+const { ns } = Astro.props;
+---
+<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id={`lgC-${ns}`} x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".15"/>
+      <stop offset=".55" stop-color="#67E8F9" stop-opacity=".05"/>
+      <stop offset="1" stop-color="#22D3EE" stop-opacity=".11"/>
+    </linearGradient>
+    <linearGradient id={`egC-${ns}`} x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#67E8F9" stop-opacity=".8"/>
+      <stop offset=".45" stop-color="#22D3EE" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#67E8F9" stop-opacity=".12"/>
+    </linearGradient>
+  </defs>
+  <polygon points="24.00,7.50 38.72,16.00 38.72,33.00 24.00,41.50 9.28,33.00 9.28,16.00" fill="#0B0F14" opacity=".85" transform="translate(2.6 3)"/>
+  <polygon points="24.00,7.50 38.72,16.00 38.72,33.00 24.00,41.50 9.28,33.00 9.28,16.00" fill="#22D3EE" opacity=".9"/>
+  <polygon points="24.00,7.50 38.72,16.00 38.72,33.00 24.00,41.50 9.28,33.00 9.28,16.00" fill={`url(#lgC-${ns})`}/>
+  <polygon points="24.00,7.50 38.72,16.00 38.72,33.00 24.00,41.50 9.28,33.00 9.28,16.00" fill="none" stroke={`url(#egC-${ns})`} stroke-width="1.6"/>
+  <polygon points="24.00,14.50 31.36,18.75 31.36,27.25 24.00,31.50 16.64,27.25 16.64,18.75" fill="#0E1116" opacity=".55"/>
+  <path d="M14 10l9 5.5M35 34l-7-4" stroke="#67E8F9" stroke-opacity=".5" stroke-width="1.2" stroke-linecap="round"/>
+</svg>

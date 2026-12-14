@@ -1,0 +1,54 @@
+---
+// Футер — порт fgrid з design-site: бренд+слоган, Services (detail-лінки), Navigation (якорі),
+// Start (бот/форма), низ: copy + demo-помітка (усі кейси/відгуки — demo concepts).
+import Logo from './Logo.astro';
+import { t, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const svc = [
+  ['footer.p1', null],
+  ['footer.p2', 'landing-page'],
+  ['footer.p3', 'booking-bot'],
+  ['footer.p4', 'shop-bot'],
+] as const;
+const base = import.meta.env.BASE_URL + (lang === 'en' ? '' : lang + '/');
+const nav = [
+  ['cases', t('footer.n1', lang)],
+  ['process', t('footer.n2', lang)],
+  ['prices', t('footer.n3', lang)],
+  ['faq', t('footer.n4', lang)],
+] as const;
+---
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="logo" href={base} aria-label={t('nav.logo_aria', lang)}>
+          <Logo ns="foot" />
+          <span>HIVE&nbsp;<b>STUDIO</b></span>
+        </a>
+        <p>{t('footer.slogan', lang)}</p>
+        <p style="margin-top:14px"><a class="btn btn-quiet btn-sm" href="https://t.me/hive_studio_bot" rel="noopener">{t('footer.tg', lang)}</a></p>
+      </div>
+      <nav class="foot-col" aria-label={t('footer.services', lang)}>
+        <h3>{t('footer.services', lang)}</h3>
+        {svc.map(([k, slug]) => <a href={slug ? `${base}services/${slug}/` : `${base}#services`}>{t(k, lang)}</a>)}
+        <a href={`${base}#process`}>{t('footer.n2', lang)}</a>
+      </nav>
+      <nav class="foot-col" aria-label={t('footer.nav', lang)}>
+        <h3>{t('footer.nav', lang)}</h3>
+        {nav.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}
+      </nav>
+      <div class="foot-col">
+        <h3>{t('footer.contacts', lang)}</h3>
+        <a href="https://t.me/hive_studio_bot" rel="noopener">{t('footer.bot', lang)} →</a>
+        <a href="#contacts">{t('nav.contacts', lang)}</a>
+        <span class="note" style="font-size:12.5px;margin-top:10px">{t('footer.hours', lang)}</span>
+      </div>
+    </div>
+    <div class="foot-bot">
+      <span>{t('footer.copy', lang)}</span>
+      <span>{t('footer.demo_note', lang)}</span>
+    </div>
+  </div>
+</footer>

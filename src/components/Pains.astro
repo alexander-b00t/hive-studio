@@ -1,0 +1,35 @@
+---
+// Секция Pains #pains — фото-картки .pcard (єдина мова макета), не голі SVG-іконки.
+// Фото: barbershop/cafe/dental (стоки, demo). Paths через BASE_URL (base '/hive-studio/').
+import { t, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const B = import.meta.env.BASE_URL;
+const cards: Array<[string, string, string]> = [
+  ['c1', 'barbershop.jpg', '50% 18%'],
+  ['c2', 'cafe.jpg', '50% 22%'],
+  ['c3', 'dental.jpg', '50% 16%'],
+];
+---
+<section id="pains">
+  <div class="wrap">
+    <div class="rv">
+      <span class="eyebrow">{t('pain.eyebrow', lang)}</span>
+      <h2>{t('pain.h2', lang)}</h2>
+      <p class="lead">{t('pain.sub', lang)}</p>
+    </div>
+    <div class="grid grid-3" style="margin-top:30px">
+      {cards.map(([n, img, pos]) => (
+        <div class="pcard mini rv">
+          <img class="ph" src={`${B}photos/${img}`} alt="" loading="lazy" style={{ objectPosition: pos }} />
+          <span class="ov" aria-hidden="true"></span>
+          <div class="body">
+            <div class="kicker">{t(`pain.${n}.tag`, lang)}</div>
+            <h3>{t(`pain.${n}.title`, lang)}</h3>
+            <p>{t(`pain.${n}.body`, lang)}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

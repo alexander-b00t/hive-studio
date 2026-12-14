@@ -1,0 +1,52 @@
+---
+// Головна EN (/) — 16 блоків у порядку макета design-site (hero+offer → pains → services →
+// cases → reviews → value/edge → process → aftercare → stack → studio → guarantees → fixes →
+// prices → demo-CTA → faq → contacts). SEO/структура/archітектура попередні.
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Hero from '../components/Hero.astro';
+import Pains from '../components/Pains.astro';
+import Services from '../components/Services.astro';
+import Cases from '../components/Cases.astro';
+import Reviews from '../components/Reviews.astro';
+import Value from '../components/Value.astro';
+import Edge from '../components/Edge.astro';
+import Process from '../components/Process.astro';
+import AfterCare from '../components/AfterCare.astro';
+import Stack from '../components/Stack.astro';
+import Studio from '../components/Studio.astro';
+import Guarantees from '../components/Guarantees.astro';
+import FixPacks from '../components/FixPacks.astro';
+import Prices from '../components/Prices.astro';
+import DemoCTA from '../components/DemoCTA.astro';
+import Faq from '../components/Faq.astro';
+import Contacts from '../components/Contacts.astro';
+import Footer from '../components/Footer.astro';
+import MobCta from '../components/MobCta.astro';
+import { homeBlocks } from '../lib/seo';
+const lang = 'en' as const;
+---
+<Base lang={lang} jsonld={homeBlocks(lang)}>
+  <Nav lang={lang} />
+  <main id="main">
+    <Hero lang={lang} />
+    <Pains lang={lang} />
+    <Services lang={lang} />
+    <Cases lang={lang} />
+    <Reviews lang={lang} />
+    <Value lang={lang} />
+    <Edge lang={lang} />
+    <Process lang={lang} />
+    <AfterCare lang={lang} />
+    <Stack lang={lang} />
+    <Studio lang={lang} />
+    <Guarantees lang={lang} />
+    <FixPacks lang={lang} />
+    <Prices lang={lang} />
+    <DemoCTA lang={lang} />
+    <Faq lang={lang} />
+    <Contacts lang={lang} />
+  </main>
+  <Footer lang={lang} />
+  <MobCta lang={lang} />
+</Base>
