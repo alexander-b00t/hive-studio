@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Deploy Hive Studio dist -> GitHub Pages (alexander-b00t/hive-studio, main root).
-# Pages source = main branch root. Adds .nojekyll so _astro/ assets serve.
+# Deploy Hive Studio dist -> GitHub Pages (alexander-b00t/hive-studio, gh-pages branch).
+# Pages source = gh-pages branch root; main = source. Adds .nojekyll so _astro/ serves.
 # Usage: bash scripts/deploy-pages.sh [DIST_DIR] [COMMIT_MSG]
 # Native git needs C:/-style paths; bash builtins (cd/cp) accept MSYS paths.
 set -euo pipefail
@@ -11,6 +11,11 @@ DIST="${1:-dist}"
 MSG="${2:-deploy: full site $(date +%Y-%m-%d_%H:%M)}"
 SCRATCH="C:/Users/DELL/AppData/Local/hermes/cache/scratch/hive-deploy"
 STAGE="$SCRATCH/repo"
+
+# clean-checkout support: node_modules/dist are gitignored — install + build if absent
+SRC_DIR="$(cd "$(dirname "$0")/.." && pwd)"
+[ -d "$SRC_DIR/node_modules" ] || (cd "$SRC_DIR" && npm install --no-audit --no-fund)
+[ -f "$DIST/index.html" ] || (cd "$SRC_DIR" && npm run build)
 
 echo "== snapshot dist =="
 # freeze a copy so a concurrent rebuild cannot race the deploy
