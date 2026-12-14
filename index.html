@@ -333,14 +333,14 @@ body::after{content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;o
     <div class="logo" onclick="go('home')">KISS&nbsp;ROOM<small id="logoSub"></small></div>
     <nav class="main" id="navMain"></nav>
     <div class="hact">
-      <div class="lang" role="group" aria-label="Language">
+      <div class="lang" id="langGrp" role="group" aria-label="Мова">
         <button id="l-uk" onclick="setLang('uk')">UA</button>
         <button id="l-en" onclick="setLang('en')">EN</button>
       </div>
-      <button class="cartbtn" onclick="openCart()" aria-label="Cart">
+      <button class="cartbtn" id="cartBtn" onclick="openCart()" aria-label="Кошик">
         <span class="lbl" id="cartLbl">Кошик</span><span class="cnt" id="cartCnt">0</span>
       </button>
-      <button class="burger" id="burger" onclick="toggleM()" aria-label="Menu">&#9776;</button>
+      <button class="burger" id="burger" onclick="toggleM()" aria-label="Меню">&#9776;</button>
     </div>
   </div>
   <div class="mnav" id="mnav"></div>
@@ -357,8 +357,8 @@ body::after{content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;o
 </footer>
 
 <div class="scrim" id="scrim" onclick="closeCart()"></div>
-<aside class="drawer" id="drawer" role="dialog" aria-label="Cart">
-  <div class="dh"><h3 id="dTitle">Кошик</h3><button class="x" onclick="closeCart()" aria-label="Close">&times;</button></div>
+<aside class="drawer" id="drawer" role="dialog" aria-label="Кошик">
+  <div class="dh"><h3 id="dTitle">Кошик</h3><button class="x" id="cartClose" onclick="closeCart()" aria-label="Закрити">&times;</button></div>
   <div class="body" id="dBody"></div>
   <div class="df"><div class="sum"><span id="dSumLbl">Разом</span><b id="dSum">0 &#8372;</b></div>
     <button class="btn" id="dGo" onclick="closeCart();go('checkout')">Оформити замовлення</button></div>
@@ -380,6 +380,9 @@ const I18N = {
   uk: {
     nav_home:'Головна', nav_catalog:'Каталог', nav_delivery:'Доставка', nav_contacts:'Контакти',
     cart:'Кошик', checkout:'Оформлення',
+    a_lang:'Мова', a_menu:'Меню', a_close:'Закрити', a_sort:'Сортування',
+    a_minus:'Зменшити кількість', a_plus:'Збільшити кількість', t_photo:'Фото',
+    doc_title:'KISS ROOM — бутик одягу, взуття та товарів для дому',
     hero_eyebrow:'Бутик одягу та дому', logo_sub:'одяг · взуття · дім', hero_h:'Речі, які говорять тише',
     hero_lede:'Взуття, одяг, аксесуари й аромати для дому. Теплий папір, глибокий колір — і нічого зайвого.',
     hero_cta1:'До каталогу', hero_cta2:'Доставка й оплата',
@@ -436,12 +439,15 @@ const I18N = {
     d_browse:'До каталогу',
     f_ship:'Доставка та повернення', f_info:'Інформація', f_conn:'Зв’язок', f_brand:'Реквізити (демо)',
     fbot_r:'Демо-версія для перегляду',
-    one_size:'Універсальний', colors:{black:'Чорний', white:'Білий', grey:'Сірий'},
+    one_size:'Універсальний', colors:{black:'Чорний', brown:'Коричневий', white:'Білий', grey:'Сірий'},
     cats:{all:'Усі',clothes:'Одяг',acc:'Аксесуари',home:'Дім'},
   },
   en: {
     nav_home:'Home', nav_catalog:'Catalog', nav_delivery:'Delivery', nav_contacts:'Contacts',
     cart:'Cart', checkout:'Checkout',
+    a_lang:'Language', a_menu:'Menu', a_close:'Close', a_sort:'Sort',
+    a_minus:'Decrease quantity', a_plus:'Increase quantity', t_photo:'Photo',
+    doc_title:'KISS ROOM — clothing & home boutique',
     hero_eyebrow:'Clothing & home boutique', logo_sub:'clothing · shoes · home', hero_h:'Objects that speak softly',
     hero_lede:'Footwear, apparel, accessories and home scents. Warm paper, deep colour — nothing else.',
     hero_cta1:'Open catalog', hero_cta2:'Shipping & payment',
@@ -498,7 +504,7 @@ const I18N = {
     d_browse:'Open catalog',
     f_ship:'Delivery & returns', f_info:'Information', f_conn:'Connect', f_brand:'Requisites (demo)',
     fbot_r:'Demo preview',
-    one_size:'One size', colors:{black:'Black', white:'White', grey:'Grey'},
+    one_size:'One size', colors:{black:'Black', brown:'Brown', white:'White', grey:'Grey'},
     cats:{all:'All',clothes:'Clothing',acc:'Accessories',home:'Home'},
   }
 };
@@ -563,11 +569,17 @@ function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').rep
 
 /* ---------- router ---------- */
 function go(view, param){ location.hash = param ? '#/'+view+'/'+param : '#/'+view; }
-function setLang(l){ lang = l; document.documentElement.lang = (l==='uk'?'uk':'en'); renderChrome(); render(); }
+function setLang(l){ lang = l; document.documentElement.lang = (l==='uk'?'uk':'en'); renderChrome(); render(); if ($('#drawer').classList.contains('on')) renderCart(); }
 function curHash(){ return (location.hash || '#/home').replace(/^#\//,'').split('/'); }
 
 /* ---------- chrome (nav, footer, cart counters) ---------- */
 function renderChrome(){
+  $('#langGrp').setAttribute('aria-label', t('a_lang'));
+  $('#cartBtn').setAttribute('aria-label', t('cart'));
+  $('#burger').setAttribute('aria-label', t('a_menu'));
+  $('#drawer').setAttribute('aria-label', t('cart'));
+  $('#cartClose').setAttribute('aria-label', t('a_close'));
+  document.title = t('doc_title');
   $('#l-uk').className = lang==='uk' ? 'on' : '';
   $('#l-en').className = lang==='en' ? 'on' : '';
   $('#cartLbl').textContent = t('cart');
@@ -631,7 +643,7 @@ function viewCatalog(){
       ['all','clothes','acc','home'].map(c=>'<button class="chip'+(filterCat===c?' on':'')+'" onclick="setFilter(\''+c+'\')"><span class="ci">'+LINE_ICONS[c]+'</span>'+t('cats')[c]+'</button>').join('')+
     '</div><div class="fright">'+
       '<input type="search" placeholder="'+t('f_search')+'..." value="'+esc(qStr)+'" oninput="setQ(this.value)" aria-label="'+t('f_search')+'">'+
-      '<select onchange="setSort(this.value)" aria-label="sort">'+
+      '<select onchange="setSort(this.value)" aria-label="'+t('a_sort')+'">'+
         ['def','cheap','exp','new'].map(s=>'<option value="'+s+'"'+(sortMode===s?' selected':'')+'>'+t('f_sort_'+s)+'</option>').join('')+
       '</select></div></div>'+
     '<div class="grid-cat">'+(list.length ? list.map(cardHTML).join('') : '<div class="empty">'+t('empty')+'</div>')+'</div>'+
@@ -652,14 +664,14 @@ function viewProduct(id){
   const sizes = p.sizes.length ? '<div class="opt"><div class="lab">'+t('p_size')+'</div><div class="vals">'+
     p.sizes.map((s,i)=>'<button class="'+(i===0?'on':'')+'" onclick="pick(this)">'+s+'</button>').join('')+'</div></div>' : '';
   const colors = p.colors.length>1 || p.colors.length===1 ? '<div class="opt"><div class="lab">'+t('p_color')+'</div><div class="vals">'+
-    p.colors.map((c,i)=>'<button class="sw'+(i===0?' on':'')+'" style="background:'+COLORS_HEX[c]+'" title="'+(t('colors')[c]||c)+'" onclick="pick(this)"></button>').join('')+'</div></div>' : '';
+    p.colors.map((c,i)=>'<button class="sw'+(i===0?' on':'')+'" style="background:'+COLORS_HEX[c]+'" title="'+(t('colors')[c]||c)+'" aria-label="'+(t('colors')[c]||c)+'" onclick="pick(this)"></button>').join('')+'</div></div>' : '';
   return '<section class="blk"><div class="wrap">'+
     '<div class="pgrid">'+
       '<div class="gallery"><div class="main"><img id="gMain" class="" src="'+p.photo+'" alt="'+esc(pname(p))+'" width="800" height="800"></div>'+
         '<div class="thumbs">'+
-          '<button class="t1 on" onclick="setZoom(1,this)"><img src="'+p.photo+'" alt="'+esc(pname(p))+'" loading="lazy" width="800" height="800"></button>'+
-          '<button class="t2" onclick="setZoom(2,this)"><img src="'+p.photo+'" alt="'+esc(pname(p))+'" loading="lazy" width="800" height="800"></button>'+
-          '<button class="t3" onclick="setZoom(3,this)"><img src="'+p.photo+'" alt="'+esc(pname(p))+'" loading="lazy" width="800" height="800"></button>'+
+          '<button class="t1 on" onclick="setZoom(1,this)" aria-label="'+t('t_photo')+' 1"><img src="'+p.photo+'" alt="'+esc(pname(p))+'" loading="lazy" width="800" height="800"></button>'+
+          '<button class="t2" onclick="setZoom(2,this)" aria-label="'+t('t_photo')+' 2"><img src="'+p.photo+'" alt="'+esc(pname(p))+'" loading="lazy" width="800" height="800"></button>'+
+          '<button class="t3" onclick="setZoom(3,this)" aria-label="'+t('t_photo')+' 3"><img src="'+p.photo+'" alt="'+esc(pname(p))+'" loading="lazy" width="800" height="800"></button>'+
         '</div></div>'+
       '<div class="pinfo">'+
         '<div class="crumbs"><b onclick="go(\'catalog\')">'+t('p_crumbs')+'</b> / '+t('cats')[p.cat]+'</div>'+
@@ -813,7 +825,7 @@ function renderCart(){
     return '<div class="ci"><div class="thumb"><img src="'+p.photo+'" alt="'+esc(pname(p))+'" loading="lazy" width="800" height="800"></div>'+
       '<div><div class="nm" onclick="closeCart();go(\'product\',\''+p.id+'\')">'+esc(pname(p))+'</div>'+
       '<div class="vr">'+vr+'</div>'+
-      '<div class="q"><button onclick="setQty(\''+i.key+'\',-1)" aria-label="minus">&minus;</button><span>'+i.qty+'</span><button onclick="setQty(\''+i.key+'\',1)" aria-label="plus">+</button></div></div>'+
+      '<div class="q"><button onclick="setQty(\''+i.key+'\',-1)" aria-label="'+t('a_minus')+'">&minus;</button><span>'+i.qty+'</span><button onclick="setQty(\''+i.key+'\',1)" aria-label="'+t('a_plus')+'">+</button></div></div>'+
       '<div class="right"><div class="price" style="font-size:1rem">'+money(p.price*i.qty)+'</div>'+
       '<button class="rm" onclick="removeItem(\''+i.key+'\')">'+t('remove')+'</button></div></div>';
   }).join('');
@@ -834,16 +846,16 @@ function viewCheckout(){
     '<span class="eyebrow">'+t('co_eyebrow')+'</span><h1 style="font-size:clamp(1.9rem,3.6vw,2.8rem);margin:.3em 0 .8em">'+t('co_h')+'</h1>'+
     '<div class="cgrid"><form id="coForm" onsubmit="placeOrder(event)">'+
       '<div class="step"><div class="sh"><span class="n">1</span><h3>'+t('co_s1')+'</h3></div>'+
-        '<div class="f"><label>'+t('co_name')+' *</label><input required></div>'+
-        '<div class="two"><div class="f"><label>'+t('co_phone')+' *</label><input required type="tel" placeholder="+380..."></div>'+
-        '<div class="f"><label>'+t('co_mail')+'</label><input type="email"></div></div></div>'+
+        '<div class="f"><label for="coFName">'+t('co_name')+' *</label><input id="coFName" required></div>'+
+        '<div class="two"><div class="f"><label for="coFPhone">'+t('co_phone')+' *</label><input id="coFPhone" required type="tel" placeholder="+380..."></div>'+
+        '<div class="f"><label for="coFMail">'+t('co_mail')+'</label><input id="coFMail" type="email"></div></div></div>'+
       '<div class="step"><div class="sh"><span class="n">2</span><h3>'+t('co_s2')+'</h3></div>'+
-        '<div class="two"><div class="f"><label>'+t('co_city')+' *</label><input required placeholder="'+(lang==='uk'?'Ваше місто':'Your city')+'"></div>'+
-        '<div class="f"><label>'+t('co_wh')+' *</label><input required placeholder="&#8470;"></div></div>'+
-        '<div class="f"><label>'+(lang==='uk'?'Коментар до замовлення':'Order note')+'</label><textarea rows="2"></textarea></div></div>'+
+        '<div class="two"><div class="f"><label for="coFCity">'+t('co_city')+' *</label><input id="coFCity" required placeholder="'+(lang==='uk'?'Ваше місто':'Your city')+'"></div>'+
+        '<div class="f"><label for="coFWh">'+t('co_wh')+' *</label><input id="coFWh" required placeholder="&#8470;"></div></div>'+
+        '<div class="f"><label for="coFNote">'+(lang==='uk'?'Коментар до замовлення':'Order note')+'</label><textarea id="coFNote" rows="2"></textarea></div></div>'+
       '<div class="step"><div class="sh"><span class="n">3</span><h3>'+t('co_s3')+'</h3></div>'+
-        '<div class="pay"><label class="on"><input type="radio" name="pay" value="card" checked onchange="payPick(this)"> '+t('co_pay1')+'</label>'+
-        '<label><input type="radio" name="pay" value="np" onchange="payPick(this)"> '+t('co_pay2')+'</label></div></div>'+
+        '<div class="pay"><label class="on" for="coPayCard"><input id="coPayCard" type="radio" name="pay" value="card" checked onchange="payPick(this)"> '+t('co_pay1')+'</label>'+
+        '<label for="coPayNp"><input id="coPayNp" type="radio" name="pay" value="np" onchange="payPick(this)"> '+t('co_pay2')+'</label></div></div>'+
       '<p id="coErr" style="color:var(--muted);font-size:.85rem;min-height:1.2em"></p>'+
     '</form>'+
     '<aside class="osum"><h3>'+t('co_sum')+'</h3>'+li+
