@@ -22,7 +22,7 @@ test -f "$SNAP/index.html" || { echo "FATAL: no index.html in dist"; exit 1; }
 
 echo "== clone repo =="
 rm -rf "$STAGE"
-git clone --depth 1 "https://github.com/$REPO.git" "$STAGE"
+git clone --depth 1 --branch gh-pages "https://github.com/$REPO.git" "$STAGE"
 cd "$STAGE"
 git config user.email "xander.track89@gmail.com"
 git config user.name "Hive Studio Deploy"
@@ -38,7 +38,7 @@ if git diff --cached --quiet; then
   echo "no changes to deploy"
 else
   git commit -m "$MSG"
-  git push origin HEAD:main
+  git push origin HEAD:gh-pages
 fi
 TAG="deploy-$(date +%Y%m%d-%H%M)"
 git tag "$TAG" 2>/dev/null || true
