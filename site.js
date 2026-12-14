@@ -16,7 +16,7 @@ const I18N = {
     hero_over:'Жіночий одяг · крій і посадка',
     hero_h:'Розкіш щодня. <em>Обери своє.</em>',
     hero_lede:'Сукні, сорочки, штани, спідниці, верхній одяг і комплекти. Все починається з крою й закінчується посадкою — річ має сісти на тебе, а не навпаки.',
-    hero_cta:'Обрати своє', hero_cta2:'Якість і тканини',
+    hero_cta:'До каталогу', hero_cta2:'Розмірна сітка',
     hero_f1:'Мультикатегорії: сукні — верхній одяг', hero_f2:'3D-огляд із реального фото', hero_f3:'Доставка по Україні 1–2 дні',
     cat_over:'Каталог', cat_h:'Одяг на щодень і на вихід',
     cat_side:'Фільтруй за категорією, обирай розмір, крути 3D-огляд із реального фото. Товари й ціни — демо-макет (1750–6900 ₴).',
@@ -99,7 +99,7 @@ const I18N = {
     hero_over:'Womenswear · cut and fit',
     hero_h:'Luxury daily. <em>Choose yours.</em>',
     hero_lede:'Dresses, shirts, trousers, skirts, outerwear and sets. It starts with the cut and ends with the fit — the piece should sit on you, not the other way around.',
-    hero_cta:'Choose yours', hero_cta2:'Quality & fabrics',
+    hero_cta:'Shop the catalog', hero_cta2:'Size guide',
     hero_f1:'Eight categories: dresses to outerwear', hero_f2:'3D view from real photos', hero_f3:'Delivery across Ukraine in 1–2 days',
     cat_over:'Catalog', cat_h:'Clothes for every day and out',
     cat_side:'Filter by category, pick a size, spin the real-photo 3D view. Items and prices are a demo mockup (UAH 1750–6900).',
@@ -237,7 +237,7 @@ const PRODUCTS = [
     name:{uk:'Вечірня сукня «Нотте»', en:'Notte evening dress'},
     desc:{uk:'Довга сукня глибокого еспресо-відтінку, розкліс від стегна. Тканина: віскоза.', en:'Floor-length dress in deep espresso, flared from the hip. Fabric: viscose.'},
     attr:{uk:'довга, розклісний силует', en:'full length, flared'},
-    mat:{uk:'лен-мікс (демо)', en:'linen-blend (demo)'} },
+    mat:{uk:'віскоза-мікс (демо)', en:'viscose-blend (demo)'} },
 ];
 const CATS = ['all','dress','tops','shirts','pants','skirts','outer','sets'];
 
@@ -254,7 +254,7 @@ const pdesc = p => p.desc[lang] || p.desc.uk;
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 function closeM(){ $('#mnav').classList.remove('open'); }
-function goSec(id){ document.getElementById(id).scrollIntoView({behavior: REDUCED ? 'auto':'smooth'}); }
+function goSec(id){ const el = document.getElementById(id); if (!el) return; el.scrollIntoView({behavior: REDUCED ? 'auto':'smooth'}); }
 function toast(msg){ const el=$('#toast'); el.textContent=msg; el.classList.add('show'); clearTimeout(toast._t); toast._t=setTimeout(()=>el.classList.remove('show'),2600); }
 
 /* ---------- i18n apply ---------- */
@@ -462,7 +462,7 @@ const DPR = Math.min(window.devicePixelRatio||1, 2);
   const geo = new THREE.PlaneGeometry(10.5, 6.2, 110, 70);
   const mat = new THREE.ShaderMaterial({uniforms, vertexShader:VSH, fragmentShader:FSH, side:THREE.DoubleSide});
   const cloth = new THREE.Mesh(geo, mat);
-  cloth.position.set(1.6, 0, 0);
+  cloth.position.set(2.05, -0.1, 0);
   cloth.rotation.set(-0.14, 0.42, -0.06);
   scene.add(cloth);
 
@@ -758,3 +758,4 @@ const bootLang = (()=>{ const p = new URLSearchParams(location.search).get('lang
 if (bootLang === 'en') setLang('en'); else document.title = t('title_uk');
 ['click','keydown'].forEach(evType=>{ document.addEventListener(evType, (ev)=>{ if (evType==='keydown' && ev.key!=='Enter' && ev.key!==' ') return; const m = ev.target && ev.target.closest ? ev.target.closest('.mail-demo') : null; if (!m) return; ev.preventDefault(); toast(t('email_toast')); }); });
 window.addEventListener('load', ()=>{ if(!REDUCED && window.ScrollTrigger) ScrollTrigger.refresh(); });
+document.addEventListener('keydown', e=>{ if (e.key==='Escape'){ closeCart(); const mn=$('#mnav'); if (mn) mn.classList.remove('open'); } });
