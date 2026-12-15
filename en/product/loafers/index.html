@@ -1314,6 +1314,15 @@ render();
 if(window.__KRBOOT_DONE)return;window.__KRBOOT_DONE=1;
 var L={"home":"../../","catalog":"../../catalog/","delivery":"../../delivery/","pay":"../../pay/","about":"../../about/","contacts":"../../contacts/","checkout":"../../checkout/","sale":"../../sale/","product/belt":"../belt/","product/shoes":"../shoes/","product/shawl":"../shawl/","product/knit":"../knit/","product/candle":"../candle/","product/boots":"../boots/","product/loafers":"./","product/sweater":"../sweater/","product/scarf":"../scarf/","product/gloves":"../gloves/","product/diffuser":"../diffuser/","product/plaid":"../plaid/"},CL='en',T={"home":"Home — KISS ROOM | boutique of clothing, shoes and home goods","catalog":"Catalog — KISS ROOM | shoes, apparel, accessories and home scents","delivery":"Delivery — KISS ROOM | Nova Poshta 1–2 days across Ukraine (demo)","pay":"Payment — KISS ROOM | card online or cash on delivery (demo)","about":"About — KISS ROOM | Ukrainian boutique with a warm character","contacts":"Contacts — KISS ROOM | Kyiv · hello@kissroom.ua (demo)","checkout":"Checkout — KISS ROOM (demo)","sale":"Season sale — KISS ROOM | season sale at the KISS ROOM boutique (demo)","product/belt":"Leather Belt «Classic» — KISS ROOM","product/shoes":"Sneakers «Quiet Step» — KISS ROOM","product/shawl":"Shawl «Warm Layer» — KISS ROOM","product/knit":"Knit Robe «Soft Evening» — KISS ROOM","product/candle":"Candle «Home Light» — KISS ROOM","product/boots":"Ankle Boots «Coffee Stride» — KISS ROOM","product/loafers":"Loafers «Honey Walk» — KISS ROOM","product/sweater":"Sweater «Milk Knit» — KISS ROOM","product/scarf":"Scarf «Double Warmth» — KISS ROOM","product/gloves":"Gloves «First Frost» — KISS ROOM","product/diffuser":"Diffuser «Quiet Home» — KISS ROOM","product/plaid":"Throw «Grey Comfort» — KISS ROOM"};
 window.__KR={links:L};
+var _h=(location.hash||'').replace(/^#\/?/,'');
+if(_h&&route()){var _p=_h.split('/').filter(Boolean);var _lg=CL;
+if(_p.length&&(_p[0]==='uk'||_p[0]==='ru'||_p[0]==='en'))_lg=_p.shift();
+var _v=_p[0]||'',_q=_p[1]||'';
+if(['home','catalog','sale','delivery','pay','about','contacts','checkout','product'].indexOf(_v)>=0){
+var _s=location.pathname.split('/');var _li=-1;for(var _i=0;_i<_s.length;_i++){if(_s[_i]==='uk'||_s[_i]==='ru'||_s[_i]==='en'){_li=_i;break}}
+var _base=_li>=0?_s.slice(0,_li+1).join('/')+'/':'./';
+if(_lg!==CL)_base=_base.replace(/\/(uk|ru|en)\/$/,'/'+_lg+'/');
+location.replace(_base+((_v&&_v!=='home')?_v+'/':'')+(_q?_q+'/':''));return}}
 function lk(v,p){return L[p?v+'/'+p:v]||L[v]||null}
 function route(){var s=location.pathname.split('/');var li=-1,i;for(i=0;i<s.length;i++){if(s[i]==='uk'||s[i]==='ru'||s[i]==='en'){li=i;break}}
 if(li<0)return null;var v='home',p=null,n=s[li+1];
@@ -1346,7 +1355,7 @@ window.__krPath=r;
 if(!r){linkify();return}
 var userNav=false;
 var _ch=window.curHash;window.curHash=function(){return userNav?_ch():r};
-var _go=window.go;window.go=function(v,p){userNav=true;_go(v,p)};
+var _go=window.go;window.go=function(v,p){var h=lk(v,p);if(h&&route()){location.assign(h);return}userNav=true;_go(v,p)};
 var _rc=window.renderChrome;window.renderChrome=function(){_rc();linkify();applyTitle()};
 window.addEventListener('hashchange',function(){userNav=true;linkify();applyTitle()});
 setLang(CL);linkify();applyTitle();

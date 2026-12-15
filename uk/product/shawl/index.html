@@ -1314,6 +1314,15 @@ render();
 if(window.__KRBOOT_DONE)return;window.__KRBOOT_DONE=1;
 var L={"home":"../../","catalog":"../../catalog/","delivery":"../../delivery/","pay":"../../pay/","about":"../../about/","contacts":"../../contacts/","checkout":"../../checkout/","sale":"../../sale/","product/belt":"../belt/","product/shoes":"../shoes/","product/shawl":"./","product/knit":"../knit/","product/candle":"../candle/","product/boots":"../boots/","product/loafers":"../loafers/","product/sweater":"../sweater/","product/scarf":"../scarf/","product/gloves":"../gloves/","product/diffuser":"../diffuser/","product/plaid":"../plaid/"},CL='uk',T={"home":"Головна — KISS ROOM | бутик одягу, взуття та товарів для дому","catalog":"Каталог — KISS ROOM | взуття, одяг, аксесуари та аромати для дому","delivery":"Доставка — KISS ROOM | Нова Пошта 1–2 дні по Україні (демо)","pay":"Оплата — KISS ROOM | картою онлайн або післяоплата (демо)","about":"Про нас — KISS ROOM | український бутик з теплим характером","contacts":"Контакти — KISS ROOM | Київ · hello@kissroom.ua (демо)","checkout":"Оформлення — KISS ROOM (демо)","sale":"Знижки сезону — KISS ROOM | знижки сезону в бутику KISS ROOM (демо)","product/belt":"Шкіряний ремінь «Класика» — KISS ROOM","product/shoes":"Кеди «Тихий крок» — KISS ROOM","product/shawl":"Палантин «Теплий шар» — KISS ROOM","product/knit":"Трикотажний халат «М’який вечір» — KISS ROOM","product/candle":"Свічка «Світло дому» — KISS ROOM","product/boots":"Черевички «Кавова хода» — KISS ROOM","product/loafers":"Лофери «Медова хода» — KISS ROOM","product/sweater":"Светр «Молочна в’язка» — KISS ROOM","product/scarf":"Шарф «Подвійне тепло» — KISS ROOM","product/gloves":"Рукавички «Перший холод» — KISS ROOM","product/diffuser":"Дифузор «Тиха оселя» — KISS ROOM","product/plaid":"Плед «Сіра затишність» — KISS ROOM"};
 window.__KR={links:L};
+var _h=(location.hash||'').replace(/^#\/?/,'');
+if(_h&&route()){var _p=_h.split('/').filter(Boolean);var _lg=CL;
+if(_p.length&&(_p[0]==='uk'||_p[0]==='ru'||_p[0]==='en'))_lg=_p.shift();
+var _v=_p[0]||'',_q=_p[1]||'';
+if(['home','catalog','sale','delivery','pay','about','contacts','checkout','product'].indexOf(_v)>=0){
+var _s=location.pathname.split('/');var _li=-1;for(var _i=0;_i<_s.length;_i++){if(_s[_i]==='uk'||_s[_i]==='ru'||_s[_i]==='en'){_li=_i;break}}
+var _base=_li>=0?_s.slice(0,_li+1).join('/')+'/':'./';
+if(_lg!==CL)_base=_base.replace(/\/(uk|ru|en)\/$/,'/'+_lg+'/');
+location.replace(_base+((_v&&_v!=='home')?_v+'/':'')+(_q?_q+'/':''));return}}
 function lk(v,p){return L[p?v+'/'+p:v]||L[v]||null}
 function route(){var s=location.pathname.split('/');var li=-1,i;for(i=0;i<s.length;i++){if(s[i]==='uk'||s[i]==='ru'||s[i]==='en'){li=i;break}}
 if(li<0)return null;var v='home',p=null,n=s[li+1];
@@ -1346,7 +1355,7 @@ window.__krPath=r;
 if(!r){linkify();return}
 var userNav=false;
 var _ch=window.curHash;window.curHash=function(){return userNav?_ch():r};
-var _go=window.go;window.go=function(v,p){userNav=true;_go(v,p)};
+var _go=window.go;window.go=function(v,p){var h=lk(v,p);if(h&&route()){location.assign(h);return}userNav=true;_go(v,p)};
 var _rc=window.renderChrome;window.renderChrome=function(){_rc();linkify();applyTitle()};
 window.addEventListener('hashchange',function(){userNav=true;linkify();applyTitle()});
 setLang(CL);linkify();applyTitle();
