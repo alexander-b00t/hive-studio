@@ -191,8 +191,6 @@ section.blk{padding:var(--sp-sec) 0}
 .pane ul{list-style:none}
 .pane li{display:flex;justify-content:space-between;gap:20px;border-bottom:1px solid var(--line);padding:11px 0;font-size:.9rem}
 .pane li span{color:var(--muted)}
-.view3d{width:100%;aspect-ratio:16/10;border:1px solid var(--line);background:var(--bg2);position:relative}
-.view3d canvas{display:block;width:100%!important;height:100%!important}
 .v3-note{position:absolute;left:14px;bottom:12px;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
 .pane .rev{border-bottom:1px solid var(--line);padding:16px 0}
 .pane .rev .who{font-weight:600;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
@@ -291,6 +289,42 @@ body::after{content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;o
 .stamp svg{width:100%;height:100%}
 .stamp-ico{width:88px;height:88px;color:var(--accent-deep);margin-bottom:8px}
 
+/* ---------- R9: reveal / hover / hero motion ---------- */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .55s var(--ease),transform .55s var(--ease);transition-delay:var(--d,0ms)}
+.rv.in{opacity:1;transform:none}
+.citem img{transition:transform .5s var(--ease)}
+.citem:hover img{transform:scale(1.04)}
+.citem:nth-of-type(1) img{animation:bob 7s ease-in-out infinite alternate}
+.citem:nth-of-type(2) img{animation:bob 8s .8s ease-in-out infinite alternate}
+.citem:nth-of-type(3) img{animation:bob 7.5s 1.6s ease-in-out infinite alternate}
+@keyframes bob{from{transform:translateY(-6px)}to{transform:translateY(6px)}}
+.btn:hover{transform:translateY(-1px)}
+.chip{transition:border-color .2s var(--ease),background .2s var(--ease),color .2s var(--ease),transform .2s var(--ease)}
+.chip:hover{border-color:var(--ink);transform:translateY(-1px)}
+.qadd:hover{background:var(--accent-deep)}
+.q3d{position:absolute;top:12px;right:12px;border-radius:999px;background:var(--panel);color:var(--ink);border:1px solid var(--line);padding:8px 12px;font-size:.58rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;opacity:0;transform:translateY(-6px);transition:opacity .3s var(--ease),transform .3s var(--ease);z-index:2}
+.pcard:hover .q3d,.q3d:focus-visible{opacity:1;transform:none}
+.osz{border:1px solid var(--line);border-radius:999px;padding:10px 16px;font-size:.82rem;background:var(--panel);color:var(--muted)}
+/* ---------- R9: CSS-3D turntable ---------- */
+.turnwrap{position:relative;aspect-ratio:4/3;perspective:1100px;overflow:hidden;background:var(--bg2);border:1px solid var(--line);touch-action:none;cursor:grab}
+.turnwrap:active{cursor:grabbing}
+.turnwrap .v3-note{z-index:2}
+.turnstage{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+.tface{position:absolute;top:5%;left:21%;width:58%;height:90%;backface-visibility:hidden}
+.tface .ph{height:84%;overflow:hidden;background:var(--panel);box-shadow:0 10px 30px rgba(34,30,25,.08)}
+.tface img{width:100%;height:100%;object-fit:cover}
+.tface .tl{margin-top:8px;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);text-align:center}
+.turnmodal{position:fixed;inset:0;z-index:140;display:none}
+.turnmodal.on{display:block}
+.turnmodal .tscreen{position:absolute;inset:0;background:rgba(34,30,25,.5);opacity:0;transition:opacity .3s var(--ease)}
+.turnmodal.on .tscreen{opacity:1}
+.tcard{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(560px,92vw);background:var(--panel);border:1px solid var(--line);padding:18px 18px 14px;box-shadow:0 24px 60px rgba(34,30,25,.25)}
+.tcard .th{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:12px}
+.tcard .th h2{font-size:1.35rem}
+.tcard .x{font-size:1.2rem;width:40px;height:40px;border:1px solid var(--line);border-radius:999px;flex:0 0 auto}
+.tnote{margin-top:12px;font-size:.78rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;justify-content:space-between}
+@media (max-width:640px){ .q3d{opacity:1;transform:none} .tface{left:14%;width:72%} }
+
 /* ---------- responsive ---------- */
 @media (max-width:1000px){
   .grid-cat{grid-template-columns:repeat(2,1fr)}
@@ -320,9 +354,10 @@ body::after{content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;o
   .qadd{opacity:1;transform:none}
   .lang button{padding:5px 9px;font-size:.58rem}
 }
-@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.stamp,.stamp svg{animation:none}*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.stamp,.stamp svg{animation:none}.rv{opacity:1!important;transform:none!important}*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 <meta name="robots" content="noindex">
+<noscript><style>.rv{opacity:1!important;transform:none!important}</style></noscript>
 <link rel="canonical" href="https://alexander-b00t.github.io/hive-studio/ru/checkout/">
 <link rel="alternate" hreflang="uk" href="https://alexander-b00t.github.io/hive-studio/uk/checkout/">
 <link rel="alternate" hreflang="ru" href="https://alexander-b00t.github.io/hive-studio/ru/checkout/">
@@ -345,9 +380,9 @@ body::after{content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;o
 <style>/*R8-WEB: linkify anchors*/.pcard h2 a{color:inherit;text-decoration:none}.mnav a{display:block;width:100%;text-align:left;padding:15px clamp(18px,3vw,32px);border-bottom:1px solid var(--line);font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:inherit}.crumbs a{cursor:pointer;font-weight:400}.crumbs a:hover{text-decoration:underline}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"KISS ROOM","url":"https://alexander-b00t.github.io/hive-studio/ru/","sameAs":["https://www.instagram.com/kissroom"]},{"@type":"WebSite","name":"KISS ROOM","url":"https://alexander-b00t.github.io/hive-studio/ru/","inLanguage":"ru"}]}</script></head>
 <body>
-<a class="skip" href="#app">До вмісту / Skip to content</a>
+<a class="skip" href="#app" id="aSkip">К содержанию</a>
 
-<div class="ann"><div class="annrow"><span id="annTxt">Отправка Новой Почтой 1–2 дня. Бесплатно от 3000 грн.</span>
+<div class="ann"><div class="annrow"><span id="annTxt">Отправка Новой Почтой 1–2 дня. Бесплатно от 3000 ₴.</span>
   <div class="lang" id="langGrp" role="group" aria-label="Язык">
     <button id="l-uk" onclick="setLang('uk')" class="">UA</button>
     <button id="l-en" onclick="setLang('en')" class="">EN</button>
@@ -365,16 +400,16 @@ body::after{content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;o
         <span class="cnt" id="cartCnt" style="display: none;">0</span>
       </button>
     </div>
-    <nav class="pills" id="navMain" aria-label="KISS ROOM"><button class="pill" onclick="go('home')">Главная</button><button class="pill" onclick="go('catalog')">Каталог</button><button class="pill" onclick="go('delivery')">Доставка</button><button class="pill" onclick="go('pay')">Оплата</button><button class="pill" onclick="go('about')">О нас</button><button class="pill" onclick="go('contacts')">Контакты</button></nav>
+    <nav class="pills" id="navMain" aria-label="KISS ROOM"><a href="../" class="pill" onclick="go('home');return false">Главная</a><a href="../catalog/" class="pill" onclick="go('catalog');return false">Каталог</a><a href="../delivery/" class="pill" onclick="go('delivery');return false">Доставка</a><a href="../pay/" class="pill" onclick="go('pay');return false">Оплата</a><a href="../about/" class="pill" onclick="go('about');return false">О нас</a><a href="../contacts/" class="pill" onclick="go('contacts');return false">Контакты</a></nav>
   </div>
-  <div class="mnav" id="mnav"><button onclick="toggleM();go('home')">Главная</button><button onclick="toggleM();go('catalog')">Каталог</button><button onclick="toggleM();go('delivery')">Доставка</button><button onclick="toggleM();go('pay')">Оплата</button><button onclick="toggleM();go('about')">О нас</button><button onclick="toggleM();go('contacts')">Контакты</button></div>
+  <div class="mnav" id="mnav"><a href="../" onclick="toggleM();go('home');return false">Главная</a><a href="../catalog/" onclick="toggleM();go('catalog');return false">Каталог</a><a href="../delivery/" onclick="toggleM();go('delivery');return false">Доставка</a><a href="../pay/" onclick="toggleM();go('pay');return false">Оплата</a><a href="../about/" onclick="toggleM();go('about');return false">О нас</a><a href="../contacts/" onclick="toggleM();go('contacts');return false">Контакты</a></div>
 </header>
 
-<main id="app" tabindex="-1"><section class="blk"><div class="wrap done"><div class="mark">→</div><div class="big">Корзина</div><p style="color:var(--muted)">Корзина пуста. Перейдите в каталог.</p><br><button class="btn" onclick="go('catalog')">В каталог</button></div></section></main>
+<main id="app" tabindex="-1"><section class="blk"><div class="wrap done"><div class="mark">→</div><div class="big">Корзина</div><p style="color:var(--muted)">Корзина пуста. Перейдите в каталог.</p><br><a href="../catalog/" class="btn" onclick="go('catalog');return false">В каталог</a></div></section></main>
 
 <footer>
   <div class="wrap">
-    <div class="fgrid" id="fgrid"><div><div class="logo" style="font-size:1.3rem;justify-self:start">KISS&nbsp;ROOM<small>одежда · обувь · дом</small></div><p style="font-size:.86rem;color:var(--muted);margin-top:14px;max-width:34ch">Бутик одежды и дома — Демо-версия для просмотра</p></div><div><h3>Каталог</h3><div class="fl"><b onclick="catGo('all')">Все</b><b onclick="catGo('clothes')">Одежда</b><b onclick="catGo('acc')">Аксессуары</b><b onclick="catGo('home')">Дом</b></div></div><div><h3>Информация</h3><div class="fl"><b onclick="go('delivery')">Доставка</b><b onclick="go('pay')">Оплата</b><b onclick="go('about')">О нас</b><b onclick="go('checkout')">Оформление</b></div></div><div><h3>Связь</h3><div class="fl"><a href="mailto:hello@kissroom.ua">hello@kissroom.ua</a><a href="tel:+380****0000">+380 (00) 000-00-00 (демо)</a><b onclick="go('contacts')">Контакты</b><a href="https://t.me/kissroom" target="_blank" rel="noopener noreferrer" aria-label="KISS ROOM в Telegram (демо)">@kissroom (demo)</a><a href="https://instagram.com/kissroom" target="_blank" rel="noopener noreferrer" aria-label="KISS ROOM в Instagram (демо)">@kissroom (demo)</a></div></div></div>
+    <div class="fgrid" id="fgrid"><div><div class="logo" style="font-size:1.3rem;justify-self:start">KISS&nbsp;ROOM<small>одежда · обувь · дом</small></div><p style="font-size:.86rem;color:var(--muted);margin-top:14px;max-width:34ch">Бутик одежды и дома — Демо-версия для просмотра</p></div><div><h3>Каталог</h3><div class="fl"><a href="../catalog/" onclick="catGo('all');return false">Все</a><a href="../catalog/" onclick="catGo('clothes');return false">Одежда</a><a href="../catalog/" onclick="catGo('shoes');return false">Обувь</a><a href="../catalog/" onclick="catGo('acc');return false">Аксессуары</a><a href="../catalog/" onclick="catGo('home');return false">Дом</a></div></div><div><h3>Информация</h3><div class="fl"><a href="../delivery/" onclick="go('delivery');return false">Доставка</a><a href="../pay/" onclick="go('pay');return false">Оплата</a><a href="../about/" onclick="go('about');return false">О нас</a><a href="./" onclick="go('checkout');return false">Оформление</a></div></div><div><h3>Связь</h3><div class="fl"><a href="mailto:hello@kissroom.ua">hello@kissroom.ua</a><a href="tel:+380****0000">+380 (00) 000-00-00 (демо)</a><a href="../contacts/" onclick="go('contacts');return false">Контакты</a><a href="https://t.me/kissroom" target="_blank" rel="noopener noreferrer" aria-label="KISS ROOM в Telegram (демо)">@kissroom (демо)</a><a href="https://instagram.com/kissroom" target="_blank" rel="noopener noreferrer" aria-label="KISS ROOM в Instagram (демо)">@kissroom (демо)</a></div></div></div>
     <div class="fbot"><span id="fbotR">© KISS ROOM 2026 · Демо-версия для просмотра</span></div>
   </div>
 </footer>
@@ -386,6 +421,7 @@ body::after{content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;o
   <div class="df"><div class="sum"><span id="dSumLbl">Итого</span><b id="dSum">0 ₴</b></div>
     <button class="btn" id="dGo" onclick="closeCart();go('checkout')">Оформить заказ</button></div>
 </aside>
+<div class="turnmodal" id="turnModal"></div>
 
 <script>
 /* ============================================================
@@ -409,9 +445,7 @@ const I18N = {
     hero_eyebrow:'Бутик одягу та дому', logo_sub:'одяг · взуття · дім', hero_h:'Речі, які говорять тихіше',
     hero_lede:'Взуття, одяг, аксесуари й аромати для дому. Теплий папір, глибокий колір — і нічого зайвого.',
     hero_cta1:'До каталогу', hero_cta2:'Доставка й оплата',
-    hero_cap_l:'Вибір сезону', hero_cap_r:'Колір і папір',
-    hero_alt:'Демонстраційне фото товару KISS ROOM',
-    strip1_n:'5', strip1:'позицій у каталозі',
+    strip1_n:'12', strip1:'позицій у каталозі',
     strip2_n:'48', strip2:'годин — відправлення по Україні',
     strip3_n:'3D', strip3:'огляд кожної картки',
     strip4_n:'3', strip4:'мови інтерфейсу',
@@ -420,20 +454,19 @@ const I18N = {
     f_search:'Пошук', f_sort_def:'За замовчуванням', f_sort_cheap:'Дешевші', f_sort_exp:'Дорожчі', f_sort_new:'Новинки',
     empty:'Нічого не знайдено. Спробуйте інший фільтр.',
     add:'До кошика', added:'Додано', hit:'Хіт', view:'Переглянути',
-    p_crumbs:'Каталог', p_tax:'ПДВ враховано. Нова Пошта або кур’єр по місту.',
+    p_crumbs:'Каталог', p_tax:'ПДВ враховано. Нова Пошта або кур’єр містом.',
     p_size:'Розмір', p_color:'Колір', p_qty:'Кількість',
     t_desc:'Опис', t_specs:'Характеристики', t_reviews:'Відгуки (демо)', t_3d:'3D-огляд',
     material:'Матеріал', care:'Догляд', sku:'Артикул', origin:'Походження', weight:'Вага',
     rev1_who:'Оксана К.', rev1:'Замовляла два рази — фото в каталозі повністю збігаються з тим, що прийшло. Це рідкість.',
     rev2_who:'Тарас В.', rev2:'Упаковане акуратно, приїхало за день. Якість без зауважень.',
     rev3_who:'Марія С.', rev3:'Монітор не бреше: колір і фактура саме такі, як на картці.',
-    v3_hint:'Тягніть мишею, крутіть колесом',
-    ship_note:'Відправка Новою Поштою 1–2 дні. Безкоштовно від 3000 грн.',
+    ship_note:'Відправка Новою Поштою 1–2 дні. Безкоштовно від 3000 ₴.',
     back:'Повернутися до каталогу',
     d_title:'Доставка та повернення', d_h:'Логістика без сюрпризів',
-    d_p1:'Ми відправляємо Новою Поштою по Україні впродовж 48 годин після підтвердження замовлення. Кур’єром по великих містах — наступного дня.',
+    d_p1:'Ми відправляємо Новою Поштою по Україні впродовж 48 годин після підтвердження замовлення. Кур’єром у великих містах — наступного дня.',
     d_tab_h:['Етап','Термін','Вартість'],
-    d_tab:[['Підтвердження замовлення','до 2 год','—'],['Комплектація','0–1 роб. день','—'],['Нова Пошта, відділення','1-2 дні','за тарифами перевізника'],['Кур’єр по місту','наступного дня','150 грн'],['Накладений платіж','—','комісія перевізника'],['Обмін/повернення','14 днів','за умови збереження товарного вигляду']],
+    d_tab:[['Підтвердження замовлення','до 2 год','—'],['Комплектація','0–1 роб. день','—'],['Нова Пошта, відділення','1–2 дні','за тарифами перевізника'],['Кур’єр містом','наступного дня','150 ₴'],['Накладений платіж','—','комісія перевізника'],['Обмін/повернення','14 днів','за умови збереження товарного вигляду']],
     d_p2:'Повернення протягом 14 днів, якщо річ не використовувалась і зберегла бирки. Напишіть на hello@kissroom.ua — домовимось про відправку.',
     d_p3:'Оплата: картка онлайн (LiqPay / Fondy у продакшн-збірці) або накладеним платежем. Платіж не здійснюється (демо).',
     c_title:'Контакти', c_h:'Ми на зв’язку',
@@ -443,12 +476,9 @@ const I18N = {
     c_addr_v:'вул. Теплої, 1 (демо)',
     about_eyebrow:'Про бренд', about_h:'Теплий простір. Глибокий колір. Речі.',
     about_p1:'KISS ROOM — це крамниця, де товар показаний так, як є: одне фото, один кут, один колір. Без золотих рам, без градієнтів, без двозначних натяків. Ми віримо, що якість тримається на двох речах — добірному матеріалі й чесній картинці.',
-    about_p2:'Каталог росте повільно й усвідомлено: ремінь, взуття, палантин, трикотаж, свічка. П’ять демо-позицій для перегляду вітрини; у продакшн-збірці їх замінять товари клієнта.',
+    about_p2:'Каталог росте повільно й усвідомлено: одяг, взуття, аксесуари та дім — дванадцять демо-позицій для перегляду вітрини; у продакшн-збірці їх замінять товари клієнта.',
     about_cta:'Дивитися каталог',
     quote:'«Дизайн — це не те, як виглядає. Це те, як працює.»', quote_by:'KISS ROOM · принцип',
-    v1_h:'Фото товару', v1_p:'Картка, зум і деталь — з одного файла. Без зайвих ракурсів.',
-    v2_h:'Тонкі лінії', v2_p:'Сітка, повітря й одна лінійка кольору: терракота на теплому папері. Нічого, що кричить.',
-    v3_h:'Швидкий шлях', v3_p:'Фільтр, картка, кошик, оформлення — чотири кроки й замовлення у роботі.',
     co_h:'Оформлення замовлення', co_eyebrow:'Checkout',
     co_s1:'Контакти', co_name:'Ім’я та прізвище', co_phone:'Телефон', co_mail:'Ел. пошта',
     co_s2:'Доставка', co_city:'Місто', co_wh:'Відділення Нової Пошти', co_note:'Коментар до замовлення',
@@ -460,7 +490,7 @@ const I18N = {
     ok_num:'Номер замовлення (демо)', ok_cta:'Повернутися до каталогу',
     remove:'прибрати', d_sum:'Разом', d_go:'Оформити замовлення', d_empty:'Кошик порожній. Перейдіть до каталогу.',
     d_browse:'До каталогу',
-    f_ship:'Доставка та повернення', f_info:'Інформація', f_conn:'Зв’язок', f_brand:'Реквізити (демо)',
+    f_ship:'Доставка та повернення', f_info:'Інформація', f_conn:'Зв’язок',
     fbot_r:'Демо-версія для перегляду',
     nav_pay:'Оплата', nav_about:'Про нас',
     pay_title:'Оплата', pay_h:'Оплата без сюрпризів',
@@ -476,7 +506,14 @@ const I18N = {
     sale_note:'Знижки показано для перегляду механіки (демо).',
     avail_in:'В наявності', avail_out:'Немає в наявності', avail_left:'Залишилось {n} шт.',
     one_size:'Універсальний', colors:{black:'Чорний', brown:'Коричневий', white:'Білий', grey:'Сірий'},
-    cats:{all:'Усі',clothes:'Одяг',acc:'Аксесуари',home:'Дім'},
+    a_skip:'До вмісту', badge_new:'Новий', demo_tag:'(демо)',
+    care_v:'Делікатне прання або суха чистка', origin_v:'Україна (демо)',
+    co_city_ph:'Ваше місто', free_v:'безкоштовно',
+    route_wh:'Склад · UA', route_np:'Нова Пошта', route_you:'Ви · 1–2 дні',
+    d_h2_ret:'Повернення', d_h2_pay:'Оплата',
+    turn_hint:'Тягніть, щоб покрутити; стрілки — кут, Enter або Space — автооберт',
+    turn_note:'Чотири ракурси з одного файлу', turn_aria:'3D-огляд товару: {n}', turn_angle:'Ракурс {n}',
+    cats:{all:'Усі',clothes:'Одяг',shoes:'Взуття',acc:'Аксесуари',home:'Дім'},
   },
   en: {
     nav_home:'Home', nav_catalog:'Catalog', nav_delivery:'Delivery', nav_contacts:'Contacts',
@@ -487,9 +524,7 @@ const I18N = {
     hero_eyebrow:'Clothing & home boutique', logo_sub:'clothing · shoes · home', hero_h:'Objects that speak softly',
     hero_lede:'Footwear, apparel, accessories and home scents. Warm paper, deep colour — nothing else.',
     hero_cta1:'Open catalog', hero_cta2:'Shipping & payment',
-    hero_cap_l:'Season pick', hero_cap_r:'Colour & paper',
-    hero_alt:'KISS ROOM demo product photo',
-    strip1_n:'5', strip1:'items in the catalog',
+    strip1_n:'12', strip1:'items in the catalog',
     strip2_n:'48', strip2:'hours dispatch across Ukraine',
     strip3_n:'3D', strip3:'view on every product page',
     strip4_n:'3', strip4:'interface languages',
@@ -499,19 +534,18 @@ const I18N = {
     empty:'Nothing found. Try another filter.',
     add:'Add to cart', added:'Added', hit:'Bestseller', view:'View',
     p_crumbs:'Catalog', p_tax:'VAT included. Nova Poshta or city courier.',
-    p_size:'Size', p_color:'Color', p_qty:'Quantity',
+    p_size:'Size', p_color:'Colour', p_qty:'Quantity',
     t_desc:'Description', t_specs:'Specs', t_reviews:'Reviews (demo)', t_3d:'3D view',
     material:'Material', care:'Care', sku:'SKU', origin:'Origin', weight:'Weight',
     rev1_who:'Oksana K.', rev1:'Ordered twice — the catalog photo matches exactly what arrived. That is rare.',
     rev2_who:'Taras V.', rev2:'Packed carefully, arrived next day. No quality complaints.',
     rev3_who:'Maria S.', rev3:'True to screen: colour and texture match the card.',
-    v3_hint:'Drag to rotate, scroll to zoom',
-    ship_note:'Nova Poshta dispatch in 1–2 days. Free over UAH 3000.',
+    ship_note:'Nova Poshta dispatch in 1–2 days. Free over 3000 ₴.',
     back:'Back to catalog',
     d_title:'Delivery & returns', d_h:'Logistics without surprises',
     d_p1:'We ship across Ukraine with Nova Poshta within 48 hours of order confirmation. Courier in major cities — next day.',
     d_tab_h:['Stage','Timing','Cost'],
-    d_tab:[['Order confirmation','up to 2 h','—'],['Packing','0–1 business day','—'],['Nova Poshta branch','1–2 days','carrier rates'],['City courier','next day','UAH 150'],['Cash on delivery','—','carrier fee'],['Exchange / return','14 days','with tags intact']],
+    d_tab:[['Order confirmation','up to 2 h','—'],['Packing','0–1 business day','—'],['Nova Poshta branch','1–2 days','carrier rates'],['City courier','next day','150 ₴'],['Cash on delivery','—','carrier fee'],['Exchange / return','14 days','with tags intact']],
     d_p2:'Returns within 14 days if the item is unused and tags are intact. Write to hello@kissroom.ua and we arrange the shipment.',
     d_p3:'Payment: card online (LiqPay / Fondy in the production build) or cash on delivery. No payment is charged in this preview.',
     c_title:'Contacts', c_h:'Get in touch',
@@ -521,12 +555,9 @@ const I18N = {
     c_addr_v:'Tepla st. 1 (demo)',
     about_eyebrow:'About', about_h:'Warm space. Deep colour. Objects.',
     about_p1:'KISS ROOM is a shop where goods are shown as they are: one photo, one angle, one colour. No gold frames, no gradients, no mixed messages. Quality rests on two things — a good material and an honest image.',
-    about_p2:'The catalog grows slowly and on purpose: a belt, shoes, a shawl, knitwear, a candle. Five demo positions for viewing the storefront; the production build will replace them with the client’s goods.',
+    about_p2:'The catalog grows slowly and on purpose: clothing, footwear, accessories and home scents — twelve demo positions for viewing the storefront; the production build will replace them with the client’s goods.',
     about_cta:'View catalog',
-    quote:'"Design is not how it looks. Design is how it works."', quote_by:'KISS ROOM · principle',
-    v1_h:'Product photos', v1_p:'Card, zoom and detail come from one file. No extra angles.',
-    v2_h:'Thin lines', v2_p:'A grid, air and a single colour rule: terracotta on warm paper. Nothing that shouts.',
-    v3_h:'Fast path', v3_p:'Filter, card, cart, checkout — four steps and the order is in progress.',
+    quote:'«Design is not how it looks. Design is how it works.»', quote_by:'KISS ROOM · principle',
     co_h:'Checkout', co_eyebrow:'Checkout',
     co_s1:'Contacts', co_name:'Full name', co_phone:'Phone', co_mail:'Email',
     co_s2:'Delivery', co_city:'City', co_wh:'Nova Poshta branch', co_note:'Order note',
@@ -538,7 +569,7 @@ const I18N = {
     ok_num:'Order number (demo)', ok_cta:'Back to catalog',
     remove:'remove', d_sum:'Total', d_go:'Checkout', d_empty:'Your cart is empty. Visit the catalog.',
     d_browse:'Open catalog',
-    f_ship:'Delivery & returns', f_info:'Information', f_conn:'Connect', f_brand:'Requisites (demo)',
+    f_ship:'Delivery & returns', f_info:'Information', f_conn:'Connect',
     fbot_r:'Demo preview',
     nav_pay:'Payment', nav_about:'About',
     pay_title:'Payment', pay_h:'Payment without surprises',
@@ -554,7 +585,14 @@ const I18N = {
     sale_note:'Discounts shown to preview the mechanics (demo).',
     avail_in:'In stock', avail_out:'Out of stock', avail_left:'Only {n} left',
     one_size:'One size', colors:{black:'Black', brown:'Brown', white:'White', grey:'Grey'},
-    cats:{all:'All',clothes:'Clothing',acc:'Accessories',home:'Home'},
+    a_skip:'Skip to content', badge_new:'New', demo_tag:'(demo)',
+    care_v:'Delicate wash or dry clean', origin_v:'Ukraine (demo)',
+    co_city_ph:'Your city', free_v:'free',
+    route_wh:'Warehouse · UA', route_np:'Nova Poshta', route_you:'You · 1-2 days',
+    d_h2_ret:'Returns', d_h2_pay:'Payment',
+    turn_hint:'Drag to rotate; arrow keys turn 15°, Enter or Space toggles auto-spin',
+    turn_note:'Four angles from a single photo', turn_aria:'3D product view: {n}', turn_angle:'Angle {n}',
+    cats:{all:'All',clothes:'Clothing',shoes:'Footwear',acc:'Accessories',home:'Home'},
   },
   ru: {
     nav_home:'Главная', nav_catalog:'Каталог', nav_delivery:'Доставка', nav_contacts:'Контакты',
@@ -566,9 +604,7 @@ const I18N = {
     hero_eyebrow:'Бутик одежды и дома', logo_sub:'одежда · обувь · дом', hero_h:'Вещи, которые говорят тише',
     hero_lede:'Обувь, одежда, аксессуары и ароматы для дома. Тёплая бумага, глубокий цвет — и ничего лишнего.',
     hero_cta1:'В каталог', hero_cta2:'Доставка и оплата',
-    hero_cap_l:'Выбор сезона', hero_cap_r:'Цвет и бумага',
-    hero_alt:'Демонстрационное фото товара KISS ROOM',
-    strip1_n:'5', strip1:'позиций в каталоге',
+    strip1_n:'12', strip1:'позиций в каталоге',
     strip2_n:'48', strip2:'часа — отправка по Украине',
     strip3_n:'3D', strip3:'осмотр каждой карточки',
     strip4_n:'3', strip4:'языка интерфейса',
@@ -584,13 +620,12 @@ const I18N = {
     rev1_who:'Оксана К.', rev1:'Заказывала дважды — фото в каталоге полностью совпадают с тем, что пришло. Это редкость.',
     rev2_who:'Тарас В.', rev2:'Упаковано аккуратно, пришло за день. Качество без замечаний.',
     rev3_who:'Мария С.', rev3:'Экран не врёт: цвет и фактура именно такие, как на карточке.',
-    v3_hint:'Тяните мышью, крутите колесом',
-    ship_note:'Отправка Новой Почтой 1–2 дня. Бесплатно от 3000 грн.',
+    ship_note:'Отправка Новой Почтой 1–2 дня. Бесплатно от 3000 ₴.',
     back:'Вернуться в каталог',
     d_title:'Доставка и возврат', d_h:'Логистика без сюрпризов',
     d_p1:'Мы отправляем Новой Почтой по Украине в течение 48 часов после подтверждения заказа. Курьером по крупным городам — на следующий день.',
     d_tab_h:['Этап','Срок','Стоимость'],
-    d_tab:[['Подтверждение заказа','до 2 ч','—'],['Комплектация','0–1 раб. день','—'],['Новая Почта, отделение','1–2 дня','по тарифам перевозчика'],['Курьер по городу','на следующий день','150 грн'],['Наложенный платёж','—','комиссия перевозчика'],['Обмен/возврат','14 дней','при сохранении товарного вида']],
+    d_tab:[['Подтверждение заказа','до 2 ч','—'],['Комплектация','0–1 раб. день','—'],['Новая Почта, отделение','1–2 дня','по тарифам перевозчика'],['Курьер по городу','на следующий день','150 ₴'],['Наложенный платёж','—','комиссия перевозчика'],['Обмен/возврат','14 дней','при сохранении товарного вида']],
     d_p2:'Возврат в течение 14 дней, если вещь не использовалась и сохранила бирки. Напишите на hello@kissroom.ua — договоримся об отправке.',
     d_p3:'Оплата: картой онлайн (LiqPay / Fondy в продакшн-сборке) или наложенным платежом. Платёж не производится (демо).',
     pay_title:'Оплата', pay_h:'Оплата без сюрпризов',
@@ -609,12 +644,9 @@ const I18N = {
     c_map:'Шоурум на карте',
     about_eyebrow:'О бренде', about_h:'Тёплое пространство. Глубокий цвет. Вещи.',
     about_p1:'KISS ROOM — магазин, где товар показан как есть: одно фото, один ракурс, один цвет. Без золотых рам, без градиентов, без двусмысленных намёков. Мы верим, что качество держится на двух вещах — хорошем материале и честной картинке.',
-    about_p2:'Каталог растёт медленно и осознанно: ремень, обувь, палантин, трикотаж, свеча. Пять демо-позиций для просмотра витрины; в продакшн-сборке их заменят товары клиента.',
+    about_p2:'Каталог растёт медленно и осознанно: одежда, обувь, аксессуары и дом — двенадцать демо-позиций для просмотра витрины; в продакшн-сборке их заменят товары клиента.',
     about_cta:'Смотреть каталог',
     quote:'«Дизайн — это не то, как выглядит. Это то, как работает.»', quote_by:'KISS ROOM · принцип',
-    v1_h:'Фото товара', v1_p:'Карточка, зум и деталь — из одного файла. Без лишних ракурсов.',
-    v2_h:'Тонкие линии', v2_p:'Сетка, воздух и одна линейка цвета: терракота на тёплой бумаге. Ничего, что кричит.',
-    v3_h:'Быстрый путь', v3_p:'Фильтр, карточка, корзина, оформление — четыре шага, и заказ в работе.',
     co_h:'Оформление заказа', co_eyebrow:'Checkout',
     co_s1:'Контакты', co_name:'Имя и фамилия', co_phone:'Телефон', co_mail:'Эл. почта',
     co_s2:'Доставка', co_city:'Город', co_wh:'Отделение Новой Почты', co_note:'Комментарий к заказу',
@@ -626,13 +658,20 @@ const I18N = {
     ok_num:'Номер заказа (демо)', ok_cta:'Вернуться в каталог',
     remove:'убрать', d_sum:'Итого', d_go:'Оформить заказ', d_empty:'Корзина пуста. Перейдите в каталог.',
     d_browse:'В каталог',
-    f_ship:'Доставка и возврат', f_info:'Информация', f_conn:'Связь', f_brand:'Реквизиты (демо)',
+    f_ship:'Доставка и возврат', f_info:'Информация', f_conn:'Связь',
     fbot_r:'Демо-версия для просмотра',
     sale_eyebrow:'SALE', sale_h:'Скидки сезона', sale_cta:'Все скидки',
     sale_note:'Скидки показаны для просмотра механики (демо).',
     avail_in:'В наличии', avail_out:'Нет в наличии', avail_left:'Осталось {n} шт.',
     one_size:'Универсальный', colors:{black:'Чёрный', brown:'Коричневый', white:'Белый', grey:'Серый'},
-    cats:{all:'Все',clothes:'Одежда',acc:'Аксессуары',home:'Дом'},
+    a_skip:'К содержанию', badge_new:'Новый', demo_tag:'(демо)',
+    care_v:'Деликатная стирка или сухая чистка', origin_v:'Украина (демо)',
+    co_city_ph:'Ваш город', free_v:'бесплатно',
+    route_wh:'Склад · UA', route_np:'Новая Почта', route_you:'Вы · 1–2 дня',
+    d_h2_ret:'Возврат', d_h2_pay:'Оплата',
+    turn_hint:'Тяните, чтобы крутить; стрелки — угол, Enter или Space — автоповорот',
+    turn_note:'Четыре ракурса с одного файла', turn_aria:'3D-осмотр товара: {n}', turn_angle:'Ракурс {n}',
+    cats:{all:'Все',clothes:'Одежда',shoes:'Обувь',acc:'Аксессуары',home:'Дом'},
   }
 };
 function t(k){ return (I18N[lang] && I18N[lang][k] !== undefined) ? I18N[lang][k] : (I18N.uk[k] || k); }
@@ -647,7 +686,7 @@ const PRODUCTS = [
     long:{ uk:'Повсякденний шкіряний ремінь: м’яка вичинка, плетена декоративна вставка, латунна застібка, що патинується з часом. Довжина регулюється п’ятьма позиціями. Фото демонстраційне; у продакшн-збірці буде фото товару клієнта.',
            en:'An everyday leather belt: soft full grain, a woven decorative inlay and a brass buckle that patinas over time. Five adjustment positions. Demo photo; the production build will show the client’s product.',
            ru:'Повседневный кожаный ремень: мягкая выделка, плетёная декоративная вставка и латунная пряжка, которая со временем покрывается патиной. Длина регулируется в пяти положениях. Фото демонстрационное; в продакшн-сборке будет фото товара клиента.' } },
-  { id:'shoes',  cat:'acc',  photo:'../../assets/products/shoes.jpg',
+  { id:'shoes',  cat:'shoes',  photo:'../../assets/products/shoes.jpg',
     name:{ uk:'Кеди «Тихий крок»', en:'Sneakers «Quiet Step»', ru:'Кеды «Тихий шаг»' },
     desc:{ uk:'Низький хід, натуральна шкіра, вулканізована підошва.', en:'Low top, natural leather, vulcanised sole.', ru:'Низкий ход, натуральная кожа, вулканизированная подошва.' },
     price:3290, sizes:['39','40','41','42','43','44'], stock:{'39':3,'40':5,'41':0,'42':4,'43':2,'44':0}, colors:['white','grey'], d3:true, badge:'new',
@@ -679,12 +718,69 @@ const PRODUCTS = [
     long:{ uk:'Соєва свічка з дерев’яним ґнотом і ароматом кедра: рівне полум’я, близько 40 годин горіння, скло, придатне для повторного використання. Фото демонстраційне.',
            en:'A soy candle with a wood wick and cedar scent: steady flame, roughly 40 hours of burn, reusable glass. Demo photo.',
            ru:'Соевая свеча с деревянным фитилём и ароматом кедра: ровное пламя, около 40 часов горения, стекло, пригодное для повторного использования. Фото демонстрационное.' } },
+  { id:'boots',  cat:'shoes', photo:'../../assets/products/boots.jpg',
+    name:{ uk:'Черевички «Кавова хода»', en:'Ankle Boots «Coffee Stride»', ru:'Ботильоны «Кофейный шаг»' },
+    desc:{ uk:'Гладка шкіра, замшевий відворот, каблук-кубик.', en:'Smooth leather, suede cuff, block heel.', ru:'Гладкая кожа, замшевый отворот, каблук-кубик.' },
+    price:3690, sizes:['36','37','38','39','40','41'], stock:{'36':2,'37':4,'38':5,'39':3,'40':1,'41':0}, colors:['brown','black'], d3:true, badge:'hit',
+    mat:{ uk:'Шкіра, замша', en:'Leather, suede', ru:'Кожа, замша' }, weight:{ uk:'520 г / пара', en:'520 g / pair', ru:'520 г / пара' },
+    long:{ uk:'Осінні черевички з гладкої шкіри й замшевим відворотом: стійкий каблук-кубик, блискавка ззаду, тепла підкладка. Пара на кожен день — від офісу до вечірньої прогулянки. Фото демонстраційне.',
+           en:'Autumn ankle boots in smooth leather with a suede cuff: a steady block heel, a back zip and a warm lining. An everyday pair, from the office to an evening walk. Demo photo.',
+           ru:'Осенние ботильоны из гладкой кожи с замшевым отворотом: устойчивый каблук-кубик, молния сзади и тёплая подкладка. Пара на каждый день — от офиса до вечерней прогулки. Фото демонстрационное.' } },
+  { id:'loafers',cat:'shoes', photo:'../../assets/products/loafers.jpg',
+    name:{ uk:'Лофери «Медова хода»', en:'Loafers «Honey Walk»', ru:'Лоферы «Медовый шаг»' },
+    desc:{ uk:'М’яка шкіра, шов-мокасин, невеликий клин.', en:'Soft leather, moccasin stitch, low wedge.', ru:'Мягкая кожа, шов-мокасин, небольшой клин.' },
+    price:2890, old:3190, sizes:['37','38','39','40','41'], stock:{'37':3,'38':0,'39':4,'40':2,'41':1}, colors:['brown'], d3:true, badge:'sale',
+    mat:{ uk:'Шкіра, поліуретан', en:'Leather, PU sole', ru:'Кожа, полиуретан' }, weight:{ uk:'480 г / пара', en:'480 g / pair', ru:'480 г / пара' },
+    long:{ uk:'Лофери без пряжок і зайвого блиску: шов-мокасин, м’яка шкіра коньячного відтінку, легкий клин. Пасують і до брюк, і до джинсів. Фото демонстраційне.',
+           en:'Clean loafers without buckles or shine: a moccasin stitch, soft cognac leather and a light wedge. They work with trousers and with jeans alike. Demo photo.',
+           ru:'Лоферы без пряжек и лишнего блеска: шов-мокасин, мягкая кожа коньячного оттенка, лёгкий клин. Подходят и к брюкам, и к джинсам. Фото демонстрационное.' } },
+  { id:'sweater',cat:'clothes', photo:'../../assets/products/sweater.jpg',
+    name:{ uk:'Светр «Молочна в’язка»', en:'Sweater «Milk Knit»', ru:'Свитер «Молочная вязка»' },
+    desc:{ uk:'Дрібна візерунчаста в’язка, шнурок-зав’язка.', en:'Fine patterned knit, drawstring.', ru:'Мелкий узор вязки, шнурок-завязка.' },
+    price:2390, sizes:['S/M','L/XL'], stock:{'S/M':3,'L/XL':2}, colors:['white','brown'], d3:true, badge:'new',
+    mat:{ uk:'Вовна, акрил', en:'Wool, acrylic', ru:'Шерсть, акрил' }, weight:{ uk:'560 г', en:'560 g', ru:'560 г' },
+    long:{ uk:'Светр дрібної в’язки молочного відтінку: не колеться, тримає форму після прання, пасує і до спідниці, і до черевичків. Фото демонстраційне.',
+           en:'A milk-shade fine-knit sweater: no itch, holds its shape after washing, easy with a skirt or with boots. Demo photo.',
+           ru:'Свитер мелкой вязки молочного оттенка: не колется, держит форму после стирки, подходит и к юбке, и к ботильонам. Фото демонстрационное.' } },
+  { id:'scarf',  cat:'acc',  photo:'../../assets/products/scarf.jpg',
+    name:{ uk:'Шарф «Подвійне тепло»', en:'Scarf «Double Warmth»', ru:'Шарф «Двойное тепло»' },
+    desc:{ uk:'Пухнаста фактура, кремовий і графітовий тони.', en:'Fluffy texture, cream and graphite tones.', ru:'Пушистая фактура, кремовый и графитовый тона.' },
+    price:990, sizes:[], colors:['white','black'], d3:true,
+    mat:{ uk:'Поліакрил, віскоза', en:'Polyacrylic, viscose', ru:'Полиакрил, вискоза' }, weight:{ uk:'240 г', en:'240 g', ru:'240 г' },
+    long:{ uk:'Пухнастий шарф спокійних тонів: гріє без ваги, не линяє й гарно лежить і на пальті, і на светрі. Фото демонстраційне.',
+           en:'A fluffy scarf in quiet tones: warm without weight, colour-fast, and it sits well on a coat or a sweater. Demo photo.',
+           ru:'Пушистый шарф спокойных тонов: греет без веса, не линяет и хорошо лежит и на пальто, и на свитере. Фото демонстрационное.' } },
+  { id:'gloves', cat:'acc',  photo:'../../assets/products/gloves.jpg',
+    name:{ uk:'Рукавички «Перший холод»', en:'Gloves «First Frost»', ru:'Перчатки «Первый холод»' },
+    desc:{ uk:'Тонка шкіра, тепла підкладка, посадка по руці.', en:'Fine leather, warm lining, close fit.', ru:'Тонкая кожа, тёплая подкладка, посадка по руке.' },
+    price:1290, sizes:['S','M','L'], stock:{'S':2,'M':4,'L':0}, colors:['brown','black'], d3:true,
+    mat:{ uk:'Шкіра ягняти', en:'Lamb leather', ru:'Кожа ягнёнка' }, weight:{ uk:'120 г', en:'120 g', ru:'120 г' },
+    long:{ uk:'Класичні шкіряні рукавички: тонка шкіра, тепла підкладка, сірниковий шов. Тримають тепло й не заважають руху руки. Фото демонстраційне.',
+           en:'Classic leather gloves: thin skin, a warm lining and match-stitch seams. They hold warmth without fighting the hand. Demo photo.',
+           ru:'Классические кожаные перчатки: тонкая кожа, тёплая подкладка, сиговый шов. Держат тепло и не мешают движению руки. Фото демонстрационное.' } },
+  { id:'diffuser',cat:'home', photo:'../../assets/products/diffuser.jpg',
+    name:{ uk:'Дифузор «Тиха оселя»', en:'Diffuser «Quiet Home»', ru:'Диффузор «Тихий дом»' },
+    desc:{ uk:'Ротангові палички, скло, деревно-мускусний аромат.', en:'Rattan reeds, glass, a woody-musk scent.', ru:'Палочки ротанга, стекло, древесно-мускусный аромат.' },
+    price:850, sizes:[], colors:['white','brown'], d3:true,
+    mat:{ uk:'Скло, ротанг', en:'Glass, rattan', ru:'Стекло, ротанг' }, weight:{ uk:'300 мл', en:'300 ml', ru:'300 мл' },
+    long:{ uk:'Аромадифузор для дому: скляний флакон і ротангові палички, аромат звучить спокійно до трьох місяців. Фото демонстраційне.',
+           en:'A home reed diffuser: a glass bottle and rattan reeds, the scent staying soft for up to three months. Demo photo.',
+           ru:'Аромадиффузор для дома: стеклянный флакон и палочки ротанга, аромат звучит мягко до трёх месяцев. Фото демонстрационное.' } },
+  { id:'plaid',  cat:'home', photo:'../../assets/products/plaid.jpg',
+    name:{ uk:'Плед «Сіра затишність»', en:'Throw «Grey Comfort»', ru:'Плед «Серый уют»' },
+    desc:{ uk:'Щільна вовна дрібної сірої клітинки.', en:'Dense wool in a small grey check.', ru:'Плотная шерсть мелкой серой клетки.' },
+    price:1590, sizes:['130×180'], stock:{'130×180':5}, colors:['grey','brown'], d3:true, badge:'hit',
+    mat:{ uk:'Вовна, бавовна', en:'Wool, cotton', ru:'Шерсть, хлопок' }, weight:{ uk:'1,2 кг', en:'1.2 kg', ru:'1,2 кг' },
+    long:{ uk:'Вовняний плед дрібної сірої клітинки: щільний, не колеться, для дивана й тераси. Фото демонстраційне.',
+           en:'A wool throw in a small grey check: dense, non-itchy, for the sofa and the terrace alike. Demo photo.',
+           ru:'Шерстяной плед мелкой серой клетки: плотный, не колется, для дивана и террасы. Фото демонстрационное.' } },
 ];
 
 const COLORS_HEX = { black:'#221E19', brown:'#5A4632', white:'#FAF7F2', grey:'#9A9184' };
 const LINE_ICONS = {
  all:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h10"/></svg>',
  clothes:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><path d="M8 4l4 2 4-2 4 4-3 3v9H7v-9L4 8z"/></svg>',
+ shoes:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><path d="M3 17c1-5 2-7 4-7s3 3 5 4 5 1 7 2 2 1 2 2v1H3z"/></svg>',
  acc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><rect x="3" y="9" width="18" height="6" rx="1"/><rect x="9" y="8" width="6" height="8" rx="1"/></svg>',
  home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><path d="M9 10h6v10H9z"/><path d="M12 3c2 3-1 4 0 6"/></svg>',
  camera:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="12" cy="13" r="4"/><path d="M8 7l2-3h4l2 3"/></svg>',
@@ -710,6 +806,7 @@ function renderChrome(){
   $('#drawer').setAttribute('aria-label', t('cart'));
   $('#cartClose').setAttribute('aria-label', t('a_close'));
   document.title = t('doc_title');
+  $('#aSkip').textContent = t('a_skip');
   $('#l-uk').className = lang==='uk' ? 'on' : '';
   $('#l-en').className = lang==='en' ? 'on' : '';
   $('#l-ru').className = lang==='ru' ? 'on' : '';
@@ -731,6 +828,7 @@ function renderChrome(){
     '<div><h3>'+t('nav_catalog')+'</h3><div class="fl">'+
       '<b onclick="catGo(\'all\')">'+t('f_all')+'</b>'+
       '<b onclick="catGo(\'clothes\')">'+t('f_clothes')+'</b>'+
+      '<b onclick="catGo(\'shoes\')">'+t('cats').shoes+'</b>'+
       '<b onclick="catGo(\'acc\')">'+t('f_acc')+'</b>'+
       '<b onclick="catGo(\'home\')">'+t('f_home')+'</b></div></div>'+
     '<div><h3>'+t('f_info')+'</h3><div class="fl">'+
@@ -742,8 +840,8 @@ function renderChrome(){
       '<a href="mailto:hello@kissroom.ua">hello@kissroom.ua</a>'+
       '<a href="tel:+380****0000">'+t('c_phone_v')+'</a>'+
       '<b onclick="go(\'contacts\')">'+t('nav_contacts')+'</b>'+
-      '<a href="https://t.me/kissroom" target="_blank" rel="noopener noreferrer" aria-label="'+t('a_tg')+'">@kissroom (demo)</a>'+
-      '<a href="https://instagram.com/kissroom" target="_blank" rel="noopener noreferrer" aria-label="'+t('a_ig')+'">@kissroom (demo)</a></div></div>';
+      '<a href="https://t.me/kissroom" target="_blank" rel="noopener noreferrer" aria-label="'+t('a_tg')+'">@kissroom '+t('demo_tag')+'</a>'+
+      '<a href="https://instagram.com/kissroom" target="_blank" rel="noopener noreferrer" aria-label="'+t('a_ig')+'">@kissroom '+t('demo_tag')+'</a></div></div>';
   updateCartBadge();
 }
 function catGo(c){
@@ -766,14 +864,15 @@ function filtered(){
 function cardHTML(p){
   const badge = p.badge==='hit' ? '<span class="pb pb-hit">'+t('hit')+'</span>'
               : p.badge==='sale' ? '<span class="pb pb-sale">'+t('sale_eyebrow')+'</span>'
-              : p.badge==='new' ? '<span class="pb pb-new">New</span>' : '';
+              : p.badge==='new' ? '<span class="pb pb-new">'+t('badge_new')+'</span>' : '';
   const old = p.old ? '<span class="old">'+money(p.old)+'</span>' : '';
-  return '<article class="pcard reveal">'+
+  return '<article class="pcard">'+
     '<div class="ptext"><h2 onclick="go(\'product\',\''+p.id+'\')">'+esc(pname(p))+'</h2>'+
     '<div class="pprice">'+old+'<span class="pr'+(p.old?' s':'')+'">'+money(p.price)+'</span></div></div>'+
     '<div class="pimg" onclick="go(\'product\',\''+p.id+'\')">'+badge+
       '<img src="'+p.photo+'" alt="'+esc(pname(p))+'" loading="lazy" width="800" height="1067">'+
-      '<button class="qadd" onclick="event.stopPropagation();quickAdd(\''+p.id+'\')">'+t('add')+'</button>'+
+      '<button class="q3d" onclick="event.stopPropagation();openTurn(\''+p.id+'\')" aria-label="'+t('t_3d')+': '+esc(pname(p))+'">3D</button>'+
+      '<button class="qadd" onclick="event.stopPropagation();quickAdd(\''+p.id+'\',this)">'+t('add')+'</button>'+
     '</div></article>';
 }
 function viewCatalog(){
@@ -782,7 +881,7 @@ function viewCatalog(){
     '<div class="shead"><div><span class="eyebrow">'+t('cat_eyebrow')+'</span><h1>'+t('cat_h')+'</h1></div>'+
     '<p class="side">'+t('cat_side')+'</p></div>'+
     '<div class="filters"><div class="chips">'+
-      ['all','clothes','acc','home'].map(c=>'<button class="chip'+(filterCat===c?' on':'')+'" onclick="setFilter(\''+c+'\')"><span class="ci">'+LINE_ICONS[c]+'</span>'+t('cats')[c]+'</button>').join('')+
+      ['all','clothes','shoes','acc','home'].map(c=>'<button class="chip'+(filterCat===c?' on':'')+'" onclick="setFilter(\''+c+'\')"><span class="ci">'+LINE_ICONS[c]+'</span>'+t('cats')[c]+'</button>').join('')+
     '</div><div class="fright">'+
       '<input type="search" placeholder="'+t('f_search')+'..." value="'+esc(qStr)+'" oninput="setQ(this.value)" aria-label="'+t('f_search')+'">'+
       '<select onchange="setSort(this.value)" aria-label="'+t('a_sort')+'">'+
@@ -794,17 +893,19 @@ function viewCatalog(){
 function setFilter(c){ filterCat = c; render(); }
 function setSort(s){ sortMode = s; render(); }
 function setQ(v){ qStr = v; render(); const i=$('.fright input'); if(i){i.focus(); i.setSelectionRange(i.value.length,i.value.length);} }
-function quickAdd(id){
+function quickAdd(id, btn){
   const p = PRODUCTS.find(x=>x.id===id);
   const size = p.sizes.find(s=>!p.stock||(p.stock[s]||0)>0) || p.sizes[0] || null;
   addToCart(p, size, p.colors[0]||null);
+  if(btn && !btn.dataset.busy){ btn.dataset.busy='1'; const was=btn.textContent; btn.textContent=t('added');
+    setTimeout(function(){ btn.textContent=was; delete btn.dataset.busy; }, 1100); }
 }
 /* ---------- product ---------- */
 function viewProduct(id){
   const p = PRODUCTS.find(x=>x.id===id);
   if(!p) return viewCatalog();
   const sizes = p.sizes.length ? '<div class="opt"><div class="lab">'+t('p_size')+'</div><div class="vals">'+
-    p.sizes.map((s,i)=>{const out=p.stock&&(p.stock[s]||0)===0;const first=p.sizes.findIndex(x=>!p.stock||(p.stock[x]||0)>0);return '<button class="'+(i===first?'on':'')+(out?' out':'')+'"'+(out?' disabled aria-disabled="true" title="'+t('avail_out')+'"':'')+' onclick="pick(this)">'+s+'</button>';}).join('')+'</div></div>' : '';
+    p.sizes.map((s,i)=>{const out=p.stock&&(p.stock[s]||0)===0;const first=p.sizes.findIndex(x=>!p.stock||(p.stock[x]||0)>0);return '<button class="'+(i===first?'on':'')+(out?' out':'')+'"'+(out?' disabled aria-disabled="true" title="'+t('avail_out')+'"':'')+' onclick="pick(this)">'+s+'</button>';}).join('')+'</div></div>' : '<div class="opt"><div class="lab">'+t('p_size')+'</div><div class="vals"><span class="osz">'+t('one_size')+'</span></div></div>';
   const colors = p.colors.length ? '<div class="opt"><div class="lab">'+t('p_color')+'</div><div class="vals">'+
     p.colors.map((c,i)=>'<button class="sw'+(i===0?' on':'')+'" data-color="'+c+'" style="background:'+COLORS_HEX[c]+'" title="'+(t('colors')[c]||c)+'" aria-label="'+(t('colors')[c]||c)+'" onclick="pick(this)"></button>').join('')+'</div></div>' : '';
   const priceH = (p.old ? '<span class="old">'+money(p.old)+'</span>' : '')+
@@ -867,7 +968,7 @@ function renderPane(){
   const p = PRODUCTS.find(x=>x.id===curParam);
   if(!p) return;
   const wrap = $('#paneWrap'); if(!wrap) return;
-  disposeThree();
+  disposeTurn();
   if(tab==='desc'){
     wrap.innerHTML = '<div class="pane"><p style="max-width:70ch">'+esc(p.long[lang]||p.long.uk)+'</p>'+
       '<div class="quote">'+t('quote')+'<span>'+t('quote_by')+'</span></div></div>';
@@ -876,14 +977,14 @@ function renderPane(){
       '<li><span>'+t('sku')+'</span><b>KR-'+p.id.toUpperCase()+'</b></li>'+
       '<li><span>'+t('material')+'</span><b>'+esc(p.mat[lang]||p.mat.uk)+'</b></li>'+
       '<li><span>'+t('weight')+'</span><b>'+esc(p.weight[lang]||p.weight.uk)+'</b></li>'+
-      '<li><span>'+t('care')+'</span><b>'+(lang==='uk'?'Делікатне прання / суха чистка':'Delicate wash / dry clean')+'</b></li>'+
-      '<li><span>'+t('origin')+'</span><b>'+(lang==='uk'?'Україна (демо)':'Ukraine (demo)')+'</b></li></ul></div>';
+      '<li><span>'+t('care')+'</span><b>'+t('care_v')+'</b></li>'+
+      '<li><span>'+t('origin')+'</span><b>'+t('origin_v')+'</b></li></ul></div>';
   } else if(tab==='reviews'){
     wrap.innerHTML = '<div class="pane">'+['rev1','rev2','rev3'].map(r=>
       '<div class="rev"><div class="who">'+t(r+'_who')+'</div><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>'+t(r)+'</p></div>').join('')+'</div>';
   } else {
-    wrap.innerHTML = '<div class="pane" style="max-width:none"><div class="view3d" id="threeBox"><div class="v3-note">'+t('v3_hint')+'</div></div></div>';
-    loadThree().then(function(){ initThree(p); }).catch(function(){ threeFallback(); });
+    wrap.innerHTML = '<div class="pane" style="max-width:none">'+turnHTML(p)+'</div>';
+    initTurn(wrap.querySelector('.turnwrap'));
   }
 }
 function buy(id){
@@ -897,73 +998,97 @@ function buy(id){
   openCart();
 }
 
-/* ---------- three.js 3D (lazy CDN, warm colour) ---------- */
-let three = null;
-let threePromise = null;
-function loadThree(){
-  if(!threePromise){
-    threePromise = new Promise(function(resolve,reject){
-      var s1 = document.createElement('script');
-      s1.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
-      s1.onload = function(){
-        var s2 = document.createElement('script');
-        s2.src = 'https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js';
-        s2.onload = function(){ window.__threeOk = true; resolve(); };
-        s2.onerror = function(){ threePromise = null; reject(new Error('OrbitControls load failed')); };
-        document.head.appendChild(s2);
-      };
-      s1.onerror = function(){ threePromise = null; reject(new Error('three.js load failed')); };
-      document.head.appendChild(s1);
-    });
-  }
-  return threePromise;
+/* ---------- R9: CSS-3D turntable (4 angles from one photo) ---------- */
+let turnCtl = null, turnLastFocus = null;
+function turnHTML(p){
+  const crops=['50% 42%','26% 58%','74% 40%','50% 72%'], zooms=[1.02,1.12,1.1,1.22];
+  const faces=crops.map((cp,i)=>'<div class="tface"><div class="ph">'+
+    '<img src="'+p.photo+'" alt="'+esc(pname(p))+' \u2014 '+t('turn_angle').replace('{n}',i+1)+'" width="800" height="800" loading="lazy" style="object-position:'+cp+';transform:scale('+zooms[i]+')">'+
+    '</div><div class="tl">'+t('turn_angle').replace('{n}',i+1)+' / 4</div></div>').join('');
+  return '<div class="turnwrap" tabindex="0" role="application" aria-label="'+t('turn_aria').replace('{n}',pname(p))+'" onpointerdown="turnCtl&&turnCtl.pause()">'+
+    '<div class="turnstage">'+faces+'</div><div class="v3-note">'+t('turn_hint')+'</div></div>';
 }
-function threeFallback(){
-  const box = document.getElementById('threeBox'); if(!box) return;
-  box.querySelectorAll('canvas').forEach(c=>c.remove());
-  if(box.querySelector('.v3-fail')) return;
-  box.insertAdjacentHTML('beforeend','<p class="v3-fail" style="padding:16px;color:var(--muted);font-size:.85rem">'+(lang==='uk'?'3D-огляд зараз недоступний: не вдалося завантажити 3D-модуль. Світлини та характеристики товару доступні нижче.':'3D view is unavailable right now: the 3D module failed to load. Photos and specs of the item remain available below.')+'</p>');
-}
-function initThree(p){
-  if(!window.THREE){ threeFallback(); return; }
-  const box = document.getElementById('threeBox');
+function initTurn(box){
   if(!box) return;
-  try{
-    const w = box.clientWidth, h = box.clientHeight;
-    const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0xFAFAFA);
-    const cam = new THREE.PerspectiveCamera(38, w/h, .1, 100);
-    cam.position.set(0, 1.6, 5.2);
-    const rend = new THREE.WebGLRenderer({antialias:true, preserveDrawingBuffer:true});
-    rend.setSize(w,h); rend.setPixelRatio(Math.min(devicePixelRatio,2));
-    rend.shadowMap.enabled = true;
-    box.appendChild(rend.domElement);
-    const key = new THREE.DirectionalLight(0xFFFFFF, .9); key.position.set(4,7,5); key.castShadow=true;
-    scene.add(key); scene.add(new THREE.AmbientLight(0xFFFFFF,.55));
-    const floor = new THREE.Mesh(new THREE.CircleGeometry(3.4,48), new THREE.MeshStandardMaterial({color:0xE5E5E5, roughness:.95}));
-    floor.rotation.x = -Math.PI/2; floor.receiveShadow = true; scene.add(floor);
-    const form = new THREE.Group();
-    const bodyMat = new THREE.MeshStandardMaterial({color:0x111111, roughness:.45, metalness:.05});
-    let body;
-    if(p.id==='shoes'){ body = new THREE.Mesh(new THREE.SphereGeometry(.62,28,20), bodyMat); body.scale.set(1.75,.8,1); body.position.y=.55; }
-    else if(p.id==='belt'){ body = new THREE.Mesh(new THREE.TorusGeometry(1.0,.14,20,80), bodyMat); body.position.y=1.1; body.rotation.x=Math.PI/9; }
-    else if(p.id==='knit'){ body = new THREE.Mesh(new THREE.ConeGeometry(1.0,2.4,28,1,true), new THREE.MeshStandardMaterial({color:0x111111, roughness:.6, side:THREE.DoubleSide})); body.position.y=1.35; }
-    else if(p.id==='candle'){ body = new THREE.Mesh(new THREE.CylinderGeometry(.55,.55,1.4,36), new THREE.MeshStandardMaterial({color:0x222222, roughness:.5})); body.position.y=.8;
-      const flame = new THREE.Mesh(new THREE.SphereGeometry(.1,12,12), new THREE.MeshBasicMaterial({color:0x888888})); flame.scale.y=1.8; flame.position.set(0,1.6,0); form.add(flame); }
-    else { body = new THREE.Mesh(new THREE.BoxGeometry(1.5,1.1,.6), bodyMat); body.position.y=.7; }
-    body.castShadow = true; form.add(body); scene.add(form);
-    const ctl = new THREE.OrbitControls(cam, rend.domElement);
-    ctl.enableDamping = true; ctl.target.set(0,1,0);
-    let raf, auto = true;
-    rend.domElement.addEventListener('pointerdown', ()=>auto=false);
-    function loop(){ raf = requestAnimationFrame(loop); if(auto) form.rotation.y += .005; ctl.update(); rend.render(scene,cam); }
-    loop();
-    three = { stop(){ cancelAnimationFrame(raf); rend.dispose(); box.querySelectorAll('canvas').forEach(c=>c.remove()); } };
-  } catch(e){
-    threeFallback();
-  }
+  disposeTurn();
+  const stage=box.querySelector('.turnstage'), faces=[].slice.call(box.querySelectorAll('.tface'));
+  function radius(){ return Math.round(Math.min(box.clientWidth,box.clientHeight)*0.42); }
+  let r=0, ang=28, timer=null, drag=false, lastX=0;
+  function apply(){ stage.style.transform='translateZ(-'+r+'px) rotateY('+(-ang)+'deg)'; }
+  function place(){ r=radius(); faces.forEach((f,i)=>{ f.style.transform='rotateY('+(i*90)+'deg) translateZ('+r+'px)'; }); apply(); }
+  place();
+  function stop(){ if(timer){ clearInterval(timer); timer=null; } }
+  function play(){ stop(); if(matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    timer=setInterval(function(){ if(!drag){ ang=(ang+0.6)%360; apply(); } },33); }
+  box.addEventListener('pointerdown', function(e){ drag=true; lastX=e.clientX; try{box.setPointerCapture(e.pointerId);}catch(_){} stop(); });
+  box.addEventListener('pointermove', function(e){ if(!drag) return; ang=(ang+(e.clientX-lastX)*0.6)%360; lastX=e.clientX; apply(); });
+  box.addEventListener('pointerup', function(){ drag=false; });
+  box.addEventListener('pointercancel', function(){ drag=false; });
+  box.addEventListener('keydown', function(e){
+    if(e.key==='ArrowRight'||e.key==='ArrowUp'){ e.preventDefault(); stop(); ang=(ang+15)%360; apply(); }
+    else if(e.key==='ArrowLeft'||e.key==='ArrowDown'){ e.preventDefault(); stop(); ang=(ang-15+360)%360; apply(); }
+    else if(e.key==='Enter'||e.key===' '){ e.preventDefault(); timer?stop():play(); }
+  });
+  turnCtl={ el:box, pause:stop, play:play };
+  play();
 }
-function disposeThree(){ if(three){ three.stop(); three = null; } }
+function disposeTurn(){ if(turnCtl){ turnCtl.pause(); turnCtl=null; } }
+function openTurn(id){
+  const p = PRODUCTS.find(x=>x.id===id); if(!p) return;
+  disposeTurn();
+  turnLastFocus = document.activeElement;
+  const m = $('#turnModal');
+  m.innerHTML = '<div class="tscreen" onclick="closeTurn()"></div>'+
+    '<div class="tcard" role="dialog" aria-modal="true" aria-label="'+t('turn_aria').replace('{n}',pname(p))+'">'+
+      '<div class="th"><h2>'+esc(pname(p))+'</h2><button class="x" id="turnX" onclick="closeTurn()" aria-label="'+t('a_close')+'">&times;</button></div>'+
+      turnHTML(p)+
+      '<div class="tnote"><span>'+t('turn_note')+' \u00B7 '+t('fbot_r')+'</span>'+
+      '<button class="ln" onclick="closeTurn();go(\'product\',\''+p.id+'\')">'+t('view')+' &#8594;</button></div>'+
+    '</div>';
+  m.classList.add('on');
+  initTurn(m.querySelector('.turnwrap'));
+  const x = $('#turnX'); if(x) x.focus();
+}
+function closeTurn(){
+  const m = $('#turnModal'); if(!m || !m.classList.contains('on')) return;
+  disposeTurn(); m.classList.remove('on'); m.innerHTML='';
+  if(turnLastFocus && turnLastFocus.focus) turnLastFocus.focus();
+}
+document.addEventListener('keydown', function(e){
+  const m = $('#turnModal'); if(!m || !m.classList.contains('on')) return;
+  if(e.key==='Escape'){ closeTurn(); return; }
+  if(e.key==='Tab'){
+    const f = m.querySelectorAll('button, [tabindex="0"]');
+    if(!f.length) return;
+    const first=f[0], last=f[f.length-1];
+    if(e.shiftKey && document.activeElement===first){ e.preventDefault(); last.focus(); }
+    else if(!e.shiftKey && document.activeElement===last){ e.preventDefault(); first.focus(); }
+    else if(!m.contains(document.activeElement)){ e.preventDefault(); first.focus(); }
+  }
+});
+/* ---------- R9: scroll-reveal ---------- */
+let rvObs = null;
+function markReveals(){
+  document.querySelectorAll('.grid-cat,.grid-sale,.rgrid,.strip .row,.split,.circles').forEach(g=>{
+    Array.prototype.forEach.call(g.children,(c,i)=>{ c.classList.add('rv'); c.style.setProperty('--d', ((i%6)*70)+'ms'); });
+  });
+  document.querySelectorAll('.shead,.sale-sec .wrap>*:not(.grid-sale),.hero .hmid>*').forEach((c,i)=>{
+    c.classList.add('rv');
+    if(!c.style.getPropertyValue('--d')) c.style.setProperty('--d', ((i%4)*60)+'ms');
+  });
+}
+function attachReveals(){
+  markReveals();
+  const els = [].slice.call(document.querySelectorAll('.rv:not(.in)'));
+  const done = ()=>els.forEach(e=>e.classList.add('in'));
+  if(!('IntersectionObserver' in window)){ done(); return; }
+  if(rvObs) rvObs.disconnect();
+  rvObs = new IntersectionObserver(function(es){
+    es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); rvObs.unobserve(en.target); } });
+  }, { threshold:.1, rootMargin:'0px 0px -6% 0px' });
+  els.forEach(function(e){ if(e.getBoundingClientRect().top < innerHeight*0.95) e.classList.add('in'); else rvObs.observe(e); });
+  setTimeout(function(){ document.querySelectorAll('.rv:not(.in)').forEach(function(e){ e.classList.add('in'); }); }, 1200);
+}
 
 /* ---------- cart ---------- */
 function addToCart(p, size, color){
@@ -1023,16 +1148,16 @@ function viewCheckout(){
         '<div class="two"><div class="f"><label for="coFPhone">'+t('co_phone')+' *</label><input id="coFPhone" required type="tel" placeholder="+380..."></div>'+
         '<div class="f"><label for="coFMail">'+t('co_mail')+'</label><input id="coFMail" type="email"></div></div></div>'+
       '<div class="step"><div class="sh"><span class="n">2</span><h2>'+t('co_s2')+'</h2></div>'+
-        '<div class="two"><div class="f"><label for="coFCity">'+t('co_city')+' *</label><input id="coFCity" required placeholder="'+(lang==='uk'?'Ваше місто':'Your city')+'"></div>'+
+        '<div class="two"><div class="f"><label for="coFCity">'+t('co_city')+' *</label><input id="coFCity" required placeholder="'+t('co_city_ph')+'"></div>'+
         '<div class="f"><label for="coFWh">'+t('co_wh')+' *</label><input id="coFWh" required placeholder="&#8470;"></div></div>'+
-        '<div class="f"><label for="coFNote">'+(lang==='uk'?'Коментар до замовлення':'Order note')+'</label><textarea id="coFNote" rows="2"></textarea></div></div>'+
+        '<div class="f"><label for="coFNote">'+t('co_note')+'</label><textarea id="coFNote" rows="2"></textarea></div></div>'+
       '<div class="step"><div class="sh"><span class="n">3</span><h2>'+t('co_s3')+'</h2></div>'+
         '<div class="pay"><label class="on" for="coPayCard"><input id="coPayCard" type="radio" name="pay" value="card" checked onchange="payPick(this)"> '+t('co_pay1')+'</label>'+
         '<label for="coPayNp"><input id="coPayNp" type="radio" name="pay" value="np" onchange="payPick(this)"> '+t('co_pay2')+'</label></div></div>'+
       '<p id="coErr" role="alert" aria-live="polite" style="color:var(--accent-deep);font-size:.85rem;min-height:1.2em"></p>'+
     '</form>'+
     '<aside class="osum"><h2>'+t('co_sum')+'</h2>'+li+
-      '<div class="li"><span>'+t('co_ship')+'</span><b>'+(ship?money(ship):(lang==='uk'?'безкоштовно':'free'))+'</b></div>'+
+      '<div class="li"><span>'+t('co_ship')+'</span><b>'+(ship?money(ship):t('free_v'))+'</b></div>'+
       '<div class="tt"><span>'+t('co_total')+'</span><b>'+money(cartTotal()+ship)+'</b></div>'+
       '<button class="btn" form="coForm" type="submit">'+t('co_submit')+'</button></aside></div></div></section>';
 }
@@ -1097,10 +1222,10 @@ function viewDelivery(){
   return '<section class="blk"><div class="wrap ipage">'+
     '<div class="crumbs"><b onclick="go(\'home\')">'+t('nav_home')+'</b> / '+t('nav_delivery')+'</div>'+
     '<span class="eyebrow">'+t('nav_delivery')+'</span><h1 id="delivery">'+t('d_h')+'</h1>'+
-    '<p>'+t('d_p1')+'</p>'+'<div class="route"><svg viewBox="0 0 600 90" aria-hidden="true" focusable="false"><path d="M20 50 H580" stroke="currentColor" stroke-width="1" stroke-dasharray="3 5"/><circle cx="20" cy="50" r="5" fill="currentColor"/><circle cx="300" cy="50" r="5" fill="none" stroke="currentColor"/><circle cx="580" cy="50" r="5" fill="currentColor"/><text class="rl" x="20" y="28">'+(lang==='uk'?'\u0421\u043A\u043B\u0430\u0434 \u00B7 UA':'Warehouse \u00B7 UA')+'</text><text class="rl" x="300" y="28" text-anchor="middle">'+(lang==='uk'?'\u041D\u043E\u0432\u0430 \u041F\u043E\u0448\u0442\u0430':'Nova Poshta')+'</text><text class="rl" x="580" y="28" text-anchor="end">'+(lang==='uk'?'\u0412\u0438 \u00B7 1-2 \u0434\u043D\u0456':'You \u00B7 1-2 days')+'</text></svg></div>'+
+    '<p>'+t('d_p1')+'</p>'+'<div class="route"><svg viewBox="0 0 600 90" aria-hidden="true" focusable="false"><path d="M20 50 H580" stroke="currentColor" stroke-width="1" stroke-dasharray="3 5"/><circle cx="20" cy="50" r="5" fill="currentColor"/><circle cx="300" cy="50" r="5" fill="none" stroke="currentColor"/><circle cx="580" cy="50" r="5" fill="currentColor"/><text class="rl" x="20" y="28">'+t('route_wh')+'</text><text class="rl" x="300" y="28" text-anchor="middle">'+t('route_np')+'</text><text class="rl" x="580" y="28" text-anchor="end">'+t('route_you')+'</text></svg></div>'+
     '<div class="tabwrap"><table class="itab"><tr>'+t('d_tab_h').map(h=>'<th>'+h+'</th>').join('')+'</tr>'+rows+'</table></div>'+
-    '<h2>'+(lang==='uk'?'\u041F\u043E\u0432\u0435\u0440\u043D\u0435\u043D\u043D\u044F':lang==='ru'?'\u0412\u043E\u0437\u0432\u0440\u0430\u0442':'Returns')+'</h2><p>'+t('d_p2')+'</p>'+
-    '<h2>'+(lang==='uk'?'\u041E\u043F\u043B\u0430\u0442\u0430':lang==='ru'?'\u041E\u043F\u043B\u0430\u0442\u0430':'Payment')+'</h2><p>'+t('d_p3')+'</p>'+
+    '<h2>'+t('d_h2_ret')+'</h2><p>'+t('d_p2')+'</p>'+
+    '<h2>'+t('d_h2_pay')+'</h2><p>'+t('d_p3')+'</p>'+
     '<button class="btn" style="margin-top:10px" onclick="go(\'catalog\')">'+t('d_browse')+'</button>'+
     '</div></section>';
 }
@@ -1133,8 +1258,8 @@ function viewContacts(){
     '<p>'+t('c_p')+'</p>'+
     '<div class="tabwrap"><table class="itab"><tr><td>'+t('c_mail')+'</td><td><a href="mailto:hello@kissroom.ua">hello@kissroom.ua</a></td></tr>'+
     '<tr><td>'+t('c_phone')+'</td><td><a href="tel:+380****0000">'+t('c_phone_v')+'</a></td></tr>'+
-    '<tr><td>'+t('c_tg')+'</td><td><a href="https://t.me/kissroom" target="_blank" rel="noopener noreferrer" aria-label="'+t('a_tg')+'">t.me/kissroom (demo)</a></td></tr>'+
-    '<tr><td>'+t('c_ig')+'</td><td><a href="https://instagram.com/kissroom" target="_blank" rel="noopener noreferrer" aria-label="'+t('a_ig')+'">instagram.com/kissroom (demo)</a></td></tr>'+
+    '<tr><td>'+t('c_tg')+'</td><td><a href="https://t.me/kissroom" target="_blank" rel="noopener noreferrer" aria-label="'+t('a_tg')+'">t.me/kissroom '+t('demo_tag')+'</a></td></tr>'+
+    '<tr><td>'+t('c_ig')+'</td><td><a href="https://instagram.com/kissroom" target="_blank" rel="noopener noreferrer" aria-label="'+t('a_ig')+'">instagram.com/kissroom '+t('demo_tag')+'</a></td></tr>'+
     '<tr><td>'+t('c_addr')+'</td><td>'+t('c_addr_v')+'</td></tr></table></div>'+
     '<figure class="mapwrap"><iframe src="https://www.openstreetmap.org/export/embed.html?bbox=30.49%2C50.44%2C30.57%2C50.48&layer=mapnik&marker=50.459%2C30.53" loading="lazy" title="'+t('c_map')+'"></iframe>'+
     '<figcaption>'+t('c_map')+' \u00B7 '+t('fbot_r')+'</figcaption></figure>'+
@@ -1161,7 +1286,8 @@ function contactSend(ev){
 
 /* ---------- render ---------- */
 function render(){
-  disposeThree();
+  disposeTurn();
+  closeTurn();
   const [view, param] = curHash();
   curView = view || 'home'; curParam = param || null;
   const app = $('#app');
@@ -1175,6 +1301,7 @@ function render(){
   else app.innerHTML = viewHome();
   renderChrome();
   window.scrollTo(0,0);
+  attachReveals();
 }
 window.addEventListener('hashchange', render);
 render();
@@ -1185,12 +1312,12 @@ render();
 <script id="kr-boot">
 (function(){
 if(window.__KRBOOT_DONE)return;window.__KRBOOT_DONE=1;
-var L={"home":"../","catalog":"../catalog/","delivery":"../delivery/","pay":"../pay/","about":"../about/","contacts":"../contacts/","checkout":"./","product/belt":"../product/belt/","product/shoes":"../product/shoes/","product/shawl":"../product/shawl/","product/knit":"../product/knit/","product/candle":"../product/candle/"},CL='ru',T={"home":"Главная — KISS ROOM | бутик одежды, обуви и товаров для дома","catalog":"Каталог — KISS ROOM | обувь, одежда, аксессуары и ароматы для дома","delivery":"Доставка — KISS ROOM | Новая Почта 1–2 дня по Украине (демо)","pay":"Оплата — KISS ROOM | картой онлайн или наложенный платёж (демо)","about":"О нас — KISS ROOM | украинский бутик с тёплым характером","contacts":"Контакты — KISS ROOM | Киев · hello@kissroom.ua (демо)","checkout":"Оформление — KISS ROOM (демо)","product/belt":"Кожаный ремень «Классика» — KISS ROOM","product/shoes":"Кеды «Тихий шаг» — KISS ROOM","product/shawl":"Палантин «Тёплый шар» — KISS ROOM","product/knit":"Трикотажный халат «Мягкий вечер» — KISS ROOM","product/candle":"Свеча «Свет дома» — KISS ROOM"};
+var L={"home":"../","catalog":"../catalog/","delivery":"../delivery/","pay":"../pay/","about":"../about/","contacts":"../contacts/","checkout":"./","sale":"../sale/","product/belt":"../product/belt/","product/shoes":"../product/shoes/","product/shawl":"../product/shawl/","product/knit":"../product/knit/","product/candle":"../product/candle/","product/boots":"../product/boots/","product/loafers":"../product/loafers/","product/sweater":"../product/sweater/","product/scarf":"../product/scarf/","product/gloves":"../product/gloves/","product/diffuser":"../product/diffuser/","product/plaid":"../product/plaid/"},CL='ru',T={"home":"Главная — KISS ROOM | бутик одежды, обуви и товаров для дома","catalog":"Каталог — KISS ROOM | обувь, одежда, аксессуары и ароматы для дома","delivery":"Доставка — KISS ROOM | Новая Почта 1–2 дня по Украине (демо)","pay":"Оплата — KISS ROOM | картой онлайн или наложенный платёж (демо)","about":"О нас — KISS ROOM | украинский бутик с тёплым характером","contacts":"Контакты — KISS ROOM | Киев · hello@kissroom.ua (демо)","checkout":"Оформление — KISS ROOM (демо)","sale":"Скидки сезона — KISS ROOM | скидки сезона в бутике KISS ROOM (демо)","product/belt":"Кожаный ремень «Классика» — KISS ROOM","product/shoes":"Кеды «Тихий шаг» — KISS ROOM","product/shawl":"Палантин «Тёплый шар» — KISS ROOM","product/knit":"Трикотажный халат «Мягкий вечер» — KISS ROOM","product/candle":"Свеча «Свет дома» — KISS ROOM","product/boots":"Ботильоны «Кофейный шаг» — KISS ROOM","product/loafers":"Лоферы «Медовый шаг» — KISS ROOM","product/sweater":"Свитер «Молочная вязка» — KISS ROOM","product/scarf":"Шарф «Двойное тепло» — KISS ROOM","product/gloves":"Перчатки «Первый холод» — KISS ROOM","product/diffuser":"Диффузор «Тихий дом» — KISS ROOM","product/plaid":"Плед «Серый уют» — KISS ROOM"};
 window.__KR={links:L};
 function lk(v,p){return L[p?v+'/'+p:v]||L[v]||null}
 function route(){var s=location.pathname.split('/');var li=-1,i;for(i=0;i<s.length;i++){if(s[i]==='uk'||s[i]==='ru'||s[i]==='en'){li=i;break}}
 if(li<0)return null;var v='home',p=null,n=s[li+1];
-if(n==='product'){v='product';p=s[li+2]||null}else if(n==='catalog'||n==='delivery'||n==='pay'||n==='about'||n==='contacts'||n==='checkout'||n==='home'){v=n}
+if(n==='product'){v='product';p=s[li+2]||null}else if(n==='catalog'||n==='sale'||n==='delivery'||n==='pay'||n==='about'||n==='contacts'||n==='checkout'||n==='home'){v=n}
 return[v,p]}
 function linkify(){
 document.querySelectorAll('button[onclick],b[onclick]').forEach(function(el){
@@ -1207,10 +1334,15 @@ if(h.querySelector('a'))return;
 var m=/go\('product','([^']+)'\)/.exec(h.getAttribute('onclick')||'');if(!m)return;
 var href=lk('product',m[1]);if(!href)return;
 var a=document.createElement('a');a.href=href;a.textContent=h.textContent;h.textContent='';h.appendChild(a);});
+document.querySelectorAll('.sale-sec a[onclick]').forEach(function(a){
+if(!/^go\('catalog'\);return false$/.test(a.getAttribute('onclick')||''))return;
+var h=lk('sale');if(!h)return;
+a.setAttribute('href',h);a.setAttribute('onclick',"go('sale');return false");});
 }
 window.__krLinkify=linkify;
 function applyTitle(){var x=userNav?_ch():r;var k=(x[0]==='product'&&x[1])?'product/'+x[1]:x[0];var tt=T[k]||T[x[0]];if(tt)document.title=tt}
 var r=route();
+window.__krPath=r;
 if(!r){linkify();return}
 var userNav=false;
 var _ch=window.curHash;window.curHash=function(){return userNav?_ch():r};
@@ -1218,5 +1350,24 @@ var _go=window.go;window.go=function(v,p){userNav=true;_go(v,p)};
 var _rc=window.renderChrome;window.renderChrome=function(){_rc();linkify();applyTitle()};
 window.addEventListener('hashchange',function(){userNav=true;linkify();applyTitle()});
 setLang(CL);linkify();applyTitle();
+})();
+</script>
+<script id="kr-sale">
+(function(){
+if(window.__KRSALE_DONE)return;window.__KRSALE_DONE=1;
+function V(){var list=PRODUCTS.filter(function(p){return p.old});
+return '<section class="blk"><div class="wrap">'+
+'<div class="crumbs"><b onclick="go(\'home\')">'+t('nav_home')+'</b> / '+esc(t('sale_h'))+'</div>'+
+'<div class="shead"><div><span class="eyebrow eb-c">'+esc(t('sale_eyebrow'))+'</span><h1>'+esc(t('sale_h'))+'</h1></div>'+
+'<p class="side">'+esc(t('sale_note'))+'</p></div>'+
+'<div class="grid-sale">'+list.map(cardHTML).join('')+'</div>'+
+'<div style="text-align:center"><button class="btn" onclick="go(\'catalog\')">'+esc(t('sale_cta'))+' →</button></div>'+
+'</div></section>'}
+function R(){disposeTurn();closeTurn();document.getElementById('app').innerHTML=V();curView='sale';curParam=null;renderChrome();window.scrollTo(0,0);attachReveals()}
+window.__krSaleView=V;window.__krRenderSale=R;
+var _r=window.render;
+window.render=function(){var h=curHash();if(h&&h[0]==='sale'){R();return}_r()};
+window.addEventListener('hashchange',function(){var h=curHash();if(h&&h[0]==='sale')R()});
+if(window.__krPath&&window.__krPath[0]==='sale')R();
 })();
 </script></body></html>
