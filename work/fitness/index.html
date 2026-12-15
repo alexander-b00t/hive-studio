@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VOLT Athletic Club — Train Loud</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0C0F0A;--panel:#151A12;--ink:#F2F5EC;--muted:#9DA893;--volt:#C6F432;--dark:#0C0F0A}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:'Space Grotesk',system-ui,sans-serif;line-height:1.55;overflow-x:hidden}
+h1,h2,h3{font-weight:700;letter-spacing:-.02em;line-height:1;text-transform:uppercase}
+section{scroll-margin-top:80px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 32px}
+a{color:inherit}
+header{position:sticky;top:0;z-index:10;background:rgba(12,15,10,.92);border-bottom:1px solid #242B1D;backdrop-filter:blur(6px)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{font-size:22px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo svg{width:24px;height:24px}
+.links{display:flex;gap:28px;font-size:13px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.links a{text-decoration:none}
+.links a:hover{color:var(--volt)}
+.btn{display:inline-block;background:var(--volt);color:var(--dark);text-decoration:none;font-weight:700;text-transform:uppercase;font-size:14px;letter-spacing:.04em;padding:14px 28px;clip-path:polygon(0 0,100% 0,calc(100% - 14px) 100%,0 100%);transition:transform .18s}
+.btn:hover{transform:scale(1.04)}
+.hero{padding:100px 0 60px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(198,244,50,.14),transparent 65%);top:-160px;right:-140px}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:var(--volt);margin-bottom:28px}
+.kicker::before{content:"";width:26px;height:2px;background:var(--volt)}
+h1{font-size:clamp(52px,9vw,120px);margin-bottom:24px}
+h1 .out{color:transparent;-webkit-text-stroke:2px var(--volt)}
+.lead{color:var(--muted);font-size:18px;max-width:44ch;margin-bottom:36px}
+.mqwrap{overflow:hidden;width:100%}
+.marquee{background:var(--volt);color:var(--dark);overflow:hidden;white-space:nowrap;transform:rotate(-1deg) scale(1.03);padding:12px 0;font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:15px}
+.mtrack{display:inline-block;animation:slide 22s linear infinite}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.mtrack{animation:none}}
+h2{font-size:clamp(30px,4.4vw,48px);margin:100px 0 40px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--panel);border:1px solid #242B1D;padding:34px 28px;clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,0 100%);transition:border-color .2s,transform .2s}
+.card:hover{border-color:var(--volt);transform:translateY(-4px)}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;background:var(--volt);color:var(--dark);padding:4px 10px;margin-bottom:22px}
+.card .ico{width:54px;height:54px;color:var(--volt);margin-bottom:18px}
+.card .ico svg{width:100%;height:100%;stroke:currentColor;fill:none;stroke-width:1.8}
+.card h3{font-size:22px;margin-bottom:8px}
+.card p{color:var(--muted);font-size:14.5px}
+.price{margin:90px 0;background:var(--volt);color:var(--dark);padding:40px 44px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;clip-path:polygon(24px 0,100% 0,calc(100% - 24px) 100%,0 100%)}
+.price .big{font-size:clamp(28px,4vw,44px);font-weight:700;text-transform:uppercase;letter-spacing:-.01em}
+.price p{font-weight:500;max-width:36ch;font-size:15px}
+.quote{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;background:var(--panel);border:1px solid #242B1D;border-left:6px solid var(--volt);padding:34px 36px;margin-bottom:100px}
+.quote .bolt{font-size:52px;line-height:1;color:var(--volt)}
+.quote blockquote{font-size:clamp(18px,2.4vw,24px);font-weight:500;line-height:1.35}
+.quote cite{display:block;margin-top:10px;font-style:normal;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.final{text-align:center;padding-bottom:110px}
+.final h2{margin-bottom:16px}
+.final p{color:var(--muted);margin-bottom:34px}
+footer{border-top:1px solid #242B1D;padding:26px 0;font-size:13px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.demo{color:var(--volt);font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+@media(max-width:600px){
+.wrap{padding:0 22px}
+.hero{padding:60px 0 48px}
+.links{display:none}
+.cards{grid-template-columns:1fr}
+.quote{grid-template-columns:1fr}
+.price{flex-direction:column;align-items:flex-start;padding:34px 30px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="logo" href="#top"><svg viewBox="0 0 24 24" fill="#C6F432"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>Volt</a>
+<nav class="links"><a href="#programs">Programs</a><a href="#coaches">Coaches</a><a href="#join">Join</a></nav>
+<a class="btn" href="https://t.me/hive_studio_bot" target="_blank" rel="noopener">Free class</a>
+</div></header>
+
+<main id="top">
+<section class="hero">
+<div class="wrap">
+<span class="kicker">Athletic club · No contracts, no mirrors politics</span>
+<h1>Train like<br>the <span class="out">results</span><br>matter.</h1>
+<p class="lead">Programming with intent, coaches who count your sleep, and a room loud enough to make 6 a.m. feel like a team sport.</p>
+<a class="btn" href="https://t.me/hive_studio_bot" target="_blank" rel="noopener">Claim a free class</a>
+</div>
+</section>
+
+<div class="mqwrap"><div class="marquee"><div class="mtrack"><span>Strength · Conditioning · Mobility · Sprints · Strength · Conditioning · Mobility · Sprints · Strength · Conditioning · Mobility · Sprints ·&nbsp;</span><span>Strength · Conditioning · Mobility · Sprints · Strength · Conditioning · Mobility · Sprints · Strength · Conditioning · Mobility · Sprints ·&nbsp;</span></div></div></div>
+
+<section class="wrap" id="programs">
+<h2>Pick your <span style="color:var(--volt)">channel</span></h2>
+<div class="cards">
+<div class="card"><span class="tag">Mon / Wed / Fri</span><div class="ico"><svg viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/></svg></div><h3>Strength block</h3><p>Barbell fundamentals, linear progress, logged and watched by a coach.</p></div>
+<div class="card" id="coaches"><span class="tag">Tue / Thu / Sat</span><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg></div><h3>HIIT circuit</h3><p>Twenty-eight minutes, four stations, zero phone time. Your lungs will know.</p></div>
+<div class="card"><span class="tag">Sun lab</span><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8a4 4 0 0 1 4 4M12 16a4 4 0 0 1-4-4"/></svg></div><h3>Mobility lab</h3><p>Deep stretching and joint work so Monday’s lifts don’t cost Wednesday.</p></div>
+</div>
+</section>
+
+<section class="wrap" id="join">
+<div class="price">
+<div class="big">Membership from $39/mo</div>
+<p>Capped effort, uncapped access — cancel anytime, no initiation fee games.</p>
+</div>
+</section>
+
+<section class="wrap quote">
+<div class="bolt">⚡</div>
+<div>
+<blockquote>“Twice a week, six months, and my back stopped filing complaints.”</blockquote>
+<cite>Petra L. · member quote · demo</cite>
+</div>
+</section>
+
+<section class="wrap final">
+<h2>First class is on the house</h2>
+<p>Drop your schedule in Telegram — we’ll match you to a session.</p>
+<a class="btn" href="https://t.me/hive_studio_bot" target="_blank" rel="noopener">Claim a free class</a>
+</section>
+</main>
+
+<footer><div class="wrap">
+<span>© 2026 Volt Athletic Club · Example gym</span>
+<span class="demo">Concept demo · Hive Studio</span>
+</div></footer>
+</body>
+</html>
